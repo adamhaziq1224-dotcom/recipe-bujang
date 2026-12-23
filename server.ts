@@ -4,7 +4,10 @@ import { GoogleGenAI } from '@google/genai';
 import path from 'path';
 import 'dotenv/config';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
+
+// Pages inside the Android app have this origin.
+const ANDROID_APP_ORIGIN = 'https://localhost';
 
 function getGeminiClient(): GoogleGenAI {
   return new GoogleGenAI({
@@ -19,6 +22,21 @@ async function sleep(ms: number) {
 
 async function startServer() {
   const app = express();
+  app.use('/api', (req, res, next) => {
+    res.vary('Origin');
+    if (req.headers.origin === ANDROID_APP_ORIGIN) {
+      res.set({
+        'Access-Control-Allow-Origin': ANDROID_APP_ORIGIN,
+        'Access-Control-Allow-Methods': 'POST',
+        'Access-Control-Allow-Headers': 'Content-Type',
+      });
+    }
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
   app.use(express.json({ limit: '1mb' }));
 
   app.post('/api/generate-recipe', async (req, res) => {

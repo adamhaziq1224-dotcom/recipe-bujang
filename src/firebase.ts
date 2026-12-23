@@ -1,7 +1,10 @@
 import { initializeApp } from 'firebase/app';
 import {
   getAuth,
+  initializeAuth,
+  indexedDBLocalPersistence,
   GoogleAuthProvider,
+  signInWithCredential,
   signInWithPopup,
   signOut,
   onAuthStateChanged,
@@ -22,11 +25,16 @@ import {
   serverTimestamp,
   runTransaction,
 } from 'firebase/firestore';
+import { Capacitor } from '@capacitor/core';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const auth = getAuth(app);
+// The Android app does not use popups, so it skips the web-only popup setup in getAuth().
+export const auth = Capacitor.isNativePlatform()
+  ? initializeAuth(app, { persistence: indexedDBLocalPersistence })
+  : getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
@@ -125,8 +133,19 @@ function clampStringList(val: unknown, maxItems: number, maxItemLen = 300): stri
     .slice(0, maxItems);
 }
 
+/** Google blocks sign-in popups inside Android apps, so Android's own account picker is used instead. */
+async function signInWithNativeGoogle() {
+  const { credential } = await FirebaseAuthentication.signInWithGoogle();
+  if (!credential?.idToken) {
+    throw new Error('Google did not return a sign-in token.');
+  }
+  return signInWithCredential(auth, GoogleAuthProvider.credential(credential.idToken));
+}
+
 export async function signInWithGooglePopup(): Promise<User> {
-  const result = await signInWithPopup(auth, googleProvider);
+  const result = Capacitor.isNativePlatform()
+    ? await signInWithNativeGoogle()
+    : await signInWithPopup(auth, googleProvider);
   await syncUserProfile(result.user);
   return result.user;
 }
@@ -134,6 +153,10 @@ export async function signInWithGooglePopup(): Promise<User> {
 export async function signOutFirebase(): Promise<void> {
   syncedProfileUids.clear();
   await signOut(auth);
+  if (Capacitor.isNativePlatform()) {
+    // Forget the chosen Google account so the picker appears again next time.
+    await FirebaseAuthentication.signOut().catch(() => {});
+  }
 }
 
 export function subscribeToAuth(callback: (user: User | null) => void) {

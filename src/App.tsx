@@ -28,13 +28,15 @@ import {
   fetchExploreCatalogFromFirestore,
   sanitizeDocId,
 } from './firebase';
+import { apiUrl } from './native/api';
+import { useAndroidBack } from './native/backButton';
 
 async function generateRecipeFromPantry(ingredientsText: string, countryName?: string, lang: Language = 'ms') {
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), 25000);
 
   try {
-    const response = await fetch('/api/generate-recipe', {
+    const response = await fetch(apiUrl('/api/generate-recipe', lang), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
@@ -549,6 +551,11 @@ function RecipeList({
   const [pendingDelete, setPendingDelete] = useState<{ id: number | string; title: string } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  useAndroidBack(!!selectedRecipe, () => setSelectedRecipe(null));
+  useAndroidBack(!!pendingDelete, () => {
+    if (!isDeleting) setPendingDelete(null);
+  });
+
   useEffect(() => {
     fetchRecipes();
   }, [refreshTrigger, userProfile?.id]);
@@ -765,6 +772,7 @@ function ExploreView({
   const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedExploreRecipe, setSelectedExploreRecipe] = useState<ExploreRecipe | null>(null);
+  useAndroidBack(!!selectedExploreRecipe, () => setSelectedExploreRecipe(null));
   const [dbRecipes, setDbRecipes] = useState<any[]>(EXPLORE_RECIPES);
 
   useEffect(() => {
@@ -1005,9 +1013,11 @@ function CountryView({
 }) {
   const t = TRANSLATIONS[lang];
   const [selectedCountry, setSelectedCountry] = useState<string>('Semua');
+  useAndroidBack(selectedCountry !== 'Semua', () => setSelectedCountry('Semua'));
   const [selectedRegion, setSelectedRegion] = useState<string>('Semua');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedExploreRecipe, setSelectedExploreRecipe] = useState<ExploreRecipe | null>(null);
+  useAndroidBack(!!selectedExploreRecipe, () => setSelectedExploreRecipe(null));
   const [dbRecipes, setDbRecipes] = useState<any[]>(EXPLORE_RECIPES);
 
   useEffect(() => {
@@ -1760,6 +1770,9 @@ export default function App() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [savedTitles, setSavedTitles] = useState<string[]>([]);
   const [selectedAIGeneratorCountry, setSelectedAIGeneratorCountry] = useState<string>('');
+
+  useAndroidBack(!!userProfile && activeTab !== 'explore', () => setActiveTab('explore'));
+  useAndroidBack(isAuthOpen, () => setIsAuthOpen(false));
 
   const t = TRANSLATIONS[lang];
 
