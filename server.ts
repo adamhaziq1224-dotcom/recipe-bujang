@@ -20,6 +20,51 @@ async function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// The server is public once hosted, so cap AI requests to protect the Gemini quota.
+// Counts are kept in memory and start again when the server restarts.
+const DAY_MS = 24 * 60 * 60 * 1000;
+const CLIENT_WINDOW_MS = 10 * 60 * 1000;
+const CLIENT_LIMIT = 10;
+const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT) || 200;
+
+let daily = { count: 0, resetAt: 0 };
+const clients = new Map<string, { count: number; resetAt: number }>();
+
+function limitRecipeRequests(req: express.Request, res: express.Response, next: express.NextFunction) {
+  const now = Date.now();
+  if (now >= daily.resetAt) daily = { count: 0, resetAt: now + DAY_MS };
+  for (const [id, entry] of clients) {
+    if (now >= entry.resetAt) clients.delete(id);
+  }
+
+  // Behind a host's proxy the first address is the visitor. It can be faked,
+  // so the daily limit is what really protects the quota.
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const id = forwarded || req.ip || 'unknown';
+  const client = clients.get(id) || { count: 0, resetAt: now + CLIENT_WINDOW_MS };
+
+  const dailyFull = daily.count >= DAILY_LIMIT;
+  if (dailyFull || client.count >= CLIENT_LIMIT) {
+    const en = req.body?.lang === 'en';
+    res.set('Retry-After', String(Math.ceil(((dailyFull ? daily : client).resetAt - now) / 1000)));
+    res.status(429).json({
+      error: dailyFull
+        ? en
+          ? 'AI recipes have reached their limit for today. Please try again tomorrow.'
+          : 'Had resepi AI untuk hari ini telah dicapai. Sila cuba lagi esok.'
+        : en
+          ? 'Too many AI recipes in a short time. Please try again in a few minutes.'
+          : 'Terlalu banyak resepi AI dalam masa singkat. Sila cuba lagi beberapa minit lagi.',
+    });
+    return;
+  }
+
+  client.count++;
+  clients.set(id, client);
+  daily.count++;
+  next();
+}
+
 async function startServer() {
   const app = express();
   app.use('/api', (req, res, next) => {
@@ -39,7 +84,7 @@ async function startServer() {
   });
   app.use(express.json({ limit: '1mb' }));
 
-  app.post('/api/generate-recipe', async (req, res) => {
+  app.post('/api/generate-recipe', limitRecipeRequests, async (req, res) => {
     const { ingredientsText, countryName, lang } = req.body || {};
     const activeLang = lang === 'en' ? 'en' : 'ms';
 
@@ -196,6 +241,11 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
             : 'Gagal menjana resepi daripada AI. Sila cuba lagi.',
       });
     }
+  });
+
+  // Used by the host's health check, and to wake a sleeping server.
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true });
   });
 
   if (process.env.NODE_ENV !== 'production') {

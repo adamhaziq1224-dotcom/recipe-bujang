@@ -30,6 +30,7 @@ import {
 } from './firebase';
 import { apiUrl } from './native/api';
 import { useAndroidBack } from './native/backButton';
+import { GUEST_UID, isGuestSession, setGuestSession } from './guest';
 
 async function generateRecipeFromPantry(ingredientsText: string, countryName?: string, lang: Language = 'ms') {
   const controller = new AbortController();
@@ -82,6 +83,8 @@ interface UserProfile {
   avatar?: string;
   isDemo?: boolean;
 }
+
+const GUEST_PROFILE: UserProfile = { id: GUEST_UID, name: 'Guest', email: '' };
 
 function AuthModal({ 
   isOpen, 
@@ -1623,11 +1626,13 @@ function PantryPintar({
 
 function FullPageAuthScreen({
   onLoginSuccess,
+  onGuestLogin,
   showToast,
   lang,
   setLang
 }: {
   onLoginSuccess: (user: UserProfile) => void;
+  onGuestLogin: () => void;
   showToast: (m: string, t?: 'success' | 'error') => void;
   lang: Language;
   setLang: (l: Language) => void;
@@ -1668,18 +1673,18 @@ function FullPageAuthScreen({
     <div className="min-h-screen w-full bg-[#f5f5f0] flex flex-col font-sans text-[#2d2d2a] overflow-y-auto relative">
       {/* Header */}
       <header className="h-20 flex items-center px-6 md:px-12 border-b border-[#e5e5df] justify-between bg-white shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#5a5a40] rounded-xl flex items-center justify-center text-white shadow-sm">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="w-10 h-10 shrink-0 bg-[#5a5a40] rounded-xl flex items-center justify-center text-white shadow-sm">
             <ChefHat className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl md:text-2xl font-serif font-bold italic text-[#3a3a2a] leading-none">{t.appTitle}</h1>
+            <h1 className="text-lg sm:text-xl md:text-2xl font-serif font-bold italic text-[#3a3a2a] leading-none">{t.appTitle}</h1>
             <p className="text-[10px] text-[#8e8e8e] mt-0.5">{t.appSubtitle}</p>
           </div>
         </div>
 
         {/* Language Toggle */}
-        <div className="flex items-center bg-[#f0f0e8] p-1 rounded-full border border-[#e5e5df] text-xs font-bold shadow-2xs">
+        <div className="flex items-center shrink-0 bg-[#f0f0e8] p-1 rounded-full border border-[#e5e5df] text-xs font-bold shadow-2xs">
           <button
             onClick={() => setLang('ms')}
             className={`px-3 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer ${
@@ -1688,7 +1693,7 @@ function FullPageAuthScreen({
                 : 'text-[#8e8e8e] hover:text-[#5a5a40]'
             }`}
           >
-            <span>🇲🇾</span>
+            <span className="hidden sm:inline">🇲🇾</span>
             <span>BM</span>
           </button>
           <button
@@ -1699,7 +1704,7 @@ function FullPageAuthScreen({
                 : 'text-[#8e8e8e] hover:text-[#5a5a40]'
             }`}
           >
-            <span>🇬🇧</span>
+            <span className="hidden sm:inline">🇬🇧</span>
             <span>EN</span>
           </button>
         </div>
@@ -1741,6 +1746,22 @@ function FullPageAuthScreen({
               </svg>
               <span>{loading ? (lang === 'en' ? 'Signing in...' : 'Menyambungkan...') : t.loginGoogle}</span>
             </button>
+
+            <div className="flex items-center gap-3 text-xs text-[#8e8e8e]">
+              <span className="h-px flex-1 bg-[#e5e5df]" />
+              {t.or}
+              <span className="h-px flex-1 bg-[#e5e5df]" />
+            </div>
+
+            <button
+              onClick={onGuestLogin}
+              disabled={loading}
+              className="w-full bg-white border border-[#5a5a40] text-[#5a5a40] py-4 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-[#f8f8f5] active:scale-95 transition-all text-base cursor-pointer disabled:opacity-60"
+            >
+              <UserIcon className="w-5 h-5" />
+              <span>{t.loginGuest}</span>
+            </button>
+            <p className="text-xs text-[#6e6e62]">{t.loginGuestNote}</p>
           </div>
 
           <div className="pt-6 border-t border-[#e5e5df] flex flex-wrap justify-center gap-2 text-xs font-medium text-[#5a5a40]">
@@ -1788,6 +1809,7 @@ export default function App() {
 
     const unsubscribe = subscribeToAuth((fbUser) => {
       if (fbUser) {
+        setGuestSession(false);
         const profile: UserProfile = {
           id: fbUser.uid,
           name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Google User',
@@ -1801,7 +1823,7 @@ export default function App() {
           console.error('Failed to sync user profile to Firestore:', err);
         });
       } else {
-        setUserProfile(null);
+        setUserProfile(isGuestSession() ? GUEST_PROFILE : null);
         setSavedTitles([]);
         setAuthReady(true);
       }
@@ -1839,7 +1861,13 @@ export default function App() {
     setTimeout(() => setToast(null), 4000);
   };
 
+  const handleGuestLogin = () => {
+    setGuestSession(true);
+    setUserProfile(GUEST_PROFILE);
+  };
+
   const handleLogout = async () => {
+    setGuestSession(false);
     await signOutFirebase();
     setUserProfile(null);
     setSavedTitles([]);
@@ -1904,10 +1932,13 @@ export default function App() {
     );
   }
 
+  const isGuest = userProfile?.id === GUEST_UID;
+
   if (!userProfile) {
     return (
       <FullPageAuthScreen 
         onLoginSuccess={(user) => setUserProfile(user)}
+        onGuestLogin={handleGuestLogin}
         showToast={showToast}
         lang={lang}
         setLang={setLang}
@@ -1919,19 +1950,19 @@ export default function App() {
     <div className="h-screen w-full bg-[#f5f5f0] flex flex-col font-sans overflow-hidden text-[#2d2d2a]">
       {/* Header */}
       <header className="h-20 flex items-center px-4 md:px-10 border-b border-[#e5e5df] justify-between bg-white shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#5a5a40] rounded-xl flex items-center justify-center text-white shadow-sm">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="w-10 h-10 shrink-0 bg-[#5a5a40] rounded-xl flex items-center justify-center text-white shadow-sm">
             <ChefHat className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl md:text-2xl font-serif font-bold italic text-[#3a3a2a] leading-none">{t.appTitle}</h1>
+            <h1 className="text-lg sm:text-xl md:text-2xl font-serif font-bold italic text-[#3a3a2a] leading-none">{t.appTitle}</h1>
             <p className="text-[10px] text-[#8e8e8e] mt-0.5 hidden sm:block">{t.appSubtitle}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 md:gap-4">
+        <div className="flex items-center gap-2 md:gap-4 shrink-0">
           {/* English / Malay Language Toggle */}
-          <div className="flex items-center bg-[#f0f0e8] p-1 rounded-full border border-[#e5e5df] text-xs font-bold shadow-2xs">
+          <div className="flex items-center shrink-0 bg-[#f0f0e8] p-1 rounded-full border border-[#e5e5df] text-xs font-bold shadow-2xs">
             <button
               onClick={() => setLang('ms')}
               className={`px-2.5 sm:px-3 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer ${
@@ -1940,7 +1971,7 @@ export default function App() {
                   : 'text-[#8e8e8e] hover:text-[#5a5a40]'
               }`}
             >
-              <span>🇲🇾</span>
+              <span className="hidden sm:inline">🇲🇾</span>
               <span>BM</span>
             </button>
             <button
@@ -1951,7 +1982,7 @@ export default function App() {
                   : 'text-[#8e8e8e] hover:text-[#5a5a40]'
               }`}
             >
-              <span>🇬🇧</span>
+              <span className="hidden sm:inline">🇬🇧</span>
               <span>EN</span>
             </button>
           </div>
@@ -1962,12 +1993,12 @@ export default function App() {
                 <img src={userProfile.avatar} alt="Avatar" className="w-7 h-7 rounded-full object-cover" />
               ) : (
                 <div className="w-7 h-7 rounded-full bg-[#5a5a40] text-white flex items-center justify-center font-bold text-xs">
-                  {userProfile.name.charAt(0).toUpperCase()}
+                  {(isGuest ? t.guestName : userProfile.name).charAt(0).toUpperCase()}
                 </div>
               )}
               <div className="hidden md:block text-left">
-                <p className="text-xs font-bold text-[#3a3a2a] leading-none">{userProfile.name}</p>
-                <p className="text-[10px] text-[#8e8e8e]">{userProfile.email}</p>
+                <p className="text-xs font-bold text-[#3a3a2a] leading-none">{isGuest ? t.guestName : userProfile.name}</p>
+                <p className="text-[10px] text-[#8e8e8e]">{isGuest ? t.guestStatus : userProfile.email}</p>
               </div>
               <button 
                 onClick={handleLogout}
@@ -1994,7 +2025,7 @@ export default function App() {
 
           <button 
             onClick={() => setActiveTab('pantry')}
-            className="bg-[#5a5a40] text-white px-3 md:px-5 py-2 rounded-full font-medium text-xs md:text-sm shadow-md hover:bg-[#4a4a35] transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="bg-[#5a5a40] text-white px-3 md:px-5 py-2 rounded-full font-medium text-xs md:text-sm shadow-md hover:bg-[#4a4a35] transition-colors hidden sm:flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span className="hidden sm:inline">{t.generateRecipeBtn}</span>
@@ -2090,7 +2121,7 @@ export default function App() {
       <nav className="h-16 bg-white border-t border-[#e5e5df] flex items-center justify-around md:justify-center md:gap-8 shrink-0 px-2 z-10 relative">
         <button 
           onClick={() => setActiveTab('explore')}
-          className={`flex items-center justify-center gap-2 font-bold text-xs md:text-sm h-full px-3 border-b-2 transition-colors cursor-pointer ${
+          className={`flex flex-1 md:flex-none flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 font-bold text-[11px] sm:text-xs md:text-sm h-full px-1 sm:px-3 border-b-2 transition-colors cursor-pointer ${
             activeTab === 'explore' ? 'text-[#5a5a40] border-[#5a5a40]' : 'text-[#8e8e8e] border-transparent hover:text-[#5a5a40]'
           }`}
         >
@@ -2100,7 +2131,7 @@ export default function App() {
 
         <button 
           onClick={() => setActiveTab('country')}
-          className={`flex items-center justify-center gap-2 font-bold text-xs md:text-sm h-full px-3 border-b-2 transition-colors cursor-pointer ${
+          className={`flex flex-1 md:flex-none flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 font-bold text-[11px] sm:text-xs md:text-sm h-full px-1 sm:px-3 border-b-2 transition-colors cursor-pointer ${
             activeTab === 'country' ? 'text-[#5a5a40] border-[#5a5a40]' : 'text-[#8e8e8e] border-transparent hover:text-[#5a5a40]'
           }`}
         >
@@ -2110,17 +2141,18 @@ export default function App() {
 
         <button 
           onClick={() => setActiveTab('pantry')}
-          className={`flex items-center justify-center gap-2 font-bold text-xs md:text-sm h-full px-3 border-b-2 transition-colors cursor-pointer ${
+          className={`flex flex-1 md:flex-none flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 font-bold text-[11px] sm:text-xs md:text-sm h-full px-1 sm:px-3 border-b-2 transition-colors cursor-pointer ${
             activeTab === 'pantry' ? 'text-[#5a5a40] border-[#5a5a40]' : 'text-[#8e8e8e] border-transparent hover:text-[#5a5a40]'
           }`}
         >
           <Sparkles className="h-5 w-5 text-amber-500" />
-          <span>{t.tabPantry}</span>
+          <span className="sm:hidden">{t.tabPantryShort}</span>
+          <span className="hidden sm:inline">{t.tabPantry}</span>
         </button>
 
         <button 
           onClick={() => setActiveTab('list')}
-          className={`flex items-center justify-center gap-2 font-bold text-xs md:text-sm h-full px-3 border-b-2 transition-colors cursor-pointer relative ${
+          className={`flex flex-1 md:flex-none flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 font-bold text-[11px] sm:text-xs md:text-sm h-full px-1 sm:px-3 border-b-2 transition-colors cursor-pointer relative ${
             activeTab === 'list' ? 'text-[#5a5a40] border-[#5a5a40]' : 'text-[#8e8e8e] border-transparent hover:text-[#5a5a40]'
           }`}
         >
@@ -2132,7 +2164,8 @@ export default function App() {
               </span>
             )}
           </div>
-          <span>{t.tabSaved}</span>
+          <span className="sm:hidden">{t.tabSavedShort}</span>
+          <span className="hidden sm:inline">{t.tabSaved}</span>
         </button>
       </nav>
 

@@ -28,6 +28,7 @@ import {
 import { Capacitor } from '@capacitor/core';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import firebaseConfig from '../firebase-applet-config.json';
+import { GUEST_UID, addGuestRecipe, getGuestRecipes, removeGuestRecipe } from './guest';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -241,8 +242,19 @@ export interface SavedRecipeInput {
   ratingCount?: number;
 }
 
+function toRecipeItem(id: string, data: any) {
+  return {
+    ...data,
+    id,
+    cuisine_type: data.cuisineType,
+    youtube_url: data.youtubeUrl,
+    rating_count: data.ratingCount,
+  };
+}
+
 export async function fetchUserSavedRecipes(uid: string): Promise<any[]> {
   if (!uid || !VALID_ID_REGEX.test(uid)) return [];
+  if (uid === GUEST_UID) return getGuestRecipes().map((r) => toRecipeItem(r.id, r));
   const colPath = `users/${uid}/saved_recipes`;
   try {
     const q = query(
@@ -251,16 +263,7 @@ export async function fetchUserSavedRecipes(uid: string): Promise<any[]> {
       limit(50)
     );
     const snap = await getDocs(q);
-    const items = snap.docs.map((d) => {
-      const data = d.data();
-      return {
-        id: d.id,
-        ...data,
-        cuisine_type: data.cuisineType,
-        youtube_url: data.youtubeUrl,
-        rating_count: data.ratingCount,
-      };
-    });
+    const items = snap.docs.map((d) => toRecipeItem(d.id, d.data()));
     // Sort newest first in memory (avoids requiring a custom composite index)
     items.sort((a: any, b: any) => {
       const aSec = a.createdAt?.seconds ?? 0;
@@ -295,7 +298,7 @@ export async function saveUserRecipe(uid: string, input: SavedRecipeInput): Prom
       ? Math.min(1000000, Math.max(0, Math.round(Number(input.ratingCount))))
       : 1;
 
-  const payload = {
+  const recipeData = {
     userId: uid,
     title: clampString(input.title, 200, 'Untitled Recipe'),
     description: clampString(input.description || '', 2000),
@@ -311,6 +314,15 @@ export async function saveUserRecipe(uid: string, input: SavedRecipeInput): Prom
     instructions: clampStringList(input.instructions, 50),
     rating: ratingNum,
     ratingCount: ratingCountNum,
+  };
+
+  if (uid === GUEST_UID) {
+    addGuestRecipe(recipeId, recipeData);
+    return recipeId;
+  }
+
+  const payload = {
+    ...recipeData,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   };
@@ -330,6 +342,10 @@ export async function saveUserRecipe(uid: string, input: SavedRecipeInput): Prom
 
 export async function deleteUserRecipe(uid: string, recipeId: string): Promise<void> {
   if (!uid || !VALID_ID_REGEX.test(uid) || !recipeId || !VALID_ID_REGEX.test(recipeId)) {
+    return;
+  }
+  if (uid === GUEST_UID) {
+    removeGuestRecipe(recipeId);
     return;
   }
   const docPath = `users/${uid}/saved_recipes/${recipeId}`;

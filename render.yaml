@@ -1,0 +1,18 @@
+# Hosts the website and the AI recipe server on Render's free plan.
+services:
+  - type: web
+    name: pantry-pintar
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Typed into the Render dashboard. Never write the key in this file.
+      - key: GEMINI_API_KEY
+        sync: false
