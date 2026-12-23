@@ -19,3 +19,12 @@ export function apiUrl(path: string, lang: 'ms' | 'en'): string {
   }
   return `${API_BASE_URL}${path}`;
 }
+
+/**
+ * A free host puts the server to sleep when nobody uses it, and waking it takes about a minute.
+ * Calling this when the app opens means it is usually ready before the first AI recipe.
+ */
+export function wakeServer(): void {
+  if (!API_BASE_URL) return;
+  void fetch(`${API_BASE_URL}/api/health`).catch(() => {});
+}

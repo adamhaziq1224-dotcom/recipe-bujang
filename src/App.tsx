@@ -28,13 +28,13 @@ import {
   fetchExploreCatalogFromFirestore,
   sanitizeDocId,
 } from './firebase';
-import { apiUrl } from './native/api';
+import { apiUrl, wakeServer } from './native/api';
 import { useAndroidBack } from './native/backButton';
 import { GUEST_UID, isGuestSession, setGuestSession } from './guest';
 
 async function generateRecipeFromPantry(ingredientsText: string, countryName?: string, lang: Language = 'ms') {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 60000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 90000);
 
   try {
     const response = await fetch(apiUrl('/api/generate-recipe', lang), {
@@ -1800,6 +1800,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('pantry_lang', lang);
   }, [lang]);
+
+  useEffect(() => {
+    wakeServer();
+  }, []);
 
   useEffect(() => {
     // Clear legacy demo session key
