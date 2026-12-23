@@ -1,0 +1,202 @@
+import express from 'express';
+import { createServer as createViteServer } from 'vite';
+import { GoogleGenAI } from '@google/genai';
+import path from 'path';
+import 'dotenv/config';
+
+const PORT = 3000;
+
+function getGeminiClient(): GoogleGenAI {
+  return new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  });
+}
+
+async function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function startServer() {
+  const app = express();
+  app.use(express.json({ limit: '1mb' }));
+
+  app.post('/api/generate-recipe', async (req, res) => {
+    const { ingredientsText, countryName, lang } = req.body || {};
+    const activeLang = lang === 'en' ? 'en' : 'ms';
+
+    try {
+      if (typeof ingredientsText !== 'string' || !ingredientsText.trim()) {
+        res.status(400).json({ error: 'Ingredients are required.' });
+        return;
+      }
+
+      if (!process.env.GEMINI_API_KEY) {
+        res.status(500).json({
+          error:
+            activeLang === 'en'
+              ? 'Gemini API key is not set. Please select an active API key in Settings > Secrets.'
+              : 'Kunci API Gemini belum ditetapkan. Sila pilih kunci API yang aktif di Settings > Secrets.',
+        });
+        return;
+      }
+
+      const cleanIngredients = ingredientsText.trim().slice(0, 500);
+      const cleanCountry =
+        typeof countryName === 'string' ? countryName.trim().slice(0, 100) : '';
+
+      const countryContext = cleanCountry
+        ? activeLang === 'en'
+          ? `Primary cuisine style: Authentic ${cleanCountry}. Create an authentic or inspired ${cleanCountry} recipe.`
+          : `Gaya masakan utama: Khas ${cleanCountry}. Cipta resepi autentik atau inspirasi asli ${cleanCountry}.`
+        : '';
+
+      const systemInstruction =
+        activeLang === 'en'
+          ? `You are a friendly culinary assistant helping home cooks prepare practical, delicious dishes from their available ingredients.
+STRICT LANGUAGE RULE: You must use 100% standard English culinary language. DO NOT mix English and Malay. DO NOT use Malay or Indonesian words (e.g., use "fried rice" not "nasi goreng", use "beef" not "daging", use "stir-fry" not "tumis"). All recipe titles, cooking times, difficulty levels ("Easy", "Medium", "Hard"), ingredients, and step-by-step instructions MUST be 100% in English.
+Always append "authentic food photography, highly detailed dish, clean background" to image_search_query so only food images are matched.`
+          : `Anda ialah pembantu masakan mesra yang membantu pengguna memasak hidangan harian yang sedap menggunakan bahan sedia ada di rumah.
+STRICT LANGUAGE RULE: Anda MESTI menggunakan 100% Bahasa Melayu Baku Malaysia yang tulen dan tepat. JANGAN campur Bahasa Inggeris dan Bahasa Melayu (Bahasa Rojak). JANGAN guna istilah Indonesia (contoh: guna 'kuey teow goreng' bukan 'kuey teow fry', guna 'daging' bukan 'beef', guna 'resepi' bukan 'resep', guna 'bawang holland' bukan 'bawang bombay', guna 'cili' bukan 'cabe', guna 'hidangkan' bukan 'sajikan', guna 'telur mata' bukan 'telur ceplok'). Semua tajuk resepi, masa memasak, tahap kesukaran ("Mudah", "Sederhana", "Sukar"), bahan, dan langkah penyediaan MESTI 100% dalam Bahasa Melayu Baku Malaysia.
+Always append "authentic food photography, highly detailed dish, clean background" to image_search_query in English so only food images are matched.`;
+
+      const userPrompt =
+        activeLang === 'en'
+          ? `Available ingredients: ${cleanIngredients}
+${countryContext}
+Suggest ONE practical daily recipe using most of the ingredients above. Basic pantry staples like salt, cooking oil, sugar, and water can be assumed available.
+Return JSON matching the required schema. Include a concise cooking_time (e.g., "15 Mins") and difficulty ("Easy", "Medium", or "Hard").`
+          : `Bahan yang tersedia: ${cleanIngredients}
+${countryContext}
+Cadangkan SATU resepi mudah dan sesuai untuk masakan harian menggunakan sebahagian besar bahan di atas. Bahan asas seperti garam, minyak masak, gula, dan air boleh dianggap sedia ada walaupun tidak disebut.
+Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (contoh: "15 Minit") dan difficulty ("Mudah", "Sederhana", atau "Sukar").`;
+
+      const ai = getGeminiClient();
+      const maxAttempts = 3;
+      let interaction: any;
+
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          interaction = await ai.interactions.create({
+            model: 'gemini-3.5-flash-lite',
+            input: userPrompt,
+            system_instruction: systemInstruction,
+            store: false,
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: {
+                type: 'object',
+                properties: {
+                  title: { type: 'string' },
+                  cooking_time: { type: 'string' },
+                  difficulty: { type: 'string' },
+                  ingredients: {
+                    type: 'array',
+                    items: { type: 'string' },
+                  },
+                  steps: {
+                    type: 'array',
+                    items: { type: 'string' },
+                  },
+                  image_search_query: { type: 'string' },
+                },
+                required: [
+                  'title',
+                  'cooking_time',
+                  'difficulty',
+                  'ingredients',
+                  'steps',
+                  'image_search_query',
+                ],
+              },
+            },
+          });
+          break;
+        } catch (err: any) {
+          const code = Number(err?.statusCode ?? err?.status ?? 500);
+          const isRetryable = code === 429 || (code >= 500 && code < 600);
+          if (!isRetryable || attempt === maxAttempts) {
+            throw err;
+          }
+          await sleep(400 * Math.pow(2, attempt - 1));
+        }
+      }
+
+      const rawText = interaction?.output_text?.trim();
+      if (!rawText) {
+        res.status(502).json({
+          error:
+            activeLang === 'en'
+              ? 'AI returned an empty response. Please try again.'
+              : 'AI memulangkan respons kosong. Sila cuba lagi.',
+        });
+        return;
+      }
+
+      const parsed = JSON.parse(rawText);
+      res.json(parsed);
+    } catch (err: any) {
+      console.error('Recipe generation error:', err);
+      const status = Number(err?.statusCode ?? err?.status ?? 500);
+      const rawBody = typeof err?.body === 'string' ? err.body : '';
+
+      if (status === 401 || status === 403 || rawBody.includes('ACCOUNT_STATE_INVALID') || rawBody.includes('API_KEY_INVALID')) {
+        res.status(status).json({
+          error:
+            activeLang === 'en'
+              ? 'Gemini API authentication failed (the selected API key or its bound account is inactive). Please select an active Gemini API key in Settings > Secrets.'
+              : 'Pengesahan API Gemini gagal (kunci API atau akaun yang dipautkan tidak aktif). Sila pilih kunci API Gemini yang aktif di Settings > Secrets.',
+        });
+        return;
+      }
+
+      if (status === 402 || rawBody.includes('payment_required')) {
+        res.status(402).json({
+          error:
+            activeLang === 'en'
+              ? 'Your Gemini API prepayment credits are depleted. Please add billing credits at aistudio.google.com/billing or switch to another active API key in Settings > Secrets.'
+              : 'Kredit prabayar API Gemini anda telah habis. Sila tambah baki bil di aistudio.google.com/billing atau tukar kepada kunci API aktif lain di Settings > Secrets.',
+        });
+        return;
+      }
+
+      if (status === 429) {
+        res.status(429).json({
+          error:
+            activeLang === 'en'
+              ? 'Gemini API quota reached. Please try again shortly or select a billing-enabled API key in Settings > Secrets.'
+              : 'Kuota API Gemini telah dicapai. Sila cuba sebentar lagi atau pilih kunci API berbayar di Settings > Secrets.',
+        });
+        return;
+      }
+
+      res.status(status >= 400 && status < 600 ? status : 500).json({
+        error:
+          activeLang === 'en'
+            ? 'Failed to generate recipe from AI. Please try again.'
+            : 'Gagal menjana resepi daripada AI. Sila cuba lagi.',
+      });
+    }
+  });
+
+  if (process.env.NODE_ENV !== 'production') {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.resolve(process.cwd(), 'dist');
+    app.use(express.static(distPath));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+startServer();

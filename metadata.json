@@ -1,0 +1,6 @@
+{
+  "name": "Pantry Pintar",
+  "description": "Aplikasi masakan bujang pintar dengan janaan AI, koleksi resepi, dan halaman Teroka pelbagai kategori masakan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

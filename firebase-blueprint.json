@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile stored in Firestore under their Google Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the user.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the user's most recent login."
+        }
+      },
+      "required": ["uid", "name", "email", "avatar", "createdAt", "lastLoginAt"]
+    },
+    "SavedRecipe": {
+      "title": "SavedRecipe",
+      "description": "A recipe saved by an authenticated user from Explore, Country, or AI Pantry Generator.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching the parent user document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Recipe title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Recipe summary and prep metadata.",
+          "maxLength": 2000
+        },
+        "cuisineType": {
+          "type": "string",
+          "description": "Cuisine category or country label.",
+          "maxLength": 120
+        },
+        "country": {
+          "type": "string",
+          "description": "Country of origin.",
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "description": "Recipe category.",
+          "maxLength": 100
+        },
+        "prepTime": {
+          "type": "string",
+          "description": "Estimated cooking/preparation time.",
+          "maxLength": 60
+        },
+        "cost": {
+          "type": "string",
+          "description": "Estimated ingredient cost.",
+          "maxLength": 60
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Difficulty label.",
+          "maxLength": 60
+        },
+        "image": {
+          "type": "string",
+          "description": "Food image URL.",
+          "maxLength": 1000
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "description": "YouTube search/video link.",
+          "maxLength": 500
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "List of recipe ingredients (max 50)."
+        },
+        "instructions": {
+          "type": "array",
+          "description": "Ordered cooking instructions (max 50)."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average star rating from 0 to 5."
+        },
+        "ratingCount": {
+          "type": "number",
+          "description": "Number of ratings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "description",
+        "cuisineType",
+        "country",
+        "category",
+        "prepTime",
+        "cost",
+        "difficulty",
+        "image",
+        "youtubeUrl",
+        "ingredients",
+        "instructions",
+        "rating",
+        "ratingCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserRating": {
+      "title": "UserRating",
+      "description": "A user's personal star rating for a recipe.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching the parent user document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipeTitle": {
+          "type": "string",
+          "description": "Title of the rated recipe.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stars": {
+          "type": "number",
+          "description": "Star rating from 1 to 5."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when rating was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when rating was updated."
+        }
+      },
+      "required": ["userId", "recipeTitle", "stars", "createdAt", "updatedAt"]
+    },
+    "ExploreRecipeDoc": {
+      "title": "ExploreRecipeDoc",
+      "description": "Read-only catalog recipe document for Explore and Country views.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "title_ms": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "title_en": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "description_ms": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "description_en": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isPublished": {
+          "type": "boolean"
+        }
+      },
+      "required": ["title", "country", "category", "isPublished"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profile documents, readable and writable only by the owner."
+    },
+    "/users/{userId}/saved_recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "Per-user saved recipes subcollection strictly isolated to the owning user."
+    },
+    "/users/{userId}/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/UserRating" },
+      "description": "Per-user star ratings for recipes."
+    },
+    "/explore_and_country/{recipeId}": {
+      "schema": { "$ref": "#/entities/ExploreRecipeDoc" },
+      "description": "Shared published catalog of Explore and Country recipes (read-only for authenticated users)."
+    }
+  }
+}

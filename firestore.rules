@@ -1,0 +1,216 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list
+        && val.size() <= maxItems
+        && (val.size() == 0 || val[0] is string);
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'avatar', 'createdAt', 'lastLoginAt'])
+        && data.keys().hasOnly(['uid', 'name', 'email', 'avatar', 'createdAt', 'lastLoginAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.avatar is string && data.avatar.size() <= 1000
+        && data.createdAt is timestamp
+        && data.lastLoginAt is timestamp;
+    }
+
+    // Validation Blueprint: SavedRecipe
+    function isValidSavedRecipe(data) {
+      return data.keys().hasAll([
+          'userId', 'title', 'description', 'cuisineType', 'country', 'category',
+          'prepTime', 'cost', 'difficulty', 'image', 'youtubeUrl',
+          'ingredients', 'instructions', 'rating', 'ratingCount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'title', 'description', 'cuisineType', 'country', 'category',
+          'prepTime', 'cost', 'difficulty', 'image', 'youtubeUrl',
+          'ingredients', 'instructions', 'rating', 'ratingCount',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 2000
+        && data.cuisineType is string && data.cuisineType.size() <= 120
+        && data.country is string && data.country.size() <= 100
+        && data.category is string && data.category.size() <= 100
+        && data.prepTime is string && data.prepTime.size() <= 60
+        && data.cost is string && data.cost.size() <= 60
+        && data.difficulty is string && data.difficulty.size() <= 60
+        && data.image is string && data.image.size() <= 1000
+        && data.youtubeUrl is string && data.youtubeUrl.size() <= 500
+        && isValidStringList(data.ingredients, 50)
+        && isValidStringList(data.instructions, 50)
+        && data.rating is number && data.rating >= 0 && data.rating <= 5
+        && data.ratingCount is number && data.ratingCount >= 0 && data.ratingCount <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: UserRating
+    function isValidUserRating(data) {
+      return data.keys().hasAll(['userId', 'recipeTitle', 'stars', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'recipeTitle', 'stars', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.recipeTitle is string && data.recipeTitle.size() >= 1 && data.recipeTitle.size() <= 200
+        && data.stars is number && data.stars >= 1 && data.stars <= 5
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection: /users/{userId} (PII Isolated - Owner Only)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().lastLoginAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && request.auth.uid == userId
+        && existing().uid == request.auth.uid
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastLoginAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'avatar', 'lastLoginAt']);
+
+      allow delete: if false;
+
+      // Subcollection: /users/{userId}/saved_recipes/{recipeId}
+      match /saved_recipes/{recipeId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(recipeId)
+          && request.auth.uid == userId
+          && (resource == null || existing().userId == request.auth.uid);
+
+        allow list: if isSignedIn()
+          && isValidId(userId)
+          && request.auth.uid == userId
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(recipeId)
+          && request.auth.uid == userId
+          && isValidSavedRecipe(incoming())
+          && incoming().userId == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(recipeId)
+          && isValidSavedRecipe(incoming())
+          && request.auth.uid == userId
+          && existing().userId == request.auth.uid
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'ratingCount', 'updatedAt']);
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(recipeId)
+          && request.auth.uid == userId
+          && existing().userId == request.auth.uid
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+
+      // Subcollection: /users/{userId}/ratings/{ratingId}
+      match /ratings/{ratingId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(ratingId)
+          && request.auth.uid == userId
+          && (resource == null || existing().userId == request.auth.uid);
+
+        allow list: if isSignedIn()
+          && isValidId(userId)
+          && request.auth.uid == userId
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(ratingId)
+          && request.auth.uid == userId
+          && isValidUserRating(incoming())
+          && incoming().userId == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(ratingId)
+          && isValidUserRating(incoming())
+          && request.auth.uid == userId
+          && existing().userId == request.auth.uid
+          && incoming().userId == existing().userId
+          && incoming().recipeTitle == existing().recipeTitle
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().diff(existing()).affectedKeys().hasOnly(['stars', 'updatedAt']);
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(ratingId)
+          && request.auth.uid == userId
+          && existing().userId == request.auth.uid;
+      }
+    }
+
+    // Collection: /explore_and_country/{recipeId} (Read-only published catalog)
+    match /explore_and_country/{recipeId} {
+      allow get: if isSignedIn() && isValidId(recipeId) && existing().isPublished == true;
+      allow list: if isSignedIn() && resource.data.isPublished == true;
+      allow create, update, delete: if false;
+    }
+  }
+}
