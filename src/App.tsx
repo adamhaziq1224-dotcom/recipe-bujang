@@ -33,7 +33,7 @@ import { useAndroidBack } from './native/backButton';
 
 async function generateRecipeFromPantry(ingredientsText: string, countryName?: string, lang: Language = 'ms') {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 25000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 60000);
 
   try {
     const response = await fetch(apiUrl('/api/generate-recipe', lang), {
