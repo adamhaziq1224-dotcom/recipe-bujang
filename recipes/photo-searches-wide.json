@@ -1,0 +1,337 @@
+{
+ "ar-empanadas": [
+  "empanadas argentinas",
+  "empanada carne"
+ ],
+ "au-barramundi": [
+  "barramundi dish",
+  "barramundi fillet plate"
+ ],
+ "au-damper": [
+  "damper bread",
+  "damper australia bread"
+ ],
+ "be-liege-waffles": [
+  "gaufre de Liège",
+  "Liège waffle"
+ ],
+ "ca-maple-salmon": [
+  "maple salmon",
+  "glazed salmon"
+ ],
+ "ch-birchermuesli": [
+  "Birchermüesli",
+  "bircher muesli"
+ ],
+ "ch-barley-soup": [
+  "Bündner Gerstensuppe",
+  "Gerstensuppe"
+ ],
+ "cl-cazuela": [
+  "cazuela chilena",
+  "cazuela de ave"
+ ],
+ "cn-yangzhou-fried-rice": [
+  "Yangzhou fried rice",
+  "Yeung Chow fried rice"
+ ],
+ "cn-sweet-sour-chicken": [
+  "sweet and sour chicken"
+ ],
+ "cn-steamed-fish": [
+  "Chinese steamed fish",
+  "Cantonese steamed fish"
+ ],
+ "cn-jiaozi": [
+  "jiaozi",
+  "chinese dumplings"
+ ],
+ "co-arroz-con-coco": [
+  "arroz con coco",
+  "coconut rice Colombia"
+ ],
+ "cu-moros-y-cristianos": [
+  "moros y cristianos arroz",
+  "arroz moro",
+  "congri"
+ ],
+ "cu-tostones": [
+  "tostones",
+  "fried plantain tostones"
+ ],
+ "de-kartoffelsalat": [
+  "Kartoffelsalat"
+ ],
+ "dk-smorrebrod": [
+  "smørrebrød rejer æg",
+  "smørrebrød"
+ ],
+ "es-seafood-paella": [
+  "paella de marisco",
+  "seafood paella"
+ ],
+ "fi-sauteed-shaved-beef": [
+  "poronkäristys",
+  "käristys"
+ ],
+ "fi-mustikkapiirakka": [
+  "mustikkapiirakka",
+  "blueberry pie Finland"
+ ],
+ "fr-quiche": [
+  "quiche épinards",
+  "spinach quiche"
+ ],
+ "id-sate-madura": [
+  "sate madura",
+  "sate ayam",
+  "chicken satay peanut sauce"
+ ],
+ "in-hyderabadi-biryani": [
+  "Hyderabadi biryani",
+  "mutton biryani"
+ ],
+ "it-risotto-milanese": [
+  "risotto alla milanese",
+  "risotto zafferano"
+ ],
+ "it-gnocchi": [
+  "gnocchi al pomodoro",
+  "gnocchi tomato sauce"
+ ],
+ "it-pesto-pasta": [
+  "trofie al pesto",
+  "pasta al pesto"
+ ],
+ "jp-shoyu-ramen": [
+  "shoyu ramen",
+  "soy sauce ramen"
+ ],
+ "jp-maki-sushi": [
+  "hosomaki",
+  "maki sushi salmon cucumber"
+ ],
+ "jp-onigiri": [
+  "onigiri",
+  "tuna onigiri"
+ ],
+ "jp-kitsune-udon": [
+  "kitsune udon"
+ ],
+ "jp-matcha-mochi": [
+  "matcha daifuku",
+  "matcha mochi"
+ ],
+ "kr-kimchi": [
+  "baechu kimchi",
+  "kimchi"
+ ],
+ "kr-kongnamul-guk": [
+  "kongnamul guk",
+  "kongnamulguk",
+  "콩나물국"
+ ],
+ "ma-couscous-vegetables": [
+  "couscous sept légumes",
+  "couscous Morocco vegetables"
+ ],
+ "mx-tacos-carne-asada": [
+  "tacos carne asada"
+ ],
+ "my-masak-lemak-cili-api": [
+  "ayam masak lemak cili api",
+  "masak lemak cili padi",
+  "gulai lemak ayam"
+ ],
+ "my-sup-daging": [
+  "sup daging",
+  "beef soup Malaysia",
+  "sup tulang"
+ ],
+ "my-wantan-mee": [
+  "wantan mee",
+  "wonton noodles Malaysia",
+  "wanton mee dry"
+ ],
+ "my-ipoh-hor-fun": [
+  "Ipoh hor fun",
+  "kai si hor fun",
+  "Ipoh chicken noodles"
+ ],
+ "my-ayam-varuval": [
+  "chicken varuval",
+  "varuval"
+ ],
+ "my-nasi-briyani-ayam": [
+  "nasi briyani ayam",
+  "nasi beriani",
+  "chicken biryani Malaysia"
+ ],
+ "my-ayam-pongteh": [
+  "ayam pongteh",
+  "pongteh"
+ ],
+ "my-otak-otak": [
+  "otak-otak nyonya",
+  "otak-otak"
+ ],
+ "my-telur-dadar-ikan-bilis": [
+  "telur dadar",
+  "anchovy omelette"
+ ],
+ "my-kangkung-belacan": [
+  "kangkung belacan",
+  "water spinach stir fried"
+ ],
+ "nl-erwtensoep": [
+  "erwtensoep rookworst",
+  "snert soep",
+  "Dutch pea soup"
+ ],
+ "no-fiskesuppe": [
+  "fiskesuppe",
+  "Bergen fish soup"
+ ],
+ "no-kjottkaker": [
+  "kjøttkaker"
+ ],
+ "no-baked-salmon-norway": [
+  "baked salmon cucumber",
+  "baked salmon"
+ ],
+ "nz-green-lipped-mussels": [
+  "green-lipped mussels",
+  "green lipped mussel dish"
+ ],
+ "ph-lumpia-chicken": [
+  "lumpiang shanghai",
+  "lumpia Philippines"
+ ],
+ "pk-chicken-karahi": [
+  "chicken karahi",
+  "karahi Pakistan"
+ ],
+ "pk-aloo-keema": [
+  "aloo keema",
+  "keema aloo",
+  "qeema"
+ ],
+ "sa-mutabbaq": [
+  "mutabbaq",
+  "murtabak Saudi"
+ ],
+ "sa-jareesh": [
+  "jareesh Saudi dish",
+  "jarish food"
+ ],
+ "se-kottbullar": [
+  "köttbullar",
+  "Swedish meatballs"
+ ],
+ "se-artsoppa": [
+  "ärtsoppa"
+ ],
+ "sg-sambal-stingray": [
+  "sambal stingray",
+  "barbecued stingray",
+  "ikan pari bakar"
+ ],
+ "th-larb-gai": [
+  "larb gai",
+  "larb kai",
+  "larb"
+ ],
+ "th-yum-woon-sen": [
+  "yam wun sen",
+  "yum woon sen"
+ ],
+ "th-gai-yang": [
+  "kai yang",
+  "gai yang"
+ ],
+ "th-thai-basil-eggplant": [
+  "eggplant basil Thai",
+  "phat makhuea yao",
+  "pad ma kuea"
+ ],
+ "tn-tunisian-couscous": [
+  "couscous poisson Tunisie",
+  "couscous tunisien"
+ ],
+ "tr-kofte": [
+  "ızgara köfte",
+  "İnegöl köfte",
+  "Turkish meatballs grilled"
+ ],
+ "tr-mercimek": [
+  "mercimek çorbası"
+ ],
+ "us-chili-con-carne": [
+  "chili con carne",
+  "Texas chili"
+ ],
+ "us-bbq-beef-ribs": [
+  "barbecue beef ribs",
+  "smoked beef ribs"
+ ],
+ "vn-banh-mi": [
+  "bánh mì gà",
+  "bánh mì sandwich"
+ ],
+ "vn-bun-cha-chicken": [
+  "bún chả",
+  "bun cha"
+ ],
+ "za-pap": [
+  "pap maize porridge",
+  "pap South Africa food",
+  "mieliepap"
+ ],
+ "sct-cranachan": [
+  "cranachan dessert",
+  "cranachan raspberries oats"
+ ],
+ "my-kek-batik": [
+  "kek batik"
+ ],
+ "my-abuk-abuk": [
+  "abuk-abuk kuih",
+  "kuih abuk"
+ ],
+ "my-kuih-makmur": [
+  "kuih makmur"
+ ],
+ "my-pulut-durian": [
+  "pulut durian",
+  "durian sticky rice"
+ ],
+ "kr-la-galbi": [
+  "LA galbi",
+  "galbi"
+ ],
+ "th-tub-tim-krob": [
+  "thapthim krop"
+ ],
+ "th-bua-loi": [
+  "bua loi",
+  "bualoi"
+ ],
+ "th-tom-yum-gai": [
+  "tom yam kai",
+  "tom yum chicken"
+ ],
+ "th-khao-pad-gai": [
+  "khao phat kai",
+  "khao phat"
+ ],
+ "cn-congee": [
+  "chinese congee"
+ ],
+ "it-biscotti": [
+  "cantucci",
+  "biscotti"
+ ],
+ "in-lemon-rice": [
+  "lemon rice India"
+ ]
+}

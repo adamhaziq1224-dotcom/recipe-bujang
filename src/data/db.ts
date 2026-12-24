@@ -1,3 +1,4 @@
+import extraPhotos from './extraPhotos.json';
 import type { Recipe, StoredRecipe } from './types';
 
 /**
@@ -6,6 +7,7 @@ import type { Recipe, StoredRecipe } from './types';
  * To change the structure, add a new step to MIGRATIONS. Never edit an old step:
  * phones that already have the app only run the steps they have not run yet.
  */
+const EXTRA_PHOTOS = extraPhotos as Record<string, StoredRecipe['image']>;
 const DB_NAME = 'pantry-pintar';
 
 export interface DownloadRecord {
@@ -88,7 +90,9 @@ export function nameKey(name: string): string {
 // ---------------------------------------------------------------- recipes
 
 export async function getAllRecipes(): Promise<StoredRecipe[]> {
-  return result((await store('recipes')).getAll());
+  const recipes: StoredRecipe[] = await result((await store('recipes')).getAll());
+  // Some downloaded recipes got their photo after their file was published.
+  return recipes.map((r) => (r.image || !(r.id in EXTRA_PHOTOS) ? r : { ...r, image: EXTRA_PHOTOS[r.id] }));
 }
 
 export async function getRecipe(id: string): Promise<StoredRecipe | undefined> {

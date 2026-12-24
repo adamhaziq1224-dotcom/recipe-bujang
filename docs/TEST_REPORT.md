@@ -8,7 +8,7 @@
 | Malaysia has 50 or more complete recipes without Load More | Pass: 57 |
 | Popular cuisines | Pass: US, Japan, South Korea and Indonesia 20 each; China, Thailand, India and Italy 15 each |
 | Other countries | Pass: 5 each, 51 countries in total |
-| Photos show the right dish | 342 of 439 recipes have a photo that was looked at one by one. No photo is used twice. The other 97 show a neutral placeholder. |
+| Photos show the right dish | 431 of 439 recipes have a photo that was looked at one by one. No photo is used twice. The other 8 show a neutral placeholder. |
 | Load More downloads only the chosen country | Pass, with the packaged files on a test server |
 | No duplicates after repeated downloads | Pass |
 | Downloaded recipes work offline | Pass on Android in airplane mode |
@@ -29,8 +29,8 @@
 
 ## Not tested, or limited
 
-- **Load More from the real Google Drive.** The files are uploaded and match, but the folder is private and the live
-  server runs the old version. Until the folder is shared and the server updated, Load More shows a download error.
+- **Load More on the live server.** The Drive folder is shared by link, and this project's server reads all files from it
+  correctly on a PC. The live server on Render must still be updated to the new version.
 - **Real Google login**, and a real phone with this version.
 - **The recipes have not been cooked.** They were written with AI assistance. Test them, and have a fluent speaker read
   the Malay, before a public release.
