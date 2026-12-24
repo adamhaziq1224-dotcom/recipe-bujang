@@ -4,19 +4,15 @@ import { Capacitor } from '@capacitor/core';
 // The Android app has no server inside it, so it needs the full address of one:
 // - VITE_API_BASE_URL (in .env) for a hosted server, e.g. https://my-server.example.com
 // - `--mode localtest` for a server on this PC, reached through `adb reverse tcp:3000 tcp:3000`
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.MODE === 'localtest' ? 'http://127.0.0.1:3000' : '')
-).replace(/\/+$/, '');
+const API_BASE_URL = Capacitor.isNativePlatform()
+  ? (import.meta.env.MODE === 'localtest' ? 'http://127.0.0.1:3000' : import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+  : '';
 
-export function apiUrl(path: string, lang: 'ms' | 'en'): string {
-  if (!API_BASE_URL && Capacitor.isNativePlatform()) {
-    throw new Error(
-      lang === 'en'
-        ? 'The AI server is not set up for this app yet.'
-        : 'Pelayan AI belum disediakan untuk aplikasi ini.'
-    );
-  }
+/** Thrown when the Android app was built without a server address. */
+export class ServerNotConfiguredError extends Error {}
+
+export function apiUrl(path: string): string {
+  if (!API_BASE_URL && Capacitor.isNativePlatform()) throw new ServerNotConfiguredError();
   return `${API_BASE_URL}${path}`;
 }
 

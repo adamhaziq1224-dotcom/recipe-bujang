@@ -1,4 +1,5 @@
 import React from 'react';
+import { TRANSLATIONS } from '../utils/translations';
 import { ChefHat } from 'lucide-react';
 
 interface State {
@@ -27,6 +28,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
 
   render() {
     if (this.state.hasError) {
+      const t = TRANSLATIONS[localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'];
       return (
         <div className="min-h-screen w-full bg-[#f5f5f0] flex items-center justify-center p-6 font-sans text-[#2d2d2a]">
           <div className="bg-white rounded-[32px] p-8 max-w-md w-full border border-[#e5e5df] shadow-xl text-center space-y-4">
@@ -34,16 +36,16 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
               <ChefHat className="w-7 h-7" />
             </div>
             <h2 className="text-xl font-serif font-bold italic text-[#3a3a2a]">
-              Something went wrong
+              {t.crashTitle}
             </h2>
             <p className="text-xs text-[#8e8e8e] break-words">
-              {this.state.errorMessage}
+              {t.crashText}
             </p>
             <button
               onClick={() => window.location.reload()}
               className="w-full bg-[#5a5a40] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#4a4a35] transition-colors cursor-pointer"
             >
-              Reload App
+              {t.reload}
             </button>
           </div>
         </div>

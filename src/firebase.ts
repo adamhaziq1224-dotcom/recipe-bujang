@@ -13,10 +13,8 @@ import {
 import {
   getFirestore,
   doc,
-  getDoc,
   getDocFromServer,
-  getDocs,
-  updateDoc,
+  getDocsFromServer,
   deleteDoc,
   collection,
   query,
@@ -28,6 +26,7 @@ import {
 import { Capacitor } from '@capacitor/core';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import firebaseConfig from '../firebase-applet-config.json';
+import { deleteFavourite, getFavourites, replaceFavourites } from './data/db';
 import { GUEST_UID, addGuestRecipe, getGuestRecipes, removeGuestRecipe } from './guest';
 
 const app = initializeApp(firebaseConfig);
@@ -242,41 +241,44 @@ export interface SavedRecipeInput {
   ratingCount?: number;
 }
 
-function toRecipeItem(id: string, data: any) {
-  return {
-    ...data,
-    id,
-    cuisine_type: data.cuisineType,
-    youtube_url: data.youtubeUrl,
-    rating_count: data.ratingCount,
-  };
+/** A saved recipe as stored. When `id` is a recipe in the app, the app shows that recipe in the chosen language. */
+export interface SavedRecipe extends SavedRecipeInput {
+  id: string;
 }
 
-export async function fetchUserSavedRecipes(uid: string): Promise<any[]> {
-  if (!uid || !VALID_ID_REGEX.test(uid)) return [];
-  if (uid === GUEST_UID) return getGuestRecipes().map((r) => toRecipeItem(r.id, r));
+export interface SavedList {
+  items: SavedRecipe[];
+  /** True when the server could not be reached and this is the copy on the device. */
+  offline: boolean;
+}
+
+export async function fetchUserSavedRecipes(uid: string): Promise<SavedList> {
+  if (uid === GUEST_UID) return { items: (await getGuestRecipes()) as SavedRecipe[], offline: false };
+  if (!uid || !VALID_ID_REGEX.test(uid)) return { items: [], offline: false };
   const colPath = `users/${uid}/saved_recipes`;
   try {
-    const q = query(
-      collection(db, 'users', uid, 'saved_recipes'),
-      where('userId', '==', uid),
-      limit(50)
+    const snap = await getDocsFromServer(
+      query(collection(db, 'users', uid, 'saved_recipes'), where('userId', '==', uid), limit(200))
     );
-    const snap = await getDocs(q);
-    const items = snap.docs.map((d) => toRecipeItem(d.id, d.data()));
-    // Sort newest first in memory (avoids requiring a custom composite index)
-    items.sort((a: any, b: any) => {
-      const aSec = a.createdAt?.seconds ?? 0;
-      const bSec = b.createdAt?.seconds ?? 0;
-      return bSec - aSec;
+    // Sorted here so no composite index is needed.
+    const rows = snap.docs
+      .map((d) => ({ id: d.id, data: d.data(), savedAt: (d.data().createdAt?.seconds ?? 0) * 1000 }))
+      .sort((a, b) => b.savedAt - a.savedAt);
+    const items = rows.map(({ id, data }) => {
+      const { createdAt, updatedAt, ...rest } = data;
+      return { ...rest, id } as SavedRecipe;
     });
-    return items;
+    await replaceFavourites(uid, rows.map((r, i) => ({ uid, id: r.id, savedAt: r.savedAt, data: items[i] })));
+    return { items, offline: false };
   } catch (error) {
+    const copy = await getFavourites(uid);
+    if (copy.length) return { items: copy.map((f) => ({ ...f.data, id: f.id }) as SavedRecipe), offline: true };
     handleFirestoreError(error, OperationType.LIST, colPath);
   }
 }
 
-export async function saveUserRecipe(uid: string, input: SavedRecipeInput): Promise<string> {
+/** Pass `id` for a recipe that is in the app, so it can be shown in either language later. */
+export async function saveUserRecipe(uid: string, input: SavedRecipeInput, id?: string): Promise<string> {
   if (!uid || !VALID_ID_REGEX.test(uid)) {
     throw new Error('Invalid user ID.');
   }
@@ -285,18 +287,18 @@ export async function saveUserRecipe(uid: string, input: SavedRecipeInput): Prom
     await syncUserProfile(currentUser);
   }
 
-  const recipeId = sanitizeDocId(input.title, 'recipe');
+  const recipeId = id ?? sanitizeDocId(input.title, 'recipe');
   const docPath = `users/${uid}/saved_recipes/${recipeId}`;
   const recipeRef = doc(db, 'users', uid, 'saved_recipes', recipeId);
 
   const ratingNum =
     typeof input.rating === 'number' && !Number.isNaN(input.rating)
       ? Math.min(5, Math.max(0, Number(input.rating)))
-      : 4.8;
+      : 0;
   const ratingCountNum =
     typeof input.ratingCount === 'number' && !Number.isNaN(input.ratingCount)
       ? Math.min(1000000, Math.max(0, Math.round(Number(input.ratingCount))))
-      : 1;
+      : 0;
 
   const recipeData = {
     userId: uid,
@@ -317,7 +319,7 @@ export async function saveUserRecipe(uid: string, input: SavedRecipeInput): Prom
   };
 
   if (uid === GUEST_UID) {
-    addGuestRecipe(recipeId, recipeData);
+    await addGuestRecipe(recipeId, recipeData);
     return recipeId;
   }
 
@@ -345,38 +347,15 @@ export async function deleteUserRecipe(uid: string, recipeId: string): Promise<v
     return;
   }
   if (uid === GUEST_UID) {
-    removeGuestRecipe(recipeId);
+    await removeGuestRecipe(recipeId);
     return;
   }
   const docPath = `users/${uid}/saved_recipes/${recipeId}`;
   try {
     await deleteDoc(doc(db, 'users', uid, 'saved_recipes', recipeId));
+    await deleteFavourite(uid, recipeId);
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, docPath);
-  }
-}
-
-export async function updateSavedRecipeRating(
-  uid: string,
-  recipeId: string,
-  rating: number,
-  ratingCount: number
-): Promise<void> {
-  if (!uid || !VALID_ID_REGEX.test(uid) || !recipeId || !VALID_ID_REGEX.test(recipeId)) {
-    return;
-  }
-  const docPath = `users/${uid}/saved_recipes/${recipeId}`;
-  const recipeRef = doc(db, 'users', uid, 'saved_recipes', recipeId);
-  try {
-    const snap = await getDoc(recipeRef);
-    if (!snap.exists()) return;
-    await updateDoc(recipeRef, {
-      rating: Math.min(5, Math.max(0, Number(rating))),
-      ratingCount: Math.min(1000000, Math.max(0, Math.round(Number(ratingCount)))),
-      updatedAt: serverTimestamp(),
-    });
-  } catch (error) {
-    handleFirestoreError(error, OperationType.UPDATE, docPath);
   }
 }
 
@@ -412,44 +391,5 @@ export async function saveUserRating(uid: string, recipeTitle: string, stars: nu
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, docPath);
-  }
-}
-
-export async function fetchUserRatingsMap(uid: string): Promise<Record<string, number>> {
-  if (!uid || !VALID_ID_REGEX.test(uid)) return {};
-  const colPath = `users/${uid}/ratings`;
-  try {
-    const q = query(
-      collection(db, 'users', uid, 'ratings'),
-      where('userId', '==', uid),
-      limit(100)
-    );
-    const snap = await getDocs(q);
-    const map: Record<string, number> = {};
-    snap.docs.forEach((d) => {
-      const data = d.data();
-      if (typeof data.recipeTitle === 'string' && typeof data.stars === 'number') {
-        map[data.recipeTitle] = data.stars;
-      }
-    });
-    return map;
-  } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, colPath);
-  }
-}
-
-export async function fetchExploreCatalogFromFirestore(): Promise<any[]> {
-  if (!auth.currentUser) return [];
-  const colPath = 'explore_and_country';
-  try {
-    const q = query(
-      collection(db, colPath),
-      where('isPublished', '==', true),
-      limit(50)
-    );
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-  } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, colPath);
   }
 }

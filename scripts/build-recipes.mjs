@@ -7,6 +7,7 @@
 //   > about ms || about en
 //   - ingredient ms || ingredient en
 //   + step ms || step en
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -154,10 +155,16 @@ function main() {
   const out = path.join(ROOT, 'public', 'data', 'recipes');
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
+  const hash = crypto.createHash('sha256');
   for (const [country, recipes] of builtIn) {
     const withImages = recipes.map((r) => ({ ...r, image: images[r.id] || null }));
-    fs.writeFileSync(path.join(out, `${country}.json`), JSON.stringify(withImages));
+    const text = JSON.stringify(withImages);
+    hash.update(text);
+    fs.writeFileSync(path.join(out, `${country}.json`), text);
   }
+  // The app copies the recipes into its database again only when this version changes.
+  const countries = Object.fromEntries([...builtIn].map(([c, r]) => [c, r.length]));
+  fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ version: hash.digest('hex').slice(0, 16), countries }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) main();

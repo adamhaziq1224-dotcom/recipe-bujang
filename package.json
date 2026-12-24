@@ -10,8 +10,12 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "android:sync": "vite build && cap sync android",
-    "android:sync:localtest": "vite build --mode localtest && cap sync android"
+    "android:sync": "npm run build && cap sync android",
+    "android:sync:localtest": "npm run recipes && vite build --mode localtest && cap sync android",
+    "recipes": "node scripts/build-recipes.mjs",
+    "recipes:check": "node scripts/build-recipes.mjs --check",
+    "predev": "node scripts/build-recipes.mjs",
+    "prebuild": "node scripts/build-recipes.mjs"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^9.0.0",
@@ -39,6 +43,8 @@
     "@capacitor/cli": "^9.2.1",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.1.14",
