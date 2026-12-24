@@ -3,6 +3,7 @@
 //   node scripts/build-recipes.mjs --check  check only
 //
 // Format of one recipe (every text line is "Malay || English"):
+//   = XX      country code, for files with several countries
 //   @ slug | name ms | name en | cuisine | category | origin ms | origin en | servings | prep min | cook min | difficulty | contains | Wikipedia title
 //   > about ms || about en
 //   - ingredient ms || ingredient en
@@ -49,6 +50,10 @@ function parseFile(file, country) {
     if (!line || line.startsWith('#')) return;
     const mark = line[0];
     const body = line.slice(1).trim();
+    if (mark === '=') {
+      country = body;
+      return;
+    }
 
     if (mark === '@') {
       const f = body.split('|').map((s) => s.trim());
@@ -120,17 +125,20 @@ export function loadSet(set) {
   if (!fs.existsSync(dir)) return new Map();
   const byCountry = new Map();
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort()) {
-    const country = file.match(/^[A-Z]+/)[0];
-    byCountry.set(country, [...(byCountry.get(country) || []), ...parseFile(path.join(dir, file), country)]);
+    // The country is the start of the file name, or a line "= XX" inside the file.
+    for (const r of parseFile(path.join(dir, file), file.match(/^[A-Z]*/)[0])) {
+      byCountry.set(r.country, [...(byCountry.get(r.country) || []), r]);
+    }
   }
   return byCountry;
 }
 
-function main() {
-  const builtIn = loadSet('built-in');
-  const ids = new Set();
-  for (const [country, recipes] of builtIn) {
-    const names = new Map();
+/** Checks every recipe. `others` are recipes that must not be repeated. Stops the script when anything is wrong. */
+export function checkSet(set, others = new Map()) {
+  const ids = new Set([...others.values()].flat().map((r) => r.id));
+  const before = ids.size;
+  for (const [country, recipes] of set) {
+    const names = new Map((others.get(country) || []).flatMap((r) => [[norm(r.name.ms), r.id], [norm(r.name.en), r.id]]));
     for (const r of recipes) {
       checkRecipe(r);
       if (ids.has(r.id)) fail(r.where, `duplicate id ${r.id}`);
@@ -147,7 +155,12 @@ function main() {
     console.error(`\n${problems.length} problem(s):\n${problems.join('\n')}`);
     process.exit(1);
   }
-  console.log(`\nAll ${ids.size} recipes are complete in both languages.`);
+  console.log(`\nAll ${ids.size - before} recipes are complete in both languages.`);
+}
+
+function main() {
+  const builtIn = loadSet('built-in');
+  checkSet(builtIn);
   if (checkOnly) return;
 
   const imagesFile = path.join(ROOT, 'recipes', 'images.json');

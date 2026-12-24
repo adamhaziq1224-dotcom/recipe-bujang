@@ -53,7 +53,7 @@ async function request(path: string): Promise<Response> {
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 const isTextList = (v: unknown, min: number): v is string[] => Array.isArray(v) && v.length >= min && v.every(isText);
 const isPhoto = (v: any) =>
-  v === null || (/^https:\/\/upload\.wikimedia\.org\//.test(v?.src) && isText(v.author) && isText(v.licence) && /^https:\/\//.test(v.page));
+  v === null || (/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(v?.src) && isText(v.author) && isText(v.licence) && /^https:\/\//.test(v.page));
 
 /** A recipe is accepted only when both languages are complete and it belongs to the requested country. */
 export function isValidRecipe(r: any, country: string): r is Recipe {

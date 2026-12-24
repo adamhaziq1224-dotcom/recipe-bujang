@@ -9,3 +9,6 @@ coverage/
 
 # Built from recipes/ by scripts/build-recipes.mjs
 public/data/
+
+# Built by scripts/build-datasets.mjs, then uploaded to Google Drive
+drive-upload/

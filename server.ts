@@ -1,6 +1,8 @@
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
+import crypto from 'crypto';
+import fs from 'fs';
 import path from 'path';
 import 'dotenv/config';
 
@@ -63,6 +65,105 @@ function limitRecipeRequests(req: express.Request, res: express.Response, next: 
   clients.set(id, client);
   daily.count++;
   next();
+}
+
+// ---------------------------------------------------------------------------
+// "Load More Recipes": the app asks this server, and the server reads the files
+// from Google Drive. The files are shared as "anyone with the link can view", so
+// no Google account, key or token is needed here or in the app.
+// ---------------------------------------------------------------------------
+interface DriveFile {
+  file: string;
+  version: number;
+  count: number;
+  bytes: number;
+  sha256: string;
+  driveId: string;
+}
+interface DriveManifest {
+  format: number;
+  version: string;
+  countries: Record<string, DriveFile[]>;
+}
+
+const DRIVE_ID = /^[\w-]{20,80}$/;
+const MANIFEST_MS = 10 * 60 * 1000;
+const MAX_DATASET_BYTES = 5 * 1024 * 1024;
+
+function manifestDriveId(): string {
+  if (process.env.DRIVE_MANIFEST_ID) return process.env.DRIVE_MANIFEST_ID;
+  try {
+    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'recipes/drive.json'), 'utf8')).manifestId || '';
+  } catch {
+    return '';
+  }
+}
+
+async function readDriveFile(id: string): Promise<Buffer> {
+  if (!DRIVE_ID.test(id)) throw new Error('Drive file id is missing or invalid');
+  const res = await fetch(`https://drive.google.com/uc?export=download&id=${id}`, { signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) throw new Error(`Drive answered ${res.status}`);
+  // A sign-in or warning page instead of the file means it is not shared by link.
+  if ((res.headers.get('content-type') || '').includes('text/html')) throw new Error('Drive file is not shared by link');
+  const data = Buffer.from(await res.arrayBuffer());
+  if (data.length > MAX_DATASET_BYTES) throw new Error('Drive file is too large');
+  return data;
+}
+
+let manifestCopy: { data: DriveManifest; readAt: number } | null = null;
+const datasetCopies = new Map<string, Buffer>();
+
+async function readManifest(): Promise<DriveManifest> {
+  if (manifestCopy && Date.now() - manifestCopy.readAt < MANIFEST_MS) return manifestCopy.data;
+  try {
+    const data: DriveManifest = JSON.parse((await readDriveFile(manifestDriveId())).toString('utf8'));
+    if (!data.countries || typeof data.format !== 'number') throw new Error('Manifest has the wrong shape');
+    manifestCopy = { data, readAt: Date.now() };
+    return data;
+  } catch (error) {
+    if (manifestCopy) return manifestCopy.data; // Keep working with the last good copy.
+    throw error;
+  }
+}
+
+function addDatasetRoutes(app: express.Express) {
+  app.get('/api/datasets/manifest', async (_req, res) => {
+    try {
+      const manifest = await readManifest();
+      const countries = Object.fromEntries(
+        Object.entries(manifest.countries).map(([id, files]) => [id, files.map(({ driveId, ...rest }) => rest)])
+      );
+      res.json({ format: manifest.format, version: manifest.version, countries });
+    } catch (error) {
+      console.error('Recipe manifest:', error);
+      res.status(503).json({ error: 'datasets-unavailable' });
+    }
+  });
+
+  app.get('/api/datasets/:country/:file', async (req, res) => {
+    try {
+      const { country, file } = req.params;
+      const manifest = await readManifest();
+      // Only files listed in the manifest can be requested.
+      const files = Object.hasOwn(manifest.countries, country) ? manifest.countries[country] : [];
+      const entry = files.find((f) => f.file === file);
+      if (!entry) {
+        res.status(404).json({ error: 'not-found' });
+        return;
+      }
+      let data = datasetCopies.get(entry.sha256);
+      if (!data) {
+        data = await readDriveFile(entry.driveId);
+        if (crypto.createHash('sha256').update(data).digest('hex') !== entry.sha256) throw new Error(`${country}/${file} does not match the manifest`);
+        if (datasetCopies.size >= 40) datasetCopies.delete(datasetCopies.keys().next().value!);
+        datasetCopies.set(entry.sha256, data);
+      }
+      res.type('application/json').send(data);
+    } catch (error) {
+      console.error('Recipe dataset:', error);
+      res.status(503).json({ error: 'datasets-unavailable' });
+    }
+  });
 }
 
 async function startServer() {
@@ -242,6 +343,8 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
       });
     }
   });
+
+  addDatasetRoutes(app);
 
   // Used by the host's health check, and to wake a sleeping server.
   app.get('/api/health', (_req, res) => {
