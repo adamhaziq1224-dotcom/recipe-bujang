@@ -1,0 +1,140 @@
+# Viral Food, drinks that are downloaded from Google Drive.
+# Dalgona Coffee is in recipes/extra. scripts/build-datasets.mjs adds it to this file, with the same id.
+
+= JP
+
+@ hojicha-latte | Hojicha Latte | Hojicha Latte | japanese | drink | Kyoto | Kyoto | 2 | 5 | 5 | easy | milk | Hōjicha
+* viral: drink
+> Teh hijau panggang yang lembut dan berbau karamel dengan susu. || Gentle roasted green tea with a caramel scent, and milk.
+- 1 sudu besar serbuk hojicha || 1 tbsp hojicha powder
+- 80 ml air panas || 80 ml hot water
+- 1 1/2 sudu besar gula perang || 1 1/2 tbsp brown sugar
+- 400 ml susu segar || 400 ml fresh milk
++ Ayak serbuk hojicha ke dalam mangkuk. || Sift the hojicha powder into a bowl.
++ Tuang air panas, masukkan gula perang dan pukul hingga tidak berketul. || Pour in the hot water, add the brown sugar and whisk until there are no lumps.
++ Hangatkan susu hingga berwap dan pukul hingga berbuih. || Heat the milk until steaming and whisk until frothy.
++ Bahagikan hojicha ke dalam dua cawan dan tuang susu. Untuk versi sejuk, gunakan susu sejuk dan ais. || Divide the hojicha between two cups and pour in the milk. For a cold version, use cold milk and ice.
+
+= MY
+
+@ matcha-coconut | Matcha Kelapa | Coconut Matcha | malaysian-fusion | drink | Kafe moden Malaysia | Modern Malaysian cafés | 2 | 10 | 0 | easy | none | Matcha
+* viral: drink
+> Air kelapa sejuk di bawah lapisan matcha dan krim santan. || Chilled coconut water under a layer of matcha and coconut cream.
+- 400 ml air kelapa sejuk || 400 ml chilled coconut water
+- 2 sudu teh serbuk matcha || 2 tsp matcha powder
+- 60 ml air panas, 80°C || 60 ml hot water, 80°C
+- 100 ml krim kelapa sejuk || 100 ml chilled coconut cream
+- 1 sudu besar gula aising || 1 tbsp icing sugar
+- 2 cawan ais || 2 cups ice
++ Isi dua gelas dengan ais dan air kelapa. || Fill two glasses with the ice and coconut water.
++ Pukul krim kelapa dengan gula aising hingga pekat sedikit. || Whisk the coconut cream with the icing sugar until slightly thick.
++ Ayak matcha, tuang air panas dan pukul hingga berbuih. || Sift the matcha, pour in the hot water and whisk until frothy.
++ Kaup balik separuh matcha ke dalam krim kelapa dan sudukan di atas minuman. || Fold half the matcha into the coconut cream and spoon it over the drinks.
++ Siram baki matcha di atas dan hidangkan segera. || Drizzle the remaining matcha on top and serve at once.
+
+@ buttercream-latte | Latte Krim Mentega | Buttercream Latte | malaysian-fusion | drink | Kafe di Malaysia dan Indonesia | Cafés in Malaysia and Indonesia | 2 | 10 | 5 | easy | milk | Latte
+* viral: drink
+> Kopi susu ais dengan krim mentega yang masin manis di atas. || Iced milk coffee with a sweet and salty butter cream on top.
+- 120 ml espreso atau kopi pekat || 120 ml espresso or strong coffee
+- 300 ml susu segar sejuk || 300 ml cold fresh milk
+- 20 g mentega || 20 g butter
+- 2 sudu besar susu pekat manis || 2 tbsp sweetened condensed milk
+- 100 ml krim putar sejuk || 100 ml cold whipping cream
+- 1 secubit garam || 1 pinch salt
+- 1 1/2 cawan ais || 1 1/2 cups ice
++ Cairkan mentega dengan api perlahan. Kacau masuk susu pekat dan garam, dan sejukkan hingga suam. || Melt the butter over low heat. Stir in the condensed milk and salt, and cool until lukewarm.
++ Pukul krim putar hingga pekat tetapi masih boleh dituang. || Whip the cream until thick but still pourable.
++ Pukul masuk campuran mentega hingga sebati dan licin. || Whisk in the butter mixture until even and smooth.
++ Isi dua gelas dengan ais, susu dan kopi. || Fill two glasses with ice, milk and coffee.
++ Sudukan krim mentega di atas dan minum segera. || Spoon the butter cream on top and drink at once.
+
+= ES
+
+@ spanish-latte | Spanish Latte | Spanish Latte | spanish | drink | Diilhamkan oleh kopi susu pekat Sepanyol | Inspired by Spanish coffee with condensed milk | 1 | 5 | 0 | easy | milk | Café bombón
+* viral: drink
+> Espreso dengan susu dan susu pekat manis, lembut dan berkrim. || Espresso with fresh and condensed milk, smooth and creamy.
+- 60 ml espreso atau kopi pekat || 60 ml espresso or strong coffee
+- 1 1/2 sudu besar susu pekat manis || 1 1/2 tbsp sweetened condensed milk
+- 180 ml susu segar sejuk || 180 ml cold fresh milk
+- 1 cawan ais || 1 cup ice
++ Letak susu pekat di dasar gelas. || Put the condensed milk at the bottom of a glass.
++ Tuang susu segar sejuk dan kacau hingga susu pekat larut. || Pour in the cold fresh milk and stir until the condensed milk dissolves.
++ Masukkan ais hingga penuh. || Fill the glass with ice.
++ Tuang espreso perlahan-lahan di atas. Untuk versi panas, hangatkan susu dan tinggalkan ais. || Slowly pour the espresso on top. For a hot version, warm the milk and leave out the ice.
+
+= VN
+
+@ vietnamese-coffee | Kopi Ais Vietnam | Vietnamese Iced Coffee | vietnamese | drink | Bandar Ho Chi Minh | Ho Chi Minh City | 1 | 2 | 6 | easy | milk | Vietnamese iced coffee
+* viral: drink
+> Kopi titis yang pekat dengan susu pekat manis dan ais. || Strong drip coffee with condensed milk and ice.
+- 3 sudu besar serbuk kopi robusta kasar || 3 tbsp coarse robusta coffee grounds
+- 120 ml air panas, 95°C || 120 ml hot water, 95°C
+- 2 sudu besar susu pekat manis || 2 tbsp sweetened condensed milk
+- 1 cawan ais || 1 cup ice
++ Letak susu pekat dalam gelas tahan panas. || Put the condensed milk in a heatproof glass.
++ Isi penapis phin dengan serbuk kopi, tekan perlahan dan letak di atas gelas. || Fill a phin filter with the coffee grounds, press lightly and set it on the glass.
++ Tuang 20 ml air panas dan biarkan 30 saat supaya kopi kembang. || Pour in 20 ml of the hot water and leave for 30 seconds so the coffee swells.
++ Tuang baki air, tutup dan biarkan menitis 4 hingga 5 minit. || Pour in the remaining water, cover and let it drip for 4 to 5 minutes.
++ Kacau kopi dengan susu pekat dan tuang ke atas ais. || Stir the coffee with the condensed milk and pour over the ice.
+
+= US
+
+@ dirty-matcha | Dirty Matcha | Dirty Matcha | american | drink | Kafe moden | Modern coffee shops | 1 | 8 | 0 | easy | milk | Matcha
+* viral: drink
+> Matcha latte ais dengan satu syot espreso, berlapis hijau, putih dan perang. || Iced matcha latte with a shot of espresso, in layers of green, white and brown.
+- 2 sudu teh serbuk matcha || 2 tsp matcha powder
+- 60 ml air panas, 80°C || 60 ml hot water, 80°C
+- 1 sudu besar sirap gula || 1 tbsp sugar syrup
+- 180 ml susu segar sejuk || 180 ml cold fresh milk
+- 30 ml espreso || 30 ml espresso
+- 1 cawan ais || 1 cup ice
++ Ayak matcha, tuang air panas dan pukul hingga berbuih. || Sift the matcha, pour in the hot water and whisk until frothy.
++ Campur matcha dengan sirap dan tuang ke dalam gelas. || Mix the matcha with the syrup and pour into a glass.
++ Isi dengan ais dan tuang susu perlahan-lahan. || Fill with ice and slowly pour in the milk.
++ Tuang espreso di atas belakang sudu supaya terapung. || Pour the espresso over the back of a spoon so it floats.
+
+@ chocolate-frappe | Frappé Coklat | Chocolate Frappé | american | drink | Rantaian kafe Amerika Syarikat | American coffee shops | 2 | 8 | 0 | easy | milk | Frappé coffee
+* viral: drink
+> Minuman coklat ais kisar yang pekat dengan krim putar. || A thick blended ice chocolate drink with whipped cream.
+- 3 sudu besar serbuk koko || 3 tbsp cocoa powder
+- 4 sudu besar gula || 4 tbsp sugar
+- 3 sudu besar air panas || 3 tbsp hot water
+- 1 cawan susu segar sejuk || 1 cup cold fresh milk
+- 2 1/2 cawan ais || 2 1/2 cups ice
+- 100 ml krim putar, dipukul || 100 ml whipping cream, whipped
+- 2 sudu besar coklat gelap parut || 2 tbsp grated dark chocolate
++ Kacau koko, gula dan air panas menjadi pes yang licin. || Stir the cocoa, sugar and hot water into a smooth paste.
++ Masukkan pes, susu dan ais ke dalam pengisar. || Put the paste, milk and ice in a blender.
++ Kisar 40 saat hingga pekat dan halus. || Blend for 40 seconds until thick and fine.
++ Tuang ke dalam dua gelas. Letak krim putar dan coklat parut di atas. || Pour into two glasses. Top with whipped cream and grated chocolate.
+
+= TH
+
+@ mango-smoothie | Smoothie Mangga | Mango Smoothie | thai | drink | Gerai tepi jalan Bangkok | Bangkok street stalls | 2 | 10 | 0 | easy | milk | Smoothie
+* viral: drink
+> Mangga manis yang dikisar dengan yogurt dan ais. || Sweet mango blended with yoghurt and ice.
+- 2 biji mangga masak, kira-kira 400 g isi || 2 ripe mangoes, about 400 g flesh
+- 1/2 cawan yogurt asli || 1/2 cup plain yoghurt
+- 1/2 cawan susu segar sejuk || 1/2 cup cold fresh milk
+- 1 sudu besar madu || 1 tbsp honey
+- 1 sudu besar jus limau nipis || 1 tbsp lime juice
+- 1 cawan ais || 1 cup ice
++ Kupas mangga dan potong dadu. Simpan beberapa ketul untuk hiasan. || Peel and dice the mangoes. Keep a few pieces for the top.
++ Masukkan mangga, yogurt, susu, madu dan jus limau ke dalam pengisar. || Put the mango, yoghurt, milk, honey and lime juice in a blender.
++ Tambah ais dan kisar 1 minit hingga licin. || Add the ice and blend for 1 minute until smooth.
++ Tuang ke dalam gelas dan letak ketulan mangga di atas. || Pour into glasses and top with the mango pieces.
+
+= KR
+
+@ strawberry-milk | Susu Strawberi Korea | Korean Strawberry Milk | korean | drink | Kafe di Seoul | Cafés in Seoul | 2 | 20 | 0 | easy | milk | Flavored milk
+* viral: drink
+> Strawberi segar yang dihancurkan dengan gula dan susu sejuk. || Fresh strawberries crushed with sugar, topped with cold milk.
+- 300 g strawberi || 300 g strawberries
+- 4 sudu besar gula || 4 tbsp sugar
+- 1 sudu teh jus lemon || 1 tsp lemon juice
+- 500 ml susu segar sejuk || 500 ml cold fresh milk
+- 1 cawan ais || 1 cup ice
++ Lenyek dua pertiga strawberi dengan gula dan jus lemon. || Mash two thirds of the strawberries with the sugar and lemon juice.
++ Biarkan 15 minit hingga gula larut dan menjadi sirap. || Leave for 15 minutes until the sugar dissolves into a syrup.
++ Potong dadu baki strawberi dan gaul masuk. || Dice the remaining strawberries and mix them in.
++ Bahagikan ke dalam dua gelas, tambah ais dan tuang susu. Kacau sebelum diminum. || Divide between two glasses, add ice and pour in the milk. Stir before drinking.

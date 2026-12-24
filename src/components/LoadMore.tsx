@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, CircleAlert, CloudDownload, RefreshCw } from 'lucide-react';
-import type { Country } from '../data/countries';
-import { DownloadError, DownloadProblem, DownloadStage, loadMoreRecipes } from '../data/downloads';
+import { DownloadError, DownloadProblem, DownloadStage } from '../data/downloads';
 import { fill, Language, Translation, TRANSLATIONS } from '../utils/translations';
 import { btnOutline } from './ui';
 
@@ -10,7 +9,10 @@ export const downloadStatus = (s: DownloadStage, t: Translation) =>
   s.stage === 'checking' ? t.checkingRecipes : s.stage === 'downloading' ? fill(t.downloadingRecipes, { percent: s.percent }) : t.savingRecipes;
 
 interface Props {
-  country: Country;
+  /** Whose recipes are added: a country or a collection, in the current language. */
+  name: string;
+  /** Downloads the next file. Answers how many recipes were new, or null when there is nothing left. */
+  load: (report: (stage: DownloadStage) => void) => Promise<number | null>;
   lang: Language;
   onAdded: () => Promise<void>;
 }
@@ -22,15 +24,14 @@ type State =
   | { kind: 'complete' }
   | { kind: 'error'; problem: DownloadProblem };
 
-export function LoadMore({ country, lang, onAdded }: Props) {
+export function LoadMore({ name, load, lang, onAdded }: Props) {
   const t = TRANSLATIONS[lang];
-  const name = country.name[lang];
   const [state, setState] = useState<State>({ kind: 'idle' });
 
   const start = async () => {
     if (state.kind === 'busy') return;
     try {
-      const added = await loadMoreRecipes(country.id, (stage) => setState({ kind: 'busy', stage }));
+      const added = await load((stage) => setState({ kind: 'busy', stage }));
       if (added === null) return setState({ kind: 'complete' });
       await onAdded();
       setState({ kind: 'done', added });

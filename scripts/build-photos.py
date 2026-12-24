@@ -47,7 +47,7 @@ def large(rid, n, url):
 
 
 extra_ids = set()
-for f in (ROOT / "drive-upload/PantryPintar/datasets").rglob("*.json"):
+for f in [*(ROOT / "drive-upload/PantryPintar/datasets").rglob("*.json"), *(p for p in (ROOT / "drive-upload/PantryPintar/viral_food").glob("*.json") if p.name != "manifest.json")]:
     extra_ids |= {r["id"] for r in json.loads(f.read_text("utf-8"))}
 
 images_file = ROOT / "recipes/images.json"

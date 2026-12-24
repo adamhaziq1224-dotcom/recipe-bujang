@@ -90,10 +90,20 @@ const DRIVE_ID = /^[\w-]{20,80}$/;
 const MANIFEST_MS = 10 * 60 * 1000;
 const MAX_DATASET_BYTES = 5 * 1024 * 1024;
 
-function manifestDriveId(): string {
-  if (process.env.DRIVE_MANIFEST_ID) return process.env.DRIVE_MANIFEST_ID;
+/** Viral Food has its own folder and manifest. Its files belong to the collection, not to a country. */
+interface ViralManifest {
+  format: number;
+  collection: string;
+  version: number;
+  featured: string[];
+  files: (DriveFile & { groups: string[]; ids: string[] })[];
+}
+
+function manifestDriveId(name: 'manifestId' | 'viralManifestId'): string {
+  const own = name === 'manifestId' ? process.env.DRIVE_MANIFEST_ID : process.env.DRIVE_VIRAL_MANIFEST_ID;
+  if (own) return own;
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'recipes/drive.json'), 'utf8')).manifestId || '';
+    return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'recipes/drive.json'), 'utf8'))[name] || '';
   } catch {
     return '';
   }
@@ -114,37 +124,60 @@ async function readDriveFile(id: string): Promise<Buffer> {
 const LOCAL_DATASETS = process.env.NODE_ENV === 'production' ? '' : process.env.LOCAL_DATASETS || '';
 
 function readLocalDataset(sha256: string): Buffer {
-  const files = fs.readdirSync(path.join(LOCAL_DATASETS, 'datasets'), { recursive: true, encoding: 'utf8' });
+  const files = fs.readdirSync(LOCAL_DATASETS, { recursive: true, encoding: 'utf8' });
   for (const name of files.filter((n) => n.endsWith('.json'))) {
-    const data = fs.readFileSync(path.join(LOCAL_DATASETS, 'datasets', name));
+    const data = fs.readFileSync(path.join(LOCAL_DATASETS, name));
     if (crypto.createHash('sha256').update(data).digest('hex') === sha256) return data;
   }
   throw new Error('Local dataset not found');
 }
 
-let manifestCopy: { data: DriveManifest; readAt: number } | null = null;
 const datasetCopies = new Map<string, Buffer>();
 
-async function readManifest(): Promise<DriveManifest> {
-  if (manifestCopy && Date.now() - manifestCopy.readAt < MANIFEST_MS) return manifestCopy.data;
-  try {
-    const raw = LOCAL_DATASETS ? fs.readFileSync(path.join(LOCAL_DATASETS, 'manifest.json')) : await readDriveFile(manifestDriveId());
-    const data: DriveManifest = JSON.parse(raw.toString('utf8'));
-    if (!data.countries || typeof data.format !== 'number') throw new Error('Manifest has the wrong shape');
-    manifestCopy = { data, readAt: Date.now() };
-    return data;
-  } catch (error) {
-    if (manifestCopy) return manifestCopy.data; // Keep working with the last good copy.
-    throw error;
-  }
+/** Reads a manifest and keeps it for ten minutes. When Drive does not answer, the last good copy is used. */
+function manifestReader<T extends { format: number }>(name: 'manifestId' | 'viralManifestId', local: string, looksRight: (data: T) => boolean): () => Promise<T> {
+  let copy: { data: T; readAt: number } | null = null;
+  return async () => {
+    if (copy && Date.now() - copy.readAt < MANIFEST_MS) return copy.data;
+    try {
+      const raw = LOCAL_DATASETS ? fs.readFileSync(path.join(LOCAL_DATASETS, local)) : await readDriveFile(manifestDriveId(name));
+      const data: T = JSON.parse(raw.toString('utf8'));
+      if (typeof data.format !== 'number' || !looksRight(data)) throw new Error(`${local} has the wrong shape`);
+      copy = { data, readAt: Date.now() };
+      return data;
+    } catch (error) {
+      if (copy) return copy.data;
+      throw error;
+    }
+  };
 }
+const readManifest = manifestReader<DriveManifest>('manifestId', 'manifest.json', (m) => !!m.countries);
+const readViral = manifestReader<ViralManifest>('viralManifestId', 'viral_food/manifest.json', (m) => Array.isArray(m.files) && Array.isArray(m.featured));
+
+/** Sends one listed file, after comparing it with the manifest. */
+async function sendDataset(entry: DriveFile | undefined, res: express.Response) {
+  if (!entry) {
+    res.status(404).json({ error: 'not-found' });
+    return;
+  }
+  let data = datasetCopies.get(entry.sha256);
+  if (!data) {
+    data = LOCAL_DATASETS ? readLocalDataset(entry.sha256) : await readDriveFile(entry.driveId);
+    if (crypto.createHash('sha256').update(data).digest('hex') !== entry.sha256) throw new Error(`${entry.file} does not match the manifest`);
+    if (datasetCopies.size >= 40) datasetCopies.delete(datasetCopies.keys().next().value!);
+    datasetCopies.set(entry.sha256, data);
+  }
+  res.type('application/json').send(data);
+}
+
+const withoutDriveId = <T extends DriveFile>({ driveId, ...rest }: T) => rest;
 
 function addDatasetRoutes(app: express.Express) {
   app.get('/api/datasets/manifest', async (_req, res) => {
     try {
       const manifest = await readManifest();
       const countries = Object.fromEntries(
-        Object.entries(manifest.countries).map(([id, files]) => [id, files.map(({ driveId, ...rest }) => rest)])
+        Object.entries(manifest.countries).map(([id, files]) => [id, files.map(withoutDriveId)])
       );
       res.json({ format: manifest.format, version: manifest.version, countries });
     } catch (error) {
@@ -159,21 +192,28 @@ function addDatasetRoutes(app: express.Express) {
       const manifest = await readManifest();
       // Only files listed in the manifest can be requested.
       const files = Object.hasOwn(manifest.countries, country) ? manifest.countries[country] : [];
-      const entry = files.find((f) => f.file === file);
-      if (!entry) {
-        res.status(404).json({ error: 'not-found' });
-        return;
-      }
-      let data = datasetCopies.get(entry.sha256);
-      if (!data) {
-        data = LOCAL_DATASETS ? readLocalDataset(entry.sha256) : await readDriveFile(entry.driveId);
-        if (crypto.createHash('sha256').update(data).digest('hex') !== entry.sha256) throw new Error(`${country}/${file} does not match the manifest`);
-        if (datasetCopies.size >= 40) datasetCopies.delete(datasetCopies.keys().next().value!);
-        datasetCopies.set(entry.sha256, data);
-      }
-      res.type('application/json').send(data);
+      await sendDataset(files.find((f) => f.file === file), res);
     } catch (error) {
       console.error('Recipe dataset:', error);
+      res.status(503).json({ error: 'datasets-unavailable' });
+    }
+  });
+
+  app.get('/api/collections/viral/manifest', async (_req, res) => {
+    try {
+      const { files, ...rest } = await readViral();
+      res.json({ ...rest, files: files.map(withoutDriveId) });
+    } catch (error) {
+      console.error('Viral Food manifest:', error);
+      res.status(503).json({ error: 'datasets-unavailable' });
+    }
+  });
+
+  app.get('/api/collections/viral/:file', async (req, res) => {
+    try {
+      await sendDataset((await readViral()).files.find((f) => f.file === req.params.file), res);
+    } catch (error) {
+      console.error('Viral Food file:', error);
       res.status(503).json({ error: 'datasets-unavailable' });
     }
   });

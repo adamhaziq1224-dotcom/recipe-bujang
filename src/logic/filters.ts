@@ -3,9 +3,9 @@ import type { Allergen, Category, Difficulty, StoredRecipe } from '../data/types
 import { TRANSLATIONS } from '../utils/translations';
 import type { Match } from './pantry';
 
-export type Group = 'main' | 'breakfast' | 'snack' | 'dessert';
-export const GROUPS: Group[] = ['main', 'breakfast', 'snack', 'dessert'];
-export const groupOf = (c: Category): Group => (c === 'breakfast' || c === 'snack' || c === 'dessert' ? c : 'main');
+export type Group = 'main' | 'breakfast' | 'snack' | 'dessert' | 'drink';
+export const GROUPS: Group[] = ['main', 'breakfast', 'snack', 'dessert', 'drink'];
+export const groupOf = (c: Category): Group => (c === 'breakfast' || c === 'snack' || c === 'dessert' || c === 'drink' ? c : 'main');
 
 export const TIMES = [15, 30, 60, 120] as const;
 export type PantryLevel = 'all' | 'near';

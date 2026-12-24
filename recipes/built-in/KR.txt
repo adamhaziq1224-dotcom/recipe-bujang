@@ -61,6 +61,7 @@
 + Masukkan daun bawang, tabur bijan dan hidangkan dengan nasi atau salad. || Add the spring onions, scatter with sesame seeds and serve with rice or lettuce.
 
 @ tteokbokki | Tteokbokki | Tteokbokki (Spicy Rice Cakes) | korean | snack | Seoul | Seoul | 3 | 10 | 15 | easy | egg,fish,gluten,soy | Tteokbokki
+* viral: street, snack
 > Kek beras kenyal dalam sos merah manis pedas, makanan jalanan paling terkenal. || Chewy rice cakes in a sweet and spicy red sauce, the best-known street food.
 - 400 g kek beras Korea || 400 g Korean rice cakes
 - 150 g kek ikan, dipotong || 150 g fish cakes, cut up
@@ -168,6 +169,7 @@
 + Perasakan dengan garam dan tabur daun bawang. || Season with the salt and scatter with the spring onions.
 
 @ korean-fried-chicken | Ayam Goreng Korea | Korean Fried Chicken (Yangnyeom) | korean | meat | Daegu | Daegu | 4 | 20 | 30 | medium | gluten,soy,sesame | Korean fried chicken
+* viral: main, street
 > Ayam goreng dua kali yang sangat rangup, disalut sos merah manis pedas. || Twice-fried chicken that stays very crisp, coated in a sweet and spicy red sauce.
 - 1 kg kepak atau paha ayam kecil || 1 kg chicken wings or small thighs
 - 1 cawan tepung jagung || 1 cup cornstarch

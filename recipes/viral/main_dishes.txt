@@ -1,0 +1,102 @@
+# Viral Food, main dishes that are downloaded from Google Drive.
+
+= ID
+
+@ ayam-penyet | Ayam Penyet | Ayam Penyet (Smashed Fried Chicken with Sambal) | indonesian | meat | Surabaya, Jawa Timur | Surabaya, East Java | 4 | 20 | 35 | medium | shellfish,gluten,soy | Ayam penyet
+* viral: main
+> Ayam goreng yang dipenyek dan dihidangkan dengan sambal tomato, tauhu dan ulam. || Fried chicken pressed flat and eaten with tomato sambal, tofu and raw vegetables.
+- 4 ketul ayam, bahagian paha || 4 chicken leg pieces
+- 5 ulas bawang putih || 5 cloves garlic
+- 2 sudu teh serbuk kunyit || 2 tsp ground turmeric
+- 1 sudu besar serbuk ketumbar || 1 tbsp ground coriander
+- 2 batang serai, dititik || 2 lemongrass stalks, bruised
+- 2 sudu teh garam || 2 tsp salt
+- 2 cawan air || 2 cups water
+- 3 cawan minyak || 3 cups oil
+- 8 tangkai cili merah || 8 red chillies
+- 5 tangkai cili padi || 5 bird's eye chillies
+- 2 biji tomato || 2 tomatoes
+- 1 sudu teh belacan bakar || 1 tsp toasted belacan (shrimp paste)
+- 1 sudu besar kicap manis || 1 tbsp sweet soy sauce
+- 200 g tauhu keras, dipotong || 200 g firm tofu, cut up
+- 1 batang timun, dihiris || 1 cucumber, sliced
++ Rebus ayam dengan 3 ulas bawang putih yang ditumbuk, kunyit, ketumbar, serai, garam dan air 20 minit. || Simmer the chicken with 3 pounded garlic cloves, the turmeric, coriander, lemongrass, salt and water for 20 minutes.
++ Goreng tauhu hingga keemasan. Goreng ayam 7 minit hingga garing dan masak sepenuhnya. || Fry the tofu until golden. Fry the chicken for 7 minutes until crisp and fully cooked.
++ Tumis kedua-dua cili, tomato dan baki bawang putih dalam 3 sudu besar minyak 5 minit. || Fry both chillies, the tomatoes and remaining garlic in 3 tablespoons of oil for 5 minutes.
++ Tumbuk bahan tumis dengan belacan dan kicap manis menjadi sambal. || Pound them with the belacan and sweet soy sauce into a sambal.
++ Penyek ayam dengan alu, letak sambal di atas dan hidangkan dengan tauhu, timun serta nasi. || Press the chicken flat with a pestle, top with sambal and serve with the tofu, cucumber and rice.
+
+= MY
+
+@ nasi-ayam-kunyit | Nasi Ayam Goreng Kunyit | Turmeric Chicken Rice | malay | rice | Gerai tengah hari seluruh Malaysia | Lunch stalls across Malaysia | 3 | 15 | 15 | easy | shellfish,gluten,soy | Turmeric
+* viral: main
+> Ayam kunyit yang digoreng pantas dengan kacang panjang dan bawang, dimakan dengan nasi panas. || Turmeric chicken stir-fried with long beans and onion, eaten with hot rice.
+- 500 g isi ayam, dipotong kecil || 500 g boneless chicken, cut small
+- 2 sudu teh serbuk kunyit || 2 tsp ground turmeric
+- 1 sudu teh garam || 1 tsp salt
+- 1 sudu besar tepung jagung || 1 tbsp cornflour
+- 6 sudu besar minyak || 6 tbsp oil
+- 3 ulas bawang putih, dicincang || 3 cloves garlic, chopped
+- 1 labu bawang besar, dihiris || 1 onion, sliced
+- 8 batang kacang panjang, dipotong || 8 long beans, cut up
+- 1 batang lobak merah, dihiris halus || 1 carrot, cut into thin strips
+- 3 tangkai cili merah, dihiris || 3 red chillies, sliced
+- 1 1/2 sudu besar sos tiram || 1 1/2 tbsp oyster sauce
+- 1 sudu teh gula || 1 tsp sugar
+- 4 cawan nasi panas || 4 cups hot cooked rice
++ Gaul ayam dengan kunyit, garam dan tepung jagung. Perap 10 minit. || Mix the chicken with the turmeric, salt and cornflour. Leave for 10 minutes.
++ Goreng ayam dalam minyak 7 minit hingga keemasan dan masak. Ketepikan. || Fry the chicken in the oil for 7 minutes until golden and cooked through. Set aside.
++ Tinggalkan 2 sudu besar minyak. Tumis bawang putih dan bawang besar 1 minit. || Keep 2 tablespoons of the oil. Fry the garlic and onion for 1 minute.
++ Masukkan kacang panjang, lobak merah dan cili. Goreng 3 minit dengan api besar. || Add the long beans, carrot and chillies. Stir-fry for 3 minutes over high heat.
++ Masukkan ayam, sos tiram dan gula. Gaul 1 minit dan hidangkan dengan nasi. || Return the chicken with the oyster sauce and sugar. Toss for 1 minute and serve with the rice.
+
+@ creamy-tom-yum-pasta | Pasta Tom Yum Berkrim | Creamy Tom Yum Pasta | malaysian-fusion | noodles | Kafe Malaysia, rasa Thailand | Malaysian cafés, Thai flavours | 3 | 15 | 20 | easy | fish,shellfish,milk,gluten | Tom yum
+* viral: main
+> Spageti dan udang dalam sos krim yang masam, pedas dan wangi. || Spaghetti and prawns in a sour, spicy and fragrant cream sauce.
+- 300 g spageti || 300 g spaghetti
+- 300 g udang, dikupas || 300 g prawns, peeled
+- 2 sudu besar minyak || 2 tbsp oil
+- 3 ulas bawang putih, dicincang || 3 cloves garlic, chopped
+- 2 batang serai, dititik || 2 lemongrass stalks, bruised
+- 5 helai daun limau purut, dikoyak || 5 makrut lime leaves, torn
+- 2 sudu besar pes tom yum || 2 tbsp tom yum paste
+- 150 g cendawan butang, dihiris || 150 g button mushrooms, sliced
+- 250 ml krim masakan || 250 ml cooking cream
+- 1/2 cawan susu || 1/2 cup milk
+- 1 sudu besar sos ikan || 1 tbsp fish sauce
+- 1 1/2 sudu besar jus limau nipis || 1 1/2 tbsp lime juice
+- 4 tangkai cili padi, dihiris || 4 bird's eye chillies, sliced
++ Rebus spageti dalam air bergaram hingga hampir empuk. Simpan 1/2 cawan air rebusan. || Boil the spaghetti in salted water until almost tender. Keep 1/2 cup of the water.
++ Goreng udang dalam minyak 2 minit hingga merah jambu. Ketepikan. || Fry the prawns in the oil for 2 minutes until pink. Set aside.
++ Tumis bawang putih, serai, daun limau purut dan pes tom yum 2 minit. Masukkan cendawan dan goreng 3 minit. || Fry the garlic, lemongrass, lime leaves and tom yum paste for 2 minutes. Add the mushrooms and fry for 3 minutes.
++ Tuang krim dan susu. Reneh 4 minit dan perasakan dengan sos ikan. || Pour in the cream and milk. Simmer for 4 minutes and season with the fish sauce.
++ Masukkan spageti, udang dan sedikit air rebusan. Gaul 1 minit. || Add the spaghetti, prawns and a little of the water. Toss for 1 minute.
++ Tutup api, perah limau dan tabur cili padi. || Turn off the heat, squeeze in the lime and scatter over the chillies.
+
+= MX
+
+@ birria-tacos | Taco Birria | Birria Tacos | mexican | meat | Jalisco dan Tijuana | Jalisco and Tijuana | 5 | 30 | 180 | medium | milk | Birria
+* viral: main, street
+> Taco rangup berisi daging reneh yang lembut, dicicah dalam kuah pekatnya sendiri. || Crisp tacos filled with slow-cooked beef, dipped in their own rich broth.
+- 1.2 kg daging lembu untuk reneh, dipotong besar || 1.2 kg stewing beef, in large pieces
+- 5 tangkai cili kering guajillo, dibuang biji || 5 dried guajillo chillies, seeded
+- 2 tangkai cili kering ancho, dibuang biji || 2 dried ancho chillies, seeded
+- 3 biji tomato || 3 tomatoes
+- 1 labu bawang besar || 1 onion
+- 6 ulas bawang putih || 6 cloves garlic
+- 2 sudu besar cuka epal || 2 tbsp cider vinegar
+- 2 sudu teh oregano kering || 2 tsp dried oregano
+- 2 sudu teh serbuk jintan putih || 2 tsp ground cumin
+- 1 batang kayu manis || 1 cinnamon stick
+- 2 1/2 sudu teh garam || 2 1/2 tsp salt
+- 5 cawan air || 5 cups water
+- 15 keping tortilla jagung || 15 corn tortillas
+- 250 g keju mozzarella, diparut || 250 g mozzarella cheese, grated
+- 1/2 cawan daun ketumbar, dicincang || 1/2 cup coriander leaves, chopped
+- 2 biji limau nipis || 2 limes
++ Rebus cili kering, tomato, separuh bawang besar dan bawang putih 10 minit. Kisar dengan cuka, oregano dan jintan putih. || Boil the dried chillies, tomatoes, half the onion and the garlic for 10 minutes. Blend with the vinegar, oregano and cumin.
++ Perangkan daging dalam periuk. Masukkan bahan kisar, kayu manis, garam dan air. || Brown the beef in a pot. Add the blended sauce, cinnamon, salt and water.
++ Reneh bertutup dengan api perlahan 2 jam 30 minit hingga daging mudah dicarik. || Simmer covered over low heat for 2 hours 30 minutes until the beef falls apart.
++ Carik daging. Ceduk minyak merah di permukaan kuah ke dalam mangkuk. || Shred the beef. Skim the red fat from the broth into a bowl.
++ Celup tortilla dalam minyak itu, letak pada kuali panas, isi dengan keju dan daging, lipat dan goreng 2 minit setiap sisi. || Dip the tortillas in the fat, lay in a hot pan, fill with cheese and beef, fold and fry for 2 minutes per side.
++ Hidangkan dengan mangkuk kuah, baki bawang yang dicincang, ketumbar dan limau. || Serve with bowls of broth, the remaining onion, chopped, and the coriander and lime.

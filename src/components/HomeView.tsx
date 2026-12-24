@@ -7,7 +7,7 @@ import { minutesOf } from '../logic/filters';
 import { haptic } from '../native/haptics';
 import { fill, formatMinutes } from '../utils/translations';
 import { countryOf, POPULAR, usePhotoOf } from './CountryParts';
-import { RecipeCard } from './RecipeCard';
+import { PhotoCard, RecipeCard } from './RecipeCard';
 import { RecipeImage } from './RecipeImage';
 import { Flag, Page, SectionTitle } from './ui';
 
@@ -43,7 +43,7 @@ function Featured({ recipes }: { recipes: StoredRecipe[] }) {
 }
 
 export function HomeView() {
-  const { t, lang, byCountry, push, goTab } = useApp();
+  const { t, lang, byCountry, viral, push, goTab } = useApp();
   const photoOf = usePhotoOf();
   /** Pulling the page down shows the next group of dishes. */
   const [turn, setTurn] = useState(0);
@@ -89,6 +89,11 @@ export function HomeView() {
             {t.otherCountries}
           </button>
         </div>
+      </section>
+
+      <section className="mt-4">
+        <SectionTitle title={t.viral} onSeeAll={() => push({ kind: 'viral' })} />
+        <div className="rail gap-3 pb-1">{viral.featured.map((r) => <PhotoCard key={r.id} recipe={r} />)}</div>
       </section>
 
       <section className="mt-4">

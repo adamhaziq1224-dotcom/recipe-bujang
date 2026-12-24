@@ -5,6 +5,7 @@ import type { Filters } from './logic/filters';
 import type { IngredientGroup } from './logic/ingredients';
 import type { Match, Named, Pantry } from './logic/pantry';
 import type { Shopping } from './logic/shopping';
+import type { Viral } from './logic/viral';
 import type { Language, Translation } from './utils/translations';
 
 export type Tab = 'home' | 'explore' | 'ai' | 'pantry' | 'saved';
@@ -30,6 +31,7 @@ export interface Draft extends SavedRecipe {
 /** A page opened on top of a tab. Each tab keeps its own pile of open pages. */
 export type Screen =
   | { kind: 'cuisine'; country: string }
+  | { kind: 'viral' }
   | { kind: 'search'; filters?: Partial<Filters> }
   | { kind: 'recipe'; id: string }
   | { kind: 'cook'; id: string; servings: number }
@@ -59,6 +61,7 @@ export interface AppState {
   recipes: StoredRecipe[];
   byId: Map<string, StoredRecipe>;
   byCountry: Map<string, StoredRecipe[]>;
+  viral: Viral;
   reloadRecipes: () => Promise<void>;
 
   saved: SavedRecipe[];

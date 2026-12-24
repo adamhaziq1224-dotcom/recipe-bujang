@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search, Sparkles } from 'lucide-react';
 import { useApp } from '../appContext';
 import { getCountry } from '../data/countries';
+import { loadMoreRecipes } from '../data/downloads';
 import { Filters, findRecipes, Group, groupOf, GROUPS, NO_FILTERS } from '../logic/filters';
 import { fill } from '../utils/translations';
 import { FilterDialog } from './FilterDialog';
@@ -53,7 +54,7 @@ export function CuisineView({ countryId }: { countryId: string }) {
           <button type="button" onClick={() => { setFilters(NO_FILTERS); setGroup('all'); }} className={btnSoft}>{t.clearAll}</button>
         </Empty>
       )}
-      <LoadMore country={country} lang={lang} onAdded={reloadRecipes} />
+      <LoadMore name={name} load={(report) => loadMoreRecipes(countryId, report)} lang={lang} onAdded={reloadRecipes} />
       <button type="button" onClick={() => push({ kind: 'ai', country: countryId })} className={`${btnOutline} w-full mt-6`}>
         <Sparkles className="w-5 h-5" aria-hidden /> {fill(t.generateAIForCountry, { country: name })}
       </button>

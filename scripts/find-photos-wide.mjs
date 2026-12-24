@@ -10,6 +10,7 @@ const out = process.argv[2];
 const HEADERS = { 'User-Agent': 'RecipeImageTool/1.0' };
 const FREE = /^(cc0|public domain|pd|cc by(-sa)? [\d.]+)/i;
 const PER_DISH = 8;
+const API = 'https://commons.wikimedia.org/w/api.php?format=json&formatversion=2&action=query';
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const plain = (html) => (html || '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -28,7 +29,7 @@ async function search(url) {
   for (let attempt = 1; attempt <= 10; attempt++) {
     const body = await (await get(url))?.json().catch(() => null);
     if (body && !body.error) return body;
-    await wait(20000);
+    await wait(4000 + 2000 * attempt);
   }
   return null;
 }
@@ -39,11 +40,11 @@ const approved = read(path.join(root, 'recipes/photo-choices.json'));
 const own = read(path.join(root, 'recipes/photo-searches-wide.json'));
 const savedFile = path.join(out, 'candidates.json');
 const doneFile = path.join(out, 'wide-done.json');
-const result = read(savedFile);
+const result = fs.existsSync(savedFile) ? read(savedFile) : {};
 const done = fs.existsSync(doneFile) ? read(doneFile) : {};
 const used = new Set(Object.entries(approved).map(([id, n]) => result[id]?.[n]?.file));
 
-const recipes = [...loadSet('built-in'), ...loadSet('extra')].flatMap(([, r]) => r).filter((r) => !(r.id in approved) && !done[r.id]);
+const recipes = [...loadSet('built-in'), ...loadSet('extra'), ...loadSet('viral')].flatMap(([, r]) => r).filter((r) => !(r.id in approved) && !done[r.id]);
 console.log(`${recipes.length} recipes to search`);
 for (const r of recipes) {
   const list = (result[r.id] ||= []);
@@ -52,14 +53,16 @@ for (const r of recipes) {
   let answered = true;
   for (const words of own[r.id] || [r.name.en.replace(/\(.*?\)/g, '').trim()]) {
     if (added >= PER_DISH) break;
-    const query = new URLSearchParams({
-      format: 'json', formatversion: '2', action: 'query', generator: 'search', gsrnamespace: '6', gsrlimit: '20', gsrsearch: `filetype:bitmap ${words}`,
-      prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime', iiurlwidth: '500', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist',
-    });
-    const body = await search(`https://commons.wikimedia.org/w/api.php?${query}`);
-    await wait(6000);
+    // Two small requests: one large one is refused as "too busy" much more often.
+    const hits = await search(`${API}&list=search&srnamespace=6&srlimit=15&srsearch=${encodeURIComponent(`filetype:bitmap ${words}`)}`);
+    await wait(1500);
+    if (!hits) { answered = false; continue; }
+    const titles = (hits.query?.search || []).map((h) => h.title);
+    if (!titles.length) continue;
+    const body = await search(`${API}&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=500&iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist&titles=${encodeURIComponent(titles.join('|'))}`);
+    await wait(1000);
     if (!body) { answered = false; continue; }
-    const pages = (body.query?.pages || []).sort((a, b) => a.index - b.index);
+    const pages = (body.query?.pages || []).sort((x, y) => titles.indexOf(x.title) - titles.indexOf(y.title));
     for (const p of pages) {
       if (added >= PER_DISH) break;
       const file = p.title.replace(/^File:/, '');
@@ -82,5 +85,5 @@ for (const r of recipes) {
   if (answered) done[r.id] = added || -1;
   fs.writeFileSync(savedFile, JSON.stringify(result, null, 1));
   fs.writeFileSync(doneFile, JSON.stringify(done));
-  console.log(r.id, added, answered ? '' : 'NO ANSWER');
+  console.log(new Date().toISOString().slice(11, 19), r.id, added, answered ? '' : 'NO ANSWER');
 }

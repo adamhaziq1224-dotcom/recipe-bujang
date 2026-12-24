@@ -1,0 +1,436 @@
+# Viral Food recipes that are packed inside the app. The others are in recipes/viral and are downloaded.
+# The line "* viral: ..." puts a recipe in the Viral Food collection. It stays in its own country as well.
+# Café-style recipes are home versions. They are not the official recipe of any shop.
+
+= ID
+
+@ ayam-gepuk | Ayam Gepuk | Ayam Gepuk (Pounded Fried Chicken) | indonesian | meat | Jawa | Java | 4 | 25 | 35 | medium | nuts,shellfish | Ayam geprek
+* viral: main
+> Ayam goreng berempah yang diketuk dan disalut sambal kacang gajus yang pedas. || Spiced fried chicken, pounded and covered in a hot cashew sambal.
+- 4 ketul ayam, bahagian paha || 4 chicken leg pieces
+- 4 ulas bawang putih || 4 cloves garlic
+- 3 cm kunyit hidup || 3 cm fresh turmeric
+- 2 cm halia || 2 cm ginger
+- 1 sudu besar serbuk ketumbar || 1 tbsp ground coriander
+- 2 sudu teh garam || 2 tsp salt
+- 1 1/2 cawan air || 1 1/2 cups water
+- 15 tangkai cili padi || 15 bird's eye chillies
+- 3 tangkai cili merah || 3 red chillies
+- 5 ulas bawang merah || 5 shallots
+- 1/3 cawan kacang gajus || 1/3 cup cashew nuts
+- 1 sudu teh belacan bakar || 1 tsp toasted belacan (shrimp paste)
+- 1 sudu teh gula || 1 tsp sugar
+- 3 cawan minyak || 3 cups oil
+- 1 batang timun, dihiris || 1 cucumber, sliced
++ Kisar bawang putih, kunyit, halia, ketumbar dan 1 1/2 sudu teh garam. || Blend the garlic, turmeric, ginger, coriander and 1 1/2 teaspoons of the salt.
++ Rebus ayam dengan bahan kisar dan air 20 minit hingga masak dan air hampir kering. || Simmer the chicken with the paste and water for 20 minutes until cooked and almost dry.
++ Goreng ayam dalam minyak panas 6 hingga 8 minit hingga garing. Toskan. || Fry the chicken in hot oil for 6 to 8 minutes until crisp. Drain.
++ Dalam 4 sudu besar minyak yang sama, goreng cili, bawang merah dan kacang gajus 3 minit. || In 4 tablespoons of the same oil, fry the chillies, shallots and cashews for 3 minutes.
++ Tumbuk kasar dengan belacan, gula dan baki garam. Tuang sedikit minyak panas dan gaul. || Pound coarsely with the belacan, sugar and remaining salt. Stir in a little of the hot oil.
++ Ketuk ayam perlahan hingga pecah, lumur sambal dan hidangkan dengan nasi serta timun. || Pound the chicken lightly until it cracks, spread with sambal and serve with rice and cucumber.
+
+= MY
+
+@ nasi-ayam-buttermilk | Nasi Ayam Buttermilk | Buttermilk Chicken Rice | malaysian-fusion | rice | Kafe dan restoran Malaysia | Malaysian cafés and restaurants | 3 | 20 | 25 | medium | egg,milk,gluten |
+* viral: main
+> Ayam goreng garing dalam sos susu mentega berkrim dengan daun kari. || Crisp fried chicken in a creamy, buttery milk sauce with curry leaves.
+- 500 g isi ayam, dipotong dadu || 500 g boneless chicken, cubed
+- 1 biji telur || 1 egg
+- 1/2 cawan tepung gandum || 1/2 cup wheat flour
+- 1/2 cawan tepung jagung || 1/2 cup cornflour
+- 1 sudu teh garam || 1 tsp salt
+- 1/2 sudu teh lada sulah || 1/2 tsp white pepper
+- 3 cawan minyak || 3 cups oil
+- 4 sudu besar mentega || 4 tbsp butter
+- 3 ulas bawang putih, dicincang || 3 cloves garlic, chopped
+- 5 tangkai cili padi, dihiris || 5 bird's eye chillies, sliced
+- 3 tangkai daun kari || 3 sprigs curry leaves
+- 1 cawan susu sejat || 1 cup evaporated milk
+- 2 keping keju || 2 slices cheese
+- 1 sudu teh gula || 1 tsp sugar
+- 4 cawan nasi panas || 4 cups hot cooked rice
++ Gaul ayam dengan telur, garam dan lada sulah. Salut dengan campuran kedua-dua tepung. || Mix the chicken with the egg, salt and pepper. Coat in both flours mixed together.
++ Goreng ayam dalam minyak panas 6 hingga 7 minit hingga keemasan dan masak. Toskan. || Fry the chicken in hot oil for 6 to 7 minutes until golden and cooked through. Drain.
++ Cairkan mentega dalam kuali lain. Tumis bawang putih, cili dan daun kari 1 minit. || Melt the butter in another pan. Fry the garlic, chillies and curry leaves for 1 minute.
++ Tuang susu sejat, masukkan keju dan gula. Reneh 3 minit hingga pekat. || Pour in the evaporated milk, add the cheese and sugar. Simmer for 3 minutes until thick.
++ Masukkan ayam, gaul hingga bersalut dan hidangkan segera dengan nasi. || Add the chicken, toss until coated and serve at once with rice.
+
+@ cafe-egg-tart | Tart Telur Ala Kafe Malaysia | Malaysian Café-Style Egg Tart | malaysian-fusion | dessert | Kopitiam dan kafe Malaysia | Malaysian kopitiams and cafés | 9 | 40 | 25 | medium | egg,milk,gluten | Egg tart
+* viral: dessert, pastry
+> Tart berkerak lapis rangup dengan kastard yang lembut dan bergoyang. Versi rumah yang diilhamkan oleh tart kopitiam moden, bukan resipi rasmi mana-mana kedai. || Flaky tarts with a soft, wobbly custard. A home version inspired by modern kopitiam tarts, not the official recipe of any shop.
+- 400 g pastri lapis sejuk beku, dinyahbeku || 400 g frozen puff pastry, thawed
+- 4 biji kuning telur || 4 egg yolks
+- 1 biji telur || 1 egg
+- 80 g gula halus || 80 g caster sugar
+- 180 ml susu segar || 180 ml fresh milk
+- 150 ml krim putar || 150 ml whipping cream
+- 1 sudu besar susu pekat manis || 1 tbsp sweetened condensed milk
+- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 1 secubit garam || 1 pinch salt
++ Panaskan ketuhar pada 210°C. Tekan pastri ke dalam 9 acuan tart dan sejukkan 20 minit. || Heat the oven to 210°C. Press the pastry into 9 tart tins and chill for 20 minutes.
++ Hangatkan susu, krim, susu pekat dan gula hingga gula larut. Jangan didihkan. || Warm the milk, cream, condensed milk and sugar until the sugar dissolves. Do not let it boil.
++ Pukul telur dan kuning telur perlahan-lahan. Tuang masuk susu suam sambil dikacau, kemudian masukkan vanila dan garam. || Whisk the egg and yolks gently. Pour in the warm milk while whisking, then add the vanilla and salt.
++ Tapis dua kali supaya kastard licin. Tuang hingga 80% penuh. || Strain twice for a smooth custard. Pour until the shells are 80% full.
++ Bakar di rak bawah 22 hingga 25 minit hingga pastri keemasan dan tengah kastard masih bergoyang sedikit. || Bake on the low rack for 22 to 25 minutes until the pastry is golden and the centre still wobbles slightly.
++ Sejukkan 10 minit sebelum dikeluarkan daripada acuan. || Cool for 10 minutes before taking them out of the tins.
+
+@ chocolate-moist-cake | Kek Coklat Moist | Chocolate Moist Cake | malaysian-fusion | dessert | Seluruh Malaysia | Nationwide | 12 | 25 | 45 | easy | egg,milk,gluten | Chocolate cake
+* viral: dessert
+> Kek coklat yang lembap dan gelap, disiram ganache berkilat. || A dark, moist chocolate cake under a glossy ganache.
+- 2 cawan tepung gandum || 2 cups wheat flour
+- 3/4 cawan serbuk koko || 3/4 cup cocoa powder
+- 1 1/2 cawan gula halus || 1 1/2 cups caster sugar
+- 1 1/2 sudu teh serbuk penaik || 1 1/2 tsp baking powder
+- 1 sudu teh soda bikarbonat || 1 tsp bicarbonate of soda
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 2 biji telur || 2 eggs
+- 1 cawan susu segar || 1 cup fresh milk
+- 1/2 cawan minyak jagung || 1/2 cup corn oil
+- 1 sudu besar kopi segera || 1 tbsp instant coffee
+- 1 cawan air panas || 1 cup hot water
+- 200 g coklat masakan gelap || 200 g dark cooking chocolate
+- 200 ml krim putar || 200 ml whipping cream
++ Panaskan ketuhar pada 170°C. Alas loyang 23 cm dengan kertas pembakar. || Heat the oven to 170°C. Line a 23 cm tin with baking paper.
++ Ayak tepung, koko, serbuk penaik, soda dan garam. Gaul dengan gula. || Sift the flour, cocoa, baking powder, soda and salt. Mix in the sugar.
++ Masukkan telur, susu dan minyak. Pukul 2 minit. Larutkan kopi dalam air panas dan gaul masuk. || Add the eggs, milk and oil. Beat for 2 minutes. Dissolve the coffee in the hot water and mix it in.
++ Tuang ke dalam loyang dan bakar 40 hingga 45 minit hingga lidi keluar bersih. Sejukkan. || Pour into the tin and bake for 40 to 45 minutes until a skewer comes out clean. Leave to cool.
++ Hangatkan krim hingga hampir mendidih, tuang atas coklat, biarkan 2 minit dan kacau hingga licin. || Warm the cream until almost boiling, pour over the chocolate, leave for 2 minutes and stir until smooth.
++ Siram ganache di atas kek dan biarkan set 30 minit. || Pour the ganache over the cake and let it set for 30 minutes.
+
+@ kopi-gula-melaka | Kopi Gula Melaka | Palm Sugar Iced Coffee | malaysian-fusion | drink | Melaka dan kafe seluruh Malaysia | Melaka and cafés nationwide | 2 | 10 | 5 | easy | milk | Palm sugar
+* viral: drink
+> Kopi susu ais dengan sirap gula melaka yang pekat dan wangi. || Iced milk coffee over a thick, fragrant palm sugar syrup.
+- 80 g gula melaka, dicincang || 80 g palm sugar, chopped
+- 4 sudu besar air || 4 tbsp water
+- 1 helai daun pandan, disimpul || 1 pandan leaf, knotted
+- 1 secubit garam || 1 pinch salt
+- 120 ml espreso atau kopi pekat || 120 ml espresso or strong coffee
+- 300 ml susu segar sejuk || 300 ml cold fresh milk
+- 2 cawan ais || 2 cups ice
++ Reneh gula melaka, air, daun pandan dan garam 5 minit hingga menjadi sirap. || Simmer the palm sugar, measured water, pandan and salt for 5 minutes until syrupy.
++ Tapis dan sejukkan sirap. Ia akan menjadi lebih pekat. || Strain and cool the syrup. It thickens as it cools.
++ Sapu sirap pada dinding dalam dua gelas, dan isi dengan ais. || Swirl the syrup around the inside of two glasses, and fill with ice.
++ Tuang susu, kemudian tuang kopi perlahan-lahan di atas supaya berlapis. Kacau sebelum diminum. || Pour in the milk, then slowly pour the coffee on top so it stays in layers. Stir before drinking.
+
+@ brown-sugar-boba | Susu Boba Gula Perang | Brown Sugar Boba Milk | malaysian-fusion | drink | Berasal dari Taiwan, popular di kedai boba Malaysia | From Taiwan, popular in Malaysian boba shops | 2 | 10 | 35 | medium | milk | Bubble tea
+* viral: drink
+> Mutiara ubi kayu yang kenyal dalam sirap gula perang, dengan susu sejuk. || Chewy tapioca pearls in brown sugar syrup, with cold milk.
+- 100 g mutiara ubi kayu kering || 100 g dried tapioca pearls
+- 6 cawan air || 6 cups water
+- 100 g gula perang gelap || 100 g dark brown sugar
+- 80 ml air panas || 80 ml hot water
+- 400 ml susu segar sejuk || 400 ml cold fresh milk
+- 1 cawan ais || 1 cup ice
++ Didihkan air. Masukkan mutiara, kacau dan rebus 20 minit dengan api sederhana. || Bring the 6 cups of water to a boil. Add the pearls, stir and cook for 20 minutes over medium heat.
++ Tutup api dan biarkan bertutup 10 minit hingga tengahnya kenyal. Toskan dan bilas. || Turn off the heat and leave covered for 10 minutes until chewy in the centre. Drain and rinse.
++ Kacau gula perang dan air panas dalam periuk hingga larut. Masukkan mutiara dan reneh 5 minit hingga pekat. || Stir the brown sugar and hot water in a pan until dissolved. Add the pearls and simmer for 5 minutes until thick.
++ Sudukan mutiara dan sirap ke dalam gelas. Pusingkan gelas supaya terhasil jalur. || Spoon the pearls and syrup into glasses. Turn the glasses to make stripes.
++ Masukkan ais dan susu. Minum pada hari yang sama, dan kunyah mutiara dengan baik. || Add ice and milk. Drink on the same day, and chew the pearls well.
+
+= MX
+
+@ chicken-quesadilla | Quesadilla Ayam | Chicken Quesadilla | mexican | bread | Mexico Tengah | Central Mexico | 3 | 15 | 20 | easy | milk,gluten | Quesadilla
+* viral: main, snack
+> Tortilla garing berisi ayam berempah dan keju cair. || Crisp tortillas filled with spiced chicken and melted cheese.
+- 6 keping tortilla gandum || 6 wheat flour tortillas
+- 350 g isi ayam, dihiris nipis || 350 g boneless chicken, thinly sliced
+- 1 sudu besar minyak || 1 tbsp oil
+- 1 sudu teh serbuk paprika || 1 tsp paprika
+- 1 sudu teh serbuk jintan putih || 1 tsp ground cumin
+- 1/2 sudu teh serbuk cili || 1/2 tsp chilli powder
+- 3/4 sudu teh garam || 3/4 tsp salt
+- 1 biji lada benggala merah, dihiris || 1 red bell pepper, sliced
+- 1/2 labu bawang besar, dihiris || 1/2 onion, sliced
+- 200 g keju mozzarella, diparut || 200 g mozzarella cheese, grated
+- 80 g keju cheddar, diparut || 80 g cheddar cheese, grated
+- 2 sudu besar mentega || 2 tbsp butter
+- 1/2 cawan salsa tomato || 1/2 cup tomato salsa
++ Gaul ayam dengan paprika, jintan putih, serbuk cili dan garam. || Toss the chicken with the paprika, cumin, chilli powder and salt.
++ Goreng ayam dalam minyak 5 minit. Masukkan lada benggala dan bawang, goreng 3 minit hingga ayam masak. || Fry the chicken in the oil for 5 minutes. Add the pepper and onion, and fry for 3 minutes until the chicken is done.
++ Tabur keju pada separuh tortilla, letak ayam, tabur lagi keju dan lipat. || Sprinkle cheese over half of each tortilla, top with chicken and more cheese, and fold.
++ Masak dengan mentega pada api sederhana, 2 minit setiap sisi, hingga keemasan dan keju cair. || Fry in butter over medium heat for 2 minutes per side, until golden and the cheese has melted.
++ Potong tiga segi dan hidangkan dengan salsa. || Cut into triangles and serve with the salsa.
+
+= US
+
+@ smash-burger | Burger Smash | Smash Burger | american | bread | Kentucky dan Midwest | Kentucky and the Midwest | 4 | 15 | 10 | easy | egg,milk,gluten | Hamburger
+* viral: main
+> Daging nipis yang ditekan pada kuali panas hingga tepinya rangup, dengan keju cair. || Thin patties pressed onto a hot pan until the edges are crisp, with melted cheese.
+- 500 g daging lembu kisar, 20% lemak || 500 g minced beef, 20% fat
+- 4 biji roti burger || 4 burger buns
+- 8 keping keju cheddar || 8 slices cheddar cheese
+- 1 labu bawang besar, dihiris nipis || 1 onion, thinly sliced
+- 2 sudu besar mentega || 2 tbsp butter
+- 1 sudu teh garam || 1 tsp salt
+- 1/2 sudu teh lada hitam || 1/2 tsp black pepper
+- 4 sudu besar mayonis || 4 tbsp mayonnaise
+- 1 sudu besar sos tomato || 1 tbsp tomato ketchup
+- 1 sudu teh mustard || 1 tsp mustard
+- 1 biji jeruk timun, dicincang || 1 pickled gherkin, chopped
++ Bahagikan daging kepada 8 bebola longgar dan sejukkan. Jangan diuli. || Divide the beef into 8 loose balls and keep chilled. Do not knead.
++ Gaul mayonis, sos tomato, mustard dan jeruk timun. || Mix the mayonnaise, ketchup, mustard and gherkin.
++ Sapu mentega pada roti dan bakar hingga keemasan. || Butter the buns and toast until golden.
++ Panaskan kuali besi hingga berasap. Letak bebola daging, tekan senipis mungkin dengan spatula, dan tabur garam serta lada. || Heat an iron pan until smoking. Put in the beef balls, press as thin as possible with a spatula, and season with salt and pepper.
++ Masak 2 minit hingga tepi rangup. Kikis, balikkan, letak keju dan masak 1 minit hingga tiada lagi warna merah jambu. || Fry for 2 minutes until the edges are crisp. Scrape, flip, top with cheese and fry for 1 minute until no pink remains.
++ Susun dua keping daging dalam setiap roti dengan bawang dan sos. || Stack two patties in each bun with onion and sauce.
+
+@ loaded-fries | Kentang Goreng Berkeju | Loaded Fries | american | snack | Texas dan seluruh Amerika Syarikat | Texas and nationwide | 4 | 15 | 35 | easy | milk | Cheese fries
+* viral: street, snack
+> Kentang goreng rangup dengan daging berempah, sos keju dan jalapeno. || Crisp fries under spiced beef, cheese sauce and jalapeños.
+- 800 g kentang goreng sejuk beku || 800 g frozen fries
+- 300 g daging lembu kisar || 300 g minced beef
+- 1 sudu besar minyak || 1 tbsp oil
+- 1/2 labu bawang besar, dicincang || 1/2 onion, chopped
+- 1 sudu teh serbuk paprika || 1 tsp paprika
+- 1/2 sudu teh serbuk cili || 1/2 tsp chilli powder
+- 1 sudu teh garam || 1 tsp salt
+- 1 cawan susu || 1 cup milk
+- 1 sudu besar tepung jagung || 1 tbsp cornflour
+- 200 g keju cheddar, diparut || 200 g cheddar cheese, grated
+- 2 sudu besar hirisan jeruk jalapeno || 2 tbsp sliced pickled jalapeños
+- 2 batang daun bawang, dihiris || 2 spring onions, sliced
++ Bakar kentang dalam ketuhar pada 220°C selama 25 minit hingga keemasan dan rangup. || Bake the fries in the oven at 220°C for 25 minutes until golden and crisp.
++ Goreng bawang dan daging dalam minyak 8 minit dengan paprika, serbuk cili dan garam hingga masak sepenuhnya. || Fry the onion and beef in the oil for 8 minutes with the paprika, chilli powder and salt until fully done.
++ Bancuh tepung jagung dengan susu sejuk. Panaskan sambil dikacau hingga pekat. || Whisk the cornflour into the cold milk. Warm while stirring until thick.
++ Tutup api dan kacau masuk keju cheddar hingga licin. || Turn off the heat and stir in the cheddar until smooth.
++ Letak daging dan sos keju di atas kentang. Tabur jalapeno dan daun bawang, dan makan segera. || Pile the beef and cheese sauce on the fries. Scatter over the jalapeños and spring onions, and eat at once.
+
+= KR
+
+@ corn-dog | Corn Dog Korea | Korean Corn Dog | korean | snack | Myeongdong, Seoul | Myeongdong, Seoul | 6 | 30 | 20 | medium | egg,milk,gluten | Korean corn dog
+* viral: street, snack
+> Sosej dan mozzarella bersalut doh dan serbuk roti rangup, ditabur gula. || Sausage and mozzarella in a crisp crumbed batter, dusted with sugar.
+- 3 batang sosej ayam, dipotong dua || 3 chicken sausages, halved
+- 200 g blok mozzarella, dipotong 6 batang || 200 g block mozzarella, cut into 6 sticks
+- 1 1/2 cawan tepung gandum || 1 1/2 cups wheat flour
+- 2 sudu besar gula || 2 tbsp sugar
+- 2 sudu teh serbuk penaik || 2 tsp baking powder
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 1 biji telur || 1 egg
+- 3/4 cawan susu || 3/4 cup milk
+- 2 cawan serbuk roti panko || 2 cups panko breadcrumbs
+- 4 cawan minyak || 4 cups oil
+- 3 sudu besar gula untuk salutan || 3 tbsp sugar for coating
+- 4 sudu besar sos cili atau sos tomato || 4 tbsp chilli sauce or tomato ketchup
++ Cucuk sepotong sosej dan sebatang keju pada setiap lidi tebal. Lap kering dan sejukkan 15 minit. || Thread a piece of sausage and a stick of cheese onto each thick skewer. Pat dry and chill for 15 minutes.
++ Pukul tepung, gula, serbuk penaik, garam, telur dan susu menjadi doh yang pekat dan melekit. || Beat the flour, sugar, baking powder, salt, egg and milk into a thick, sticky batter.
++ Isi doh dalam gelas tinggi. Celup lidi sambil dipusing hingga keju tertutup rapat. || Put the batter in a tall glass. Dip the skewers while turning until the cheese is fully sealed in.
++ Golek dalam panko dan tekan sedikit. || Roll in the panko and press lightly.
++ Goreng pada 175°C selama 4 hingga 5 minit, pusing selalu, hingga keemasan. || Deep fry at 175°C for 4 to 5 minutes, turning often, until golden.
++ Golek dalam gula dan hidangkan dengan sos. Keju di dalam sangat panas. || Roll in sugar and drizzle with sauce. The cheese inside is very hot.
+
+= CN
+
+@ chilli-oil-dumplings | Ladu Minyak Cili | Chilli Oil Dumplings | chinese | snack | Chengdu, Sichuan | Chengdu, Sichuan | 4 | 40 | 10 | medium | gluten,soy,sesame | Red oil wonton
+* viral: street, snack
+> Ladu ayam yang lembut dalam sos kicap, cuka dan minyak cili. || Tender chicken dumplings in a sauce of soy, vinegar and chilli oil.
+- 300 g isi ayam kisar || 300 g minced chicken
+- 30 keping kulit ladu gandum || 30 wheat dumpling wrappers
+- 2 batang daun bawang, dicincang || 2 spring onions, chopped
+- 2 sudu teh halia parut || 2 tsp grated ginger
+- 4 sudu besar kicap || 4 tbsp soy sauce
+- 1 sudu besar minyak bijan || 1 tbsp sesame oil
+- 1/4 sudu teh lada sulah || 1/4 tsp white pepper
+- 2 sudu besar cuka hitam || 2 tbsp black vinegar
+- 1 sudu teh gula || 1 tsp sugar
+- 2 ulas bawang putih, diparut || 2 cloves garlic, grated
+- 2 sudu besar serbuk cili kasar || 2 tbsp chilli flakes
+- 5 sudu besar minyak || 5 tbsp oil
+- 1 sudu besar bijan || 1 tbsp sesame seeds
++ Kacau ayam dengan separuh daun bawang, halia, 2 sudu besar kicap, minyak bijan dan lada sulah hingga melekit. || Stir the chicken with half the spring onions, the ginger, 2 tablespoons of the soy sauce, the sesame oil and pepper until sticky.
++ Letak 1 sudu teh inti pada setiap kulit, basahkan tepi, lipat dan tekan rapat. || Put 1 teaspoon of filling on each wrapper, wet the edges, fold and press shut.
++ Letak serbuk cili, bijan dan bawang putih dalam mangkuk tahan panas. Panaskan minyak dan tuang perlahan di atas. || Put the chilli flakes, sesame seeds and garlic in a heatproof bowl. Get the oil hot and pour it over slowly.
++ Kacau masuk baki kicap, cuka hitam dan gula. || Stir in the remaining soy sauce, the black vinegar and sugar.
++ Rebus ladu 5 hingga 6 minit hingga timbul dan inti masak sepenuhnya. || Boil the dumplings for 5 to 6 minutes until they float and the filling is cooked through.
++ Toskan, gaul dengan sos dan tabur baki daun bawang. || Drain, toss in the sauce and scatter over the remaining spring onions.
+
+@ tanghulu | Tanghulu | Tanghulu (Candied Fruit Skewers) | chinese | dessert | Beijing dan China Utara | Beijing and Northern China | 6 | 15 | 15 | medium | none | Tanghulu
+* viral: street, dessert
+> Buah segar bersalut gula keras yang berderai apabila digigit. || Fresh fruit in a hard sugar shell that cracks when bitten.
+- 12 biji strawberi || 12 strawberries
+- 12 biji anggur || 12 grapes
+- 2 cawan gula pasir || 2 cups white sugar
+- 1 cawan air || 1 cup water
+- 1 sudu teh jus lemon || 1 tsp lemon juice
+- 6 batang lidi || 6 skewers
++ Basuh buah dan lap hingga betul-betul kering. Buah yang basah menyebabkan gula tidak melekat. || Rinse the fruit and dry it completely. Sugar does not stick to wet fruit.
++ Cucuk buah pada lidi. Alas dulang dengan kertas pembakar. || Thread the fruit onto the skewers. Line a tray with baking paper.
++ Panaskan gula, air dan jus lemon tanpa dikacau 12 hingga 15 minit hingga 150°C. || Heat the sugar, water and lemon juice without stirring for 12 to 15 minutes until it reaches 150°C.
++ Uji setitik dalam air sejuk. Ia mesti terus menjadi keras dan rapuh. || Test a drop in cold water. It must turn hard and brittle at once.
++ Tutup api. Condongkan periuk dan putar lidi dengan cepat hingga bersalut nipis. Sirap ini sangat panas, jadi jauhkan kanak-kanak. || Turn off the heat. Tilt the pan and turn each skewer quickly for a thin coat. This syrup is dangerously hot, so keep children away.
++ Letak di atas dulang 5 minit hingga keras dan makan segera. || Lay on the tray for 5 minutes until hard and eat right away.
+
+= JP
+
+@ iced-matcha-latte | Matcha Latte Ais | Iced Matcha Latte | japanese | drink | Kafe moden Jepun | Modern Japanese cafés | 1 | 5 | 0 | easy | milk | Matcha
+* viral: drink
+> Teh hijau matcha yang pekat di atas susu sejuk. || Rich matcha green tea poured over cold milk.
+- 2 sudu teh serbuk matcha || 2 tsp matcha powder
+- 60 ml air panas, 80°C || 60 ml hot water, 80°C
+- 200 ml susu segar sejuk || 200 ml cold fresh milk
+- 1 sudu besar sirap gula || 1 tbsp sugar syrup
+- 1 cawan ais || 1 cup ice
++ Ayak matcha ke dalam mangkuk supaya tidak berketul. || Sift the matcha into a bowl so there are no lumps.
++ Tuang air panas dan pukul dengan gerakan zigzag hingga berbuih. || Pour in the hot water and whisk in a zigzag until frothy.
++ Isi gelas dengan ais, sirap dan susu. || Fill a glass with the ice, syrup and milk.
++ Tuang matcha perlahan-lahan di atas susu. Kacau sebelum diminum. || Pour the matcha slowly over the milk. Stir before drinking.
+
+@ strawberry-matcha-latte | Matcha Latte Strawberi | Strawberry Matcha Latte | japanese | drink | Kafe moden Jepun dan Korea | Modern Japanese and Korean cafés | 2 | 15 | 0 | easy | milk | Matcha
+* viral: drink
+> Minuman tiga lapis: strawberi, susu dan matcha. || A drink in three layers: strawberry, milk and matcha.
+- 200 g strawberi || 200 g strawberries
+- 2 sudu besar gula || 2 tbsp sugar
+- 1 sudu teh jus lemon || 1 tsp lemon juice
+- 1 sudu besar serbuk matcha || 1 tbsp matcha powder
+- 100 ml air panas, 80°C || 100 ml hot water, 80°C
+- 350 ml susu segar sejuk || 350 ml cold fresh milk
+- 2 cawan ais || 2 cups ice
++ Lenyek strawberi dengan gula dan jus lemon. Biarkan 10 minit hingga berair. || Mash the strawberries with the sugar and lemon juice. Leave for 10 minutes until juicy.
++ Ayak matcha, tuang air panas dan pukul hingga berbuih. || Sift the matcha, pour in the hot water and whisk until frothy.
++ Bahagikan strawberi ke dalam dua gelas dan isi dengan ais. || Divide the strawberries between two glasses and fill with ice.
++ Tuang susu perlahan-lahan. || Slowly pour in the milk.
++ Tuang matcha di atas belakang sudu supaya lapisan tidak bercampur. || Pour the matcha over the back of a spoon so the layers stay apart.
+
+= ES
+
+@ burnt-cheesecake | Kek Keju Burnt | Burnt Cheesecake | spanish | dessert | San Sebastián, Basque | San Sebastián, Basque Country | 10 | 15 | 40 | easy | egg,milk,gluten | Basque cheesecake
+* viral: dessert
+> Kek keju tanpa tapak, dengan permukaan karamel gelap dan tengah berkrim. || A cheesecake with no base, a dark caramelised top and a creamy centre.
+- 700 g keju krim, suhu bilik || 700 g cream cheese, at room temperature
+- 200 g gula halus || 200 g caster sugar
+- 5 biji telur || 5 eggs
+- 350 ml krim putar || 350 ml whipping cream
+- 25 g tepung gandum || 25 g wheat flour
+- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 1/2 sudu teh garam || 1/2 tsp salt
++ Panaskan ketuhar pada 220°C. Alas loyang 23 cm dengan dua keping kertas pembakar yang lebih tinggi daripada loyang. || Heat the oven to 220°C. Line a 23 cm tin with two sheets of baking paper that rise above the rim.
++ Pukul keju krim dan gula hingga licin. || Beat the cream cheese and sugar until smooth.
++ Masukkan telur satu demi satu, diikuti krim, vanila dan garam. || Beat in the eggs one at a time, followed by the cream, vanilla and salt.
++ Ayak tepung ke dalam adunan dan gaul sekadar sebati. || Sift in the flour and mix just until combined.
++ Bakar 35 hingga 40 minit hingga permukaan perang gelap dan tengahnya masih bergoyang. || Bake for 35 to 40 minutes until the top is deep brown and the centre still wobbles.
++ Sejukkan sepenuhnya, kemudian simpan dalam peti sejuk 4 jam sebelum dipotong. || Cool completely, then chill for 4 hours before slicing.
+
+= FR
+
+@ cookie-croissant | Croissant Biskut Coklat | Chocolate Cookie Croissant | french | dessert | Paris | Paris | 6 | 15 | 15 | easy | egg,milk,gluten | Croissant
+* viral: dessert, pastry
+> Croissant mentega yang diisi dan ditutup dengan doh biskut cip coklat. || Butter croissants filled and topped with chocolate chip cookie dough.
+- 6 biji croissant mentega (gandum) || 6 butter croissants (wheat)
+- 100 g mentega, dilembutkan || 100 g butter, softened
+- 80 g gula perang || 80 g brown sugar
+- 40 g gula halus || 40 g caster sugar
+- 1 biji telur || 1 egg
+- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 160 g tepung gandum || 160 g wheat flour
+- 1/2 sudu teh soda bikarbonat || 1/2 tsp bicarbonate of soda
+- 1/4 sudu teh garam || 1/4 tsp salt
+- 150 g cip coklat || 150 g chocolate chips
++ Pukul mentega dengan kedua-dua gula hingga kembang. Masukkan telur dan vanila. || Beat the butter with both sugars until fluffy. Beat in the egg and vanilla.
++ Gaul masuk tepung, soda dan garam, kemudian cip coklat. || Fold in the flour, soda and salt, then the chocolate chips.
++ Panaskan ketuhar pada 180°C. Belah croissant tanpa memutuskannya. || Heat the oven to 180°C. Split the croissants without cutting all the way through.
++ Isi setiap croissant dengan 2 sudu besar doh dan ratakan 1 sudu besar lagi di atas. || Fill each one with 2 tablespoons of dough and spread 1 more tablespoon on top.
++ Bakar 12 hingga 15 minit hingga doh di atas keemasan dan masak. Sejukkan 5 minit. || Bake for 12 to 15 minutes until the dough on top is golden and baked through. Cool for 5 minutes.
+
+= TH
+
+@ thai-milk-tea | Teh Susu Thai | Thai Milk Tea | thai | drink | Bangkok dan seluruh Thailand | Bangkok and nationwide | 3 | 5 | 10 | easy | milk | Thai tea
+* viral: drink
+> Teh berempah berwarna jingga dengan susu pekat dan ais. || Orange spiced tea with condensed milk and ice.
+- 5 sudu besar campuran teh Thai || 5 tbsp Thai tea mix
+- 3 cawan air || 3 cups water
+- 3 sudu besar gula || 3 tbsp sugar
+- 5 sudu besar susu pekat manis || 5 tbsp sweetened condensed milk
+- 120 ml susu sejat || 120 ml evaporated milk
+- 4 cawan ais || 4 cups ice
++ Didihkan air dan masukkan campuran teh. Reneh 3 minit. || Bring the water to a boil and add the tea mix. Simmer for 3 minutes.
++ Tutup api dan biarkan 5 minit. Tapis dengan kain halus. || Turn off the heat and leave for 5 minutes. Strain through fine cloth.
++ Kacau masuk gula dan susu pekat semasa teh masih panas. Sejukkan. || Stir in the sugar and condensed milk while the tea is hot. Leave to cool.
++ Tuang ke dalam gelas berisi ais dan siram susu sejat di atas. || Pour into glasses full of ice and finish with the evaporated milk.
+
+= AE
+
+@ dubai-chocolate-bar | Coklat Bar Dubai | Dubai Chocolate Bar | emirati | dessert | Dubai, Emiriah Arab Bersatu | Dubai, United Arab Emirates | 8 | 35 | 15 | medium | nuts,milk,gluten,sesame | Dubai chocolate
+* viral: dessert
+> Coklat tebal berisi krim pistasio dan kataifi rangup. Versi rumah, bukan resipi rasmi mana-mana jenama. || Thick chocolate filled with pistachio cream and crisp kataifi. A home version, not the official recipe of any brand.
+- 400 g coklat susu || 400 g milk chocolate
+- 150 g pastri kataifi (gandum), dipotong pendek || 150 g kataifi pastry (wheat), cut short
+- 50 g mentega || 50 g butter
+- 200 g krim pistasio || 200 g pistachio cream
+- 2 sudu besar tahini || 2 tbsp tahini
+- 1/4 sudu teh garam || 1/4 tsp salt
++ Goreng kataifi dengan mentega pada api sederhana 10 minit hingga keemasan dan rangup. Sejukkan. || Fry the kataifi in the butter over medium heat for 10 minutes until golden and crisp. Leave to cool.
++ Gaul kataifi dengan krim pistasio, tahini dan garam. || Mix the kataifi with the pistachio cream, tahini and salt.
++ Cairkan coklat dalam mangkuk di atas air panas. Jangan biar air masuk. || Melt the chocolate in a bowl set over hot water. Do not let any moisture in.
++ Sapu separuh coklat ke dalam acuan bar yang dalam dan sejukkan 10 minit hingga set. || Spread half the chocolate inside a deep bar mould and chill for 10 minutes until set.
++ Isi dengan campuran pistasio, ratakan dan tutup dengan baki coklat. || Fill with the pistachio mixture, level it and cover with the remaining chocolate.
++ Sejukkan 1 jam hingga keras sebelum dikeluarkan dan dipatahkan. || Chill for 1 hour until firm before unmoulding and breaking.
+
+@ kunafa-chocolate | Kunafa Coklat | Kunafa Chocolate | emirati | dessert | Kafe dan kedai manisan Dubai | Cafés and sweet shops in Dubai | 8 | 20 | 30 | medium | nuts,milk,gluten | Knafeh
+* viral: dessert, pastry
+> Lapisan kataifi rangup dengan inti coklat cair dan taburan pistasio. || Crisp layers of kataifi around melted chocolate, topped with pistachios.
+- 400 g pastri kataifi (gandum) || 400 g kataifi pastry (wheat)
+- 150 g mentega cair || 150 g melted butter
+- 250 g coklat susu, dicincang || 250 g milk chocolate, chopped
+- 100 ml krim putar || 100 ml whipping cream
+- 1/2 cawan gula || 1/2 cup sugar
+- 1/2 cawan air || 1/2 cup water
+- 1 sudu teh jus lemon || 1 tsp lemon juice
+- 4 sudu besar pistasio, dicincang || 4 tbsp pistachios, chopped
++ Reneh gula, air dan jus lemon 5 minit menjadi sirap nipis. Sejukkan. || Simmer the sugar, measured water and lemon juice for 5 minutes into a thin syrup. Leave to cool.
++ Panaskan krim, tuang atas coklat dan kacau hingga licin. || Warm the cream, pour over the chocolate and stir until smooth.
++ Potong kataifi pendek dan gaul dengan mentega hingga setiap helai bersalut. || Cut the kataifi short and rub in the butter until every strand is coated.
++ Tekan separuh kataifi ke dalam loyang 23 cm. Ratakan coklat, tinggalkan 1 cm di tepi, dan tutup dengan baki kataifi. || Press half the kataifi into a 23 cm tin. Spread over the chocolate, leaving 1 cm at the edge, and cover with the remaining kataifi.
++ Bakar pada 180°C selama 25 hingga 30 minit hingga keemasan. || Bake at 180°C for 25 to 30 minutes until golden.
++ Siram sirap, tabur pistasio dan hidangkan suam. || Pour over the syrup, scatter with the pistachios and eat warm.
+
+@ chicken-machboos | Machboos Ayam | Chicken Machboos | emirati | rice | Seluruh Emiriah Arab Bersatu | Across the United Arab Emirates | 5 | 20 | 60 | medium | milk | Kabsa
+> Nasi berempah dengan ayam, limau kering dan rempah Teluk. || Spiced rice with chicken, dried limes and Gulf spices.
+- 1 kg ayam, dipotong || 1 kg chicken, cut up
+- 3 cawan beras basmati, direndam || 3 cups basmati rice, soaked
+- 3 sudu besar minyak sapi || 3 tbsp ghee
+- 2 labu bawang besar, dihiris || 2 onions, sliced
+- 4 ulas bawang putih, dicincang || 4 cloves garlic, chopped
+- 2 biji tomato, dicincang || 2 tomatoes, chopped
+- 2 biji limau kering, dicucuk || 2 dried limes, pierced
+- 1 sudu besar rempah bezar atau baharat || 1 tbsp bezar or baharat spice mix
+- 1 sudu teh serbuk kunyit || 1 tsp ground turmeric
+- 5 biji buah pelaga || 5 cardamom pods
+- 1 batang kayu manis || 1 cinnamon stick
+- 2 1/2 sudu teh garam || 2 1/2 tsp salt
+- 5 cawan air || 5 cups water
++ Tumis bawang besar dalam minyak sapi 8 minit hingga perang. Masukkan bawang putih dan semua rempah. || Fry the onions in the ghee for 8 minutes until brown. Add the garlic and all the spices.
++ Masukkan ayam dan goreng 5 minit. Masukkan tomato, limau kering dan garam. || Add the chicken and fry for 5 minutes. Add the tomatoes, dried limes and salt.
++ Tuang air dan reneh bertutup 30 minit hingga ayam masak. Keluarkan ayam. || Pour in the water and simmer covered for 30 minutes until the chicken is done. Lift out the chicken.
++ Ukur kuah kepada 4 1/2 cawan. Masukkan beras yang ditoskan dan masak perlahan bertutup 15 minit. || Measure the stock to 4 1/2 cups. Add the drained rice and cook covered over low heat for 15 minutes.
++ Bakar ayam pada 220°C selama 10 minit hingga garing dan hidangkan di atas nasi. || Roast the chicken at 220°C for 10 minutes until crisp and place on the rice.
+
+@ luqaimat | Luqaimat | Luqaimat (Sweet Dumplings) | emirati | dessert | Seluruh Emiriah Arab Bersatu | Across the United Arab Emirates | 6 | 75 | 20 | easy | milk,gluten,sesame | Lokma
+> Bebola doh goreng yang rangup, disiram sirap kurma. || Crisp fried dough balls with date syrup.
+- 2 cawan tepung gandum || 2 cups wheat flour
+- 2 sudu besar susu tepung || 2 tbsp milk powder
+- 1 sudu besar gula || 1 tbsp sugar
+- 2 sudu teh yis segera || 2 tsp instant yeast
+- 1/4 sudu teh garam || 1/4 tsp salt
+- 1/2 sudu teh serbuk buah pelaga || 1/2 tsp ground cardamom
+- 1 1/4 cawan air suam || 1 1/4 cups warm water
+- 3 cawan minyak || 3 cups oil
+- 1/2 cawan sirap kurma || 1/2 cup date syrup
+- 1 sudu besar bijan || 1 tbsp sesame seeds
++ Gaul tepung, susu tepung, gula, yis, garam dan buah pelaga. || Mix the flour, milk powder, sugar, yeast, salt and cardamom.
++ Pukul masuk air suam hingga menjadi doh lembut dan melekit. || Beat in the warm water to make a soft, sticky dough.
++ Tutup dan perap 1 jam hingga kembang dua kali ganda. || Cover and leave for 1 hour until doubled in size.
++ Titiskan bebola kecil ke dalam minyak sederhana panas. Goreng 4 hingga 5 minit sambil dikacau hingga keemasan. || Drop small balls into medium hot oil. Fry for 4 to 5 minutes, stirring, until golden.
++ Toskan, siram sirap kurma dan tabur bijan. || Drain, pour over the date syrup and sprinkle with sesame.
+
+@ karak-tea | Teh Karak | Karak Tea | emirati | drink | Kedai teh tepi jalan di Dubai | Roadside tea shops in Dubai | 3 | 5 | 15 | easy | milk | Masala chai
+> Teh susu pekat dengan buah pelaga, minuman harian di Teluk. || Strong milk tea with cardamom, an everyday drink in the Gulf.
+- 2 cawan air || 2 cups water
+- 6 biji buah pelaga, diketuk || 6 cardamom pods, crushed
+- 1 cm halia, diketuk || 1 cm ginger, crushed
+- 3 sudu besar daun teh hitam || 3 tbsp black tea leaves
+- 3 sudu besar gula || 3 tbsp sugar
+- 1 1/2 cawan susu sejat || 1 1/2 cups evaporated milk
++ Didihkan air dengan buah pelaga dan halia 3 minit. || Boil the water with the cardamom and ginger for 3 minutes.
++ Masukkan daun teh dan gula. Reneh 4 minit hingga gelap. || Add the tea leaves and sugar. Simmer for 4 minutes until dark.
++ Tuang susu sejat dan reneh perlahan 6 minit hingga berwarna karamel. || Pour in the evaporated milk and simmer gently for 6 minutes until caramel coloured.
++ Tapis dan tuang dari tinggi supaya berbuih. Minum panas. || Strain and pour from a height to make it frothy. Drink hot.

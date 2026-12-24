@@ -166,6 +166,7 @@
 = PT
 
 @ pasteis-de-nata | Pastel de Nata | Pastéis de Nata | portuguese | dessert | Lisbon | Lisbon | 12 | 30 | 18 | medium | egg,milk,gluten | Pastel de nata
+* viral: dessert, pastry
 > Tart kastard dengan permukaan hangus karamel dari Lisbon. || Custard tarts with a caramelised top from Lisbon.
 - 1 keping puff pastry, 320 g || 1 sheet puff pastry, 320 g
 - 1 cawan susu || 1 cup milk

@@ -1,4 +1,4 @@
-import type { Allergen, Category, Difficulty } from '../data/types';
+import type { Allergen, Category, Difficulty, ViralGroup } from '../data/types';
 import type { Region } from '../data/countries';
 import type { Group, Sort } from '../logic/filters';
 import type { IngredientGroup, Unit } from '../logic/ingredients';
@@ -54,6 +54,12 @@ const ms = {
   countrySearchPlaceholder: 'Cari negara atau hidangan',
   noCountryFound: 'Negara tidak dijumpai',
   generateAIForCountry: 'Jana resipi {country} (AI)',
+
+  // Viral Food
+  viral: 'Makanan Viral',
+  viralSub: 'Pilihan RASA daripada hidangan yang popular di media sosial, kafe dan pasar malam.',
+  viralSearch: 'Cari makanan viral',
+  viralGroup: { main: 'Hidangan Utama', street: 'Makanan Jalanan', snack: 'Snek', dessert: 'Pencuci Mulut', pastry: 'Pastri', drink: 'Minuman' } satisfies Record<ViralGroup, string>,
 
   // Load more
   loadMore: 'Muat Lagi Resipi',
@@ -410,7 +416,7 @@ const ms = {
   touchFeedbackSub: 'Getaran kecil apabila anda menekan. Ia juga mengikut tetapan telefon anda.',
   tickWhatYouHave: { pantry: 'Tandakan bahan yang anda ada.', shop: 'Tandakan bahan yang anda mahu beli.', ai: 'Tandakan bahan untuk resipi AI.' },
 
-  group: { main: 'Hidangan utama', breakfast: 'Sarapan', snack: 'Snek', dessert: 'Pencuci mulut' } satisfies Record<Group, string>,
+  group: { main: 'Hidangan utama', breakfast: 'Sarapan', snack: 'Snek', dessert: 'Pencuci mulut', drink: 'Minuman' } satisfies Record<Group, string>,
   sort: { standard: 'Cadangan', time: 'Paling cepat', name: 'Nama', difficulty: 'Paling mudah', pantry: 'Paling sepadan dengan pantri' } satisfies Record<Sort, string>,
   ingredientGroup: {
     vegetables: 'Sayur dan herba', fruits: 'Buah', meat: 'Daging', seafood: 'Makanan laut', dairy: 'Tenusu, telur dan santan', grains: 'Bijirin dan tepung', spices: 'Rempah', condiments: 'Perasa dan sos',
@@ -419,7 +425,7 @@ const ms = {
 
   category: {
     rice: 'Nasi', noodles: 'Mi', meat: 'Daging dan ayam', seafood: 'Makanan laut', vegetable: 'Sayur',
-    soup: 'Sup', bread: 'Roti', snack: 'Snek', dessert: 'Pencuci mulut', breakfast: 'Sarapan',
+    soup: 'Sup', bread: 'Roti', snack: 'Snek', dessert: 'Pencuci mulut', breakfast: 'Sarapan', drink: 'Minuman',
   } satisfies Record<Category, string>,
 
   difficulty: { easy: 'Mudah', medium: 'Sederhana', hard: 'Sukar' } satisfies Record<Difficulty, string>,
@@ -437,7 +443,7 @@ const ms = {
   cuisine: {
     malay: 'Melayu', 'malaysian-chinese': 'Cina Malaysia', 'malaysian-indian': 'India Malaysia',
     peranakan: 'Peranakan', sabah: 'Sabah', sarawak: 'Sarawak', 'traditional-dessert': 'Kuih tradisional',
-    'street-food': 'Makanan jalanan', everyday: 'Masakan harian',
+    'street-food': 'Makanan jalanan', 'malaysian-fusion': 'Fusion Malaysia', everyday: 'Masakan harian',
   } as Record<string, string>,
 };
 
@@ -489,6 +495,11 @@ const en: Translation = {
   countrySearchPlaceholder: 'Search countries or dishes',
   noCountryFound: 'No country found',
   generateAIForCountry: 'Generate {country} recipe (AI)',
+
+  viral: 'Viral Food',
+  viralSub: 'Picked by RASA from dishes popular on social media, in cafés and at night markets.',
+  viralSearch: 'Search viral food',
+  viralGroup: { main: 'Main Dishes', street: 'Street Food', snack: 'Snacks', dessert: 'Desserts', pastry: 'Pastries', drink: 'Drinks' },
 
   loadMore: 'Load More Recipes',
   loadMoreHint: 'Available offline after download.',
@@ -838,7 +849,7 @@ const en: Translation = {
   touchFeedbackSub: 'A small vibration when you tap. It also follows your phone settings.',
   tickWhatYouHave: { pantry: 'Tick what you have.', shop: 'Tick what you want to buy.', ai: 'Tick what the AI recipe should use.' },
 
-  group: { main: 'Main dishes', breakfast: 'Breakfast', snack: 'Snacks', dessert: 'Desserts' },
+  group: { main: 'Main dishes', breakfast: 'Breakfast', snack: 'Snacks', dessert: 'Desserts', drink: 'Drinks' },
   sort: { standard: 'Suggested', time: 'Quickest', name: 'Name', difficulty: 'Easiest', pantry: 'Best pantry match' },
   ingredientGroup: {
     vegetables: 'Vegetables and herbs', fruits: 'Fruits', meat: 'Meat', seafood: 'Seafood', dairy: 'Dairy, eggs and coconut milk', grains: 'Grains and flour', spices: 'Spices', condiments: 'Condiments and sauces',
@@ -847,7 +858,7 @@ const en: Translation = {
 
   category: {
     rice: 'Rice', noodles: 'Noodles', meat: 'Meat and poultry', seafood: 'Seafood', vegetable: 'Vegetables',
-    soup: 'Soup', bread: 'Bread', snack: 'Snacks', dessert: 'Desserts', breakfast: 'Breakfast',
+    soup: 'Soup', bread: 'Bread', snack: 'Snacks', dessert: 'Desserts', breakfast: 'Breakfast', drink: 'Drinks',
   },
 
   difficulty: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
@@ -865,7 +876,7 @@ const en: Translation = {
   cuisine: {
     malay: 'Malay', 'malaysian-chinese': 'Malaysian Chinese', 'malaysian-indian': 'Malaysian Indian',
     peranakan: 'Peranakan', sabah: 'Sabah', sarawak: 'Sarawak', 'traditional-dessert': 'Traditional kuih',
-    'street-food': 'Street food', everyday: 'Everyday meals',
+    'street-food': 'Street food', 'malaysian-fusion': 'Malaysian fusion', everyday: 'Everyday meals',
   },
 };
 

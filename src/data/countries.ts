@@ -44,6 +44,7 @@ export const COUNTRIES: Country[] = [
   country('PK', 'Pakistan', 'Pakistan', '🇵🇰', 'south-asia', 'Daging kambing=Lamb, Tomato=Tomatoes, Halia=Ginger, Yogurt=Yoghurt, Garam masala, Kacang kuda=Chickpeas, Beras basmati=Basmati rice, Cili hijau=Green chillies'),
   country('TR', 'Turki', 'Turkey', '🇹🇷', 'middle-east', 'Daging kambing kisar=Minced lamb, Terung=Eggplant, Yogurt=Yoghurt, Tomato=Tomatoes, Bulgur, Pasli=Parsley, Lada benggala=Bell peppers, Telur=Eggs'),
   country('SA', 'Arab Saudi', 'Saudi Arabia', '🇸🇦', 'middle-east', 'Beras basmati=Basmati rice, Ayam=Chicken, Kurma=Dates, Buah pelaga=Cardamom, Kismis=Raisins, Tomato=Tomatoes, Daging kambing=Lamb, Yogurt=Yoghurt'),
+  country('AE', 'Emiriah Arab Bersatu', 'United Arab Emirates', '🇦🇪', 'middle-east', 'Beras basmati=Basmati rice, Ayam=Chicken, Kurma=Dates, Pistasio=Pistachios, Buah pelaga=Cardamom, Limau kering=Dried limes, Susu sejat=Evaporated milk, Yogurt=Yoghurt'),
   country('LB', 'Lubnan', 'Lebanon', '🇱🇧', 'middle-east', 'Kacang kuda=Chickpeas, Tahini, Pasli=Parsley, Lemon=Lemons, Bulgur, Minyak zaitun=Olive oil, Terung=Eggplant, Bawang putih=Garlic'),
   country('IR', 'Iran', 'Iran', '🇮🇷', 'middle-east', 'Beras basmati=Basmati rice, Safron=Saffron, Daging kambing=Lamb, Kacang merah=Kidney beans, Walnut=Walnuts, Yogurt=Yoghurt, Pasli=Parsley, Delima=Pomegranate'),
   country('FR', 'Perancis', 'France', '🇫🇷', 'europe', 'Mentega=Butter, Krim=Cream, Bawang=Onions, Telur=Eggs, Keju gruyère=Gruyère cheese, Zukini=Courgette, Ayam=Chicken, Taim=Thyme'),

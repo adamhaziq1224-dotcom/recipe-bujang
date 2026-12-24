@@ -7,11 +7,14 @@
 | English shows no Malay, Malay shows no English | Pass. Every line of every recipe and the main screens were scanned in both languages. Dish names and "RASA" stay as they are. |
 | Malaysia has 50 or more complete recipes without Load More | Pass: 57 |
 | Popular cuisines | Pass: US, Japan, South Korea and Indonesia 20 each; China, Thailand, India and Italy 15 each |
-| Other countries | Pass: 5 each, 51 countries in total |
-| Photos show the right dish | 431 of 439 recipes have a photo that was looked at one by one. No photo is used twice. The other 8 show a neutral placeholder. |
+| Other countries | Pass: 5 or more each, 52 countries in total |
+| Photos show the right dish | 471 of 486 recipes have a photo that was looked at one by one. No photo is used twice. The other 15 show a neutral placeholder. |
 | Load More downloads only the chosen country | Pass, with the packaged files on a test server |
 | Load More from Google Drive through the live server, new design on the emulator | Pass for Malaysia: 57 to 65 recipes, still 65 in airplane mode after a restart |
 | A real Gemini recipe in the new design | Pass on the emulator, in Malay |
+| Viral Food: 50 recipes, 24 in the app and 26 from Google Drive | Pass: 24 to 50 with the files in Google Drive, read by the new server code on a PC. 43 have a photo. Every recipe is stored once and is also on its country's page. |
+| Viral Food: featured list changed in the manifest only | Pass. The home page changed without a new app, and the missing recipes were downloaded. |
+| Viral Food: remove downloads, download again | Pass on the emulator. Saved recipes stay. |
 | No duplicates after repeated downloads | Pass |
 | Downloaded recipes work offline | Pass on Android in airplane mode |
 | Damaged file, lost connection, retry | Pass. Nothing is saved from a damaged file. |
@@ -27,10 +30,12 @@
 - Star ratings and calories were invented. They are removed.
 - Login errors were hidden. They are now shown.
 - React type definitions were missing, so mistakes in screens were not reported.
+- Tapping the photo of a recipe card did nothing in the new design. Only the name worked. Found with a real touch on the emulator.
 - The photo covered the word "Malaysia" on the Explore page when text was large.
 
 ## Not tested, or limited
 
+- **Viral Food on the live server.** It needs the server version that has `/api/collections/viral`.
 - **Real Google login**, and a real phone with this version.
 - **The recipes have not been cooked.** They were written with AI assistance. Test them, and have a fluent speaker read
   the Malay, before a public release.

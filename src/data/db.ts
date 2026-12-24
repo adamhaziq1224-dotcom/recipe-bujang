@@ -155,7 +155,8 @@ export async function addDownloadedRecipes(
     const keys = [`${r.country}:${nameKey(r.name.ms)}`, `${r.country}:${nameKey(r.name.en)}`];
     if (keys.some((k) => names.has(k) && names.get(k) !== r.id)) continue;
     keys.forEach((k) => names.set(k, r.id));
-    accepted.push(r);
+    // A recipe can be in a country file and in a collection file. It keeps the tags of both.
+    accepted.push(old?.collections ? { ...r, collections: { ...old.collections, ...r.collections } } : r);
     if (!old) added++;
   }
 

@@ -13,8 +13,11 @@ export async function removeDownloads(savedIds: Set<string>, country?: string): 
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(['recipes', 'downloads'], 'readwrite');
-      recipes.filter((r) => r.origin_set === 'downloaded' && mine(r.country) && !savedIds.has(r.id)).forEach((r) => tx.objectStore('recipes').delete(r.id));
-      downloads.filter((d) => mine(d.country)).forEach((d) => tx.objectStore('downloads').delete(d.key));
+      const gone = recipes.filter((r) => r.origin_set === 'downloaded' && mine(r.country) && !savedIds.has(r.id));
+      gone.forEach((r) => tx.objectStore('recipes').delete(r.id));
+      // A collection file has recipes of several countries. Forgetting it lets the user download them again.
+      const collection = gone.some((r) => r.collections?.viral);
+      downloads.filter((d) => mine(d.country) || (collection && d.country === 'viral')).forEach((d) => tx.objectStore('downloads').delete(d.key));
       tx.oncomplete = () => resolve();
       tx.onerror = tx.onabort = () => reject(tx.error);
     });

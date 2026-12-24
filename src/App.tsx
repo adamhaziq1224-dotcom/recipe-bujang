@@ -24,6 +24,7 @@ import { SavedView } from './components/SavedView';
 import { SearchView } from './components/SearchView';
 import { SettingsView } from './components/SettingsView';
 import { Toast, ToastView } from './components/ToastView';
+import { ViralView } from './components/ViralView';
 import { AppName, btnPrimary, Empty, Leaf } from './components/ui';
 import { getCountry } from './data/countries';
 import { getAllRecipes, seedBuiltInRecipes } from './data/db';
@@ -43,6 +44,7 @@ import { useStable } from './logic/gestures';
 import { animate, calm, photoArrives, photoLeaves } from './logic/motion';
 import { Match, matchRecipe, Named, usePantry } from './logic/pantry';
 import { useShopping } from './logic/shopping';
+import { useViral } from './logic/viral';
 import { wakeServer } from './native/api';
 import { useAndroidBack } from './native/backButton';
 import { haptic } from './native/haptics';
@@ -98,6 +100,7 @@ function Layer({ active, level, still, children }: { active: boolean; level: 'ta
 function ScreenView({ screen }: { screen: Screen }) {
   switch (screen.kind) {
     case 'cuisine': return <CuisineView countryId={screen.country} />;
+    case 'viral': return <ViralView />;
     case 'search': return <SearchView start={screen.filters} />;
     case 'recipe': return <RecipeDetail id={screen.id} />;
     case 'cook': return <CookingMode id={screen.id} servings={screen.servings} />;
@@ -247,6 +250,7 @@ export default function App() {
   }, []);
 
   // ----------------------------------------------------------------- saved
+  const viral = useViral(recipes, recipeState === 'ready', reloadRecipes);
   const userId = user?.id;
   const readSaved = useCallback(async () => {
     if (!userId) return setSaved([]);
@@ -351,11 +355,11 @@ export default function App() {
   // Kept the same between draws, so a message or a tab change does not redraw every card.
   const app = useMemo<AppState | null>(() => user && {
     lang, setLang, t, user, isGuest, logout,
-    recipes, byId, byCountry, reloadRecipes,
+    recipes, byId, byCountry, viral, reloadRecipes,
     saved, savedState, savedOffline, savedIds, reloadSaved, saveRecipe, saveText, unsave, drafts, addDraft,
     pantry, matchOf, pantryUi, setPantryUi, shopping, aiItems, setAiItems,
     push, replace, pop, goTab, goHome, openRecipe, openMenu, openPreview, openDashboard, openCart, showToast,
-  }, [lang, user, recipes, byId, byCountry, reloadRecipes, saved, savedState, savedOffline, savedIds, reloadSaved, drafts, pantry, matchOf, pantryUi, shopping, aiItems]);
+  }, [lang, user, recipes, byId, byCountry, viral, reloadRecipes, saved, savedState, savedOffline, savedIds, reloadSaved, drafts, pantry, matchOf, pantryUi, shopping, aiItems]);
 
   const toastView = toast && <ToastView key={toast.id} toast={toast} onClose={() => setToast(null)} />;
 

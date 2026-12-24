@@ -26,5 +26,21 @@
   "KR/recipes_001.json": {
     "version": 2,
     "sha256": "84b9da41cc5692a476a2d7be1f16827ccaabd46720fbfb7b9e034e63e4b92da1"
+  },
+  "viral/desserts.json": {
+    "version": 1,
+    "sha256": "ae7ca3de992cffbe06f0857b72c7e7a6a7617142109186caa39c4a44a5c73ade"
+  },
+  "viral/drinks.json": {
+    "version": 1,
+    "sha256": "e15413494723c680a575a73e0b6164c7ddea6dbd8685b51b8b9dd56a1a9df9f1"
+  },
+  "viral/main_dishes.json": {
+    "version": 1,
+    "sha256": "292531cba881e10f22f43092c2a6eb09fab7ed1d9c023924f7f4cc6ba43046aa"
+  },
+  "viral/street_food.json": {
+    "version": 1,
+    "sha256": "b0da2d206331c8a77f7a920e9635ee607155d1b97790a603545f5aba8746af9f"
   }
 }

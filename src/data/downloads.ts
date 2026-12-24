@@ -1,6 +1,6 @@
 import { apiUrl } from '../native/api';
-import { addDownloadedRecipes, getDownloads } from './db';
-import type { Allergen, Category, Recipe } from './types';
+import { addDownloadedRecipes, getAllRecipes, getDownloads, setPreference } from './db';
+import { Allergen, Category, Recipe, VIRAL_GROUPS, ViralGroup } from './types';
 
 /**
  * "Load More Recipes". The app asks our server, and the server reads the files from Google Drive,
@@ -33,7 +33,7 @@ export type DownloadStage = { stage: 'checking' } | { stage: 'downloading'; perc
 const SUPPORTED_FORMAT = 1;
 const TIMEOUT_MS = 90_000; // The free server may need a minute to wake up.
 
-const CATEGORIES: Category[] = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast'];
+const CATEGORIES: Category[] = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast', 'drink'];
 const ALLERGENS: Allergen[] = ['egg', 'fish', 'shellfish', 'peanut', 'nuts', 'milk', 'gluten', 'soy', 'sesame', 'pork', 'alcohol'];
 
 const isOffline = (): boolean => navigator.onLine === false;
@@ -56,7 +56,7 @@ const isPhoto = (v: any) =>
   v === null || (/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(v?.src) && isText(v.author) && isText(v.licence) && /^https:\/\//.test(v.page));
 
 /** A recipe is accepted only when both languages are complete and it belongs to the requested country. */
-export function isValidRecipe(r: any, country: string): r is Recipe {
+export function isValidRecipe(r: any, country = r?.country): r is Recipe {
   return (
     !!r && /^[a-z]{2,3}-[a-z0-9-]+$/.test(r.id) && r.country === country &&
     CATEGORIES.includes(r.category) && ['easy', 'medium', 'hard'].includes(r.difficulty) &&
@@ -67,7 +67,8 @@ export function isValidRecipe(r: any, country: string): r is Recipe {
         isTextList(r.ingredients?.[l], 2) && isTextList(r.steps?.[l], 2)
     ) &&
     r.ingredients.ms.length === r.ingredients.en.length && r.steps.ms.length === r.steps.en.length &&
-    isText(r.source?.type) && isPhoto(r.image)
+    isText(r.source?.type) && isPhoto(r.image) &&
+    (r.collections?.viral === undefined || (Array.isArray(r.collections.viral) && r.collections.viral.every((g: any) => VIRAL_GROUPS.includes(g))))
   );
 }
 
@@ -109,8 +110,13 @@ export async function loadMoreRecipes(country: string, report: (stage: DownloadS
   const next = (manifest.countries[country] || []).find((f) => (have.get(`${country}/${f.file}`) ?? 0) < f.version);
   if (!next) return null;
 
+  return download(next, country, `/api/datasets/${country}/${next.file}`, (r) => isValidRecipe(r, country), report);
+}
+
+/** Downloads one file, checks it and stores it. Nothing is kept when anything is wrong. */
+async function download(next: DatasetFile, owner: string, path: string, isValid: (r: unknown) => boolean, report: (stage: DownloadStage) => void): Promise<number> {
   report({ stage: 'downloading', percent: 0 });
-  const res = await request(`/api/datasets/${country}/${next.file}`);
+  const res = await request(path);
   let data: Uint8Array;
   try {
     data = await readWithProgress(res, next.bytes, (percent) => report({ stage: 'downloading', percent }));
@@ -126,7 +132,60 @@ export async function loadMoreRecipes(country: string, report: (stage: DownloadS
   } catch {
     throw new DownloadError('invalid', 'json');
   }
-  if (!Array.isArray(recipes) || !recipes.every((r) => isValidRecipe(r, country))) throw new DownloadError('invalid', 'recipe');
+  if (!Array.isArray(recipes) || !recipes.every(isValid)) throw new DownloadError('invalid', 'recipe');
 
-  return addDownloadedRecipes(recipes, { key: `${country}/${next.file}`, country, file: next.file, version: next.version });
+  return addDownloadedRecipes(recipes, { key: `${owner}/${next.file}`, country: owner, file: next.file, version: next.version });
+}
+
+// ------------------------------------------------------------- Viral Food
+
+/** Which recipes are on the home page. Chosen by hand. */
+export interface ViralChoice {
+  version: number;
+  featured: string[];
+}
+
+interface ViralManifest extends ViralChoice {
+  format: number;
+  files: (DatasetFile & { groups: ViralGroup[]; ids: string[] })[];
+}
+
+/** Preference with the newest choice that was read from Google Drive. */
+export const VIRAL_CHOICE = 'viralChoice';
+const VIRAL = 'viral';
+
+async function viralManifest(): Promise<ViralManifest> {
+  const m = await (await request('/api/collections/viral/manifest')).json().catch(() => null);
+  if (m?.format !== SUPPORTED_FORMAT || !Array.isArray(m.files) || !Array.isArray(m.featured) || !Number.isFinite(m.version)) throw new DownloadError('invalid', 'manifest');
+  return m;
+}
+
+const downloadViral = (file: DatasetFile, report: (stage: DownloadStage) => void) =>
+  download(file, VIRAL, `/api/collections/viral/${file.file}`, (r) => isValidRecipe(r), report);
+
+/** The next file of the collection. Files with the chosen group come first. Returns the same as loadMoreRecipes. */
+export async function loadMoreViral(group: ViralGroup | 'all', report: (stage: DownloadStage) => void): Promise<number | null> {
+  report({ stage: 'checking' });
+  const { files } = await viralManifest();
+  const have = new Map((await getDownloads()).map((d) => [d.key, d.version]));
+  const open = files.filter((f) => (have.get(`${VIRAL}/${f.file}`) ?? 0) < f.version);
+  const next = open.find((f) => group !== 'all' && f.groups.includes(group)) ?? open[0];
+  return next ? downloadViral(next, report) : null;
+}
+
+/**
+ * Looks for a newer choice of featured recipes. When one of them is not on the device yet, its file is downloaded too.
+ * Returns the new choice, or null when nothing changed.
+ */
+export async function refreshViral(known: number): Promise<ViralChoice | null> {
+  if (isOffline()) return null;
+  const { version, featured, files } = await viralManifest();
+  if (version <= known) return null;
+  const onDevice = new Set((await getAllRecipes()).map((r) => r.id));
+  for (const file of files) {
+    if (featured.some((id) => !onDevice.has(id) && file.ids.includes(id))) await downloadViral(file, () => {});
+  }
+  const choice = { version, featured };
+  await setPreference(VIRAL_CHOICE, choice);
+  return choice;
 }

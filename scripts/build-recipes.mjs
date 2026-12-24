@@ -6,6 +6,7 @@
 //   = XX      country code, for files with several countries
 //   @ slug | name ms | name en | cuisine | category | origin ms | origin en | servings | prep min | cook min | difficulty | contains | Wikipedia title
 //   The last part can be "wikibooks:Page name" for a recipe adapted from the Wikibooks Cookbook.
+//   * viral: main, street   puts the recipe in a collection, under these groups. The recipe keeps its country.
 //   > about ms || about en
 //   - ingredient ms || ingredient en
 //   + step ms || step en
@@ -16,7 +17,9 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const checkOnly = process.argv.includes('--check');
 
-const CATEGORIES = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast'];
+const CATEGORIES = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast', 'drink'];
+/** Collections and their groups. The same list is in src/data/types.ts. */
+const COLLECTIONS = { viral: ['main', 'street', 'snack', 'dessert', 'pastry', 'drink'] };
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
 const CONTAINS = ['egg', 'fish', 'shellfish', 'peanut', 'nuts', 'milk', 'gluten', 'soy', 'sesame', 'pork', 'alcohol'];
 
@@ -88,6 +91,13 @@ function parseFile(file, country) {
     }
 
     if (!r) return fail(where, 'text before the first recipe');
+    if (mark === '*') {
+      const [name, groups = ''] = body.split(':').map((s) => s.trim());
+      const list = groups.split(',').map((s) => s.trim());
+      if (!COLLECTIONS[name] || !list.every((g) => COLLECTIONS[name].includes(g))) return fail(where, `unknown collection or group "${body}"`);
+      r.collections = { ...r.collections, [name]: list };
+      return;
+    }
     const parts = body.split('||').map((s) => s.trim());
     if (parts.length !== 2 || !parts[0] || !parts[1]) return fail(where, 'needs "Malay || English"');
     const [ms, en] = parts;
@@ -134,6 +144,18 @@ export function loadSet(set) {
   }
   return byCountry;
 }
+
+/** The same recipes, but by file name instead of by country. */
+export function loadFiles(set) {
+  const dir = path.join(ROOT, 'recipes', set);
+  return new Map(fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort().map((f) => [f.slice(0, -4), parseFile(path.join(dir, f), '')]));
+}
+
+/** Two sets as one, for checks that need every recipe. */
+export const together = (...sets) => sets.reduce((all, set) => {
+  for (const [country, recipes] of set) all.set(country, [...(all.get(country) || []), ...recipes]);
+  return all;
+}, new Map());
 
 /** Checks every recipe. `others` are recipes that must not be repeated. Stops the script when anything is wrong. */
 export function checkSet(set, others = new Map()) {

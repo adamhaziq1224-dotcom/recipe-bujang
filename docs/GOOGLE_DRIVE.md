@@ -50,3 +50,21 @@ PantryPintar/
 The server log says `not shared by link` when the folder sharing was turned off.
 
 To test without Drive: set `LOCAL_DATASETS=drive-upload/PantryPintar` and run `npm run dev`.
+
+## Viral Food
+
+Viral Food is a collection, not a country. It has its own folder, so older versions of the app are not affected:
+
+    PantryPintar/viral_food/manifest.json, main_dishes.json, street_food.json, desserts.json, drinks.json
+
+- The recipes are written in `recipes/viral/*.txt`. A line `* viral: main, street` puts a recipe in the collection. The recipe keeps its country and is stored once. Recipes in `recipes/built-in` can have the same line.
+- `recipes/drive.json` holds the id of this manifest as `viralManifestId`. The server can also take it from `DRIVE_VIRAL_MANIFEST_ID`.
+
+### Change the recipes on the home page, without a new app
+
+1. Open `viral_food/manifest.json`, change the ids in `featured` (6 to 8 of them) and raise `version` by 1.
+2. In Google Drive, right-click the old file, choose **Manage versions** and upload the new one. The id must stay the same, so do not delete the file.
+3. Phones show the new list the next time the app starts with internet. The server keeps its copy for up to 10 minutes.
+4. Make the same change in `src/data/viralFeatured.json`, so the next app version starts with it.
+
+The list is chosen by hand. Do not add view counts or rankings that were not measured.
