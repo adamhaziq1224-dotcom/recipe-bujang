@@ -1,10 +1,24 @@
 {
+ "ar-alfajores": {
+  "src": "/photos/ar-alfajores.webp",
+  "author": "AsadoExplorer",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:R%C3%BAstico_Chocolate_artisan_alfajores_with_assorted_fillings,_Buenos_Aires.jpg"
+ },
  "ar-asado-chimichurri": {
   "src": "/photos/ar-asado-chimichurri.webp",
   "author": "Dominic Lockyer",
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Steak_with_Chimichurri_Sauce_(13316528445).jpg"
+ },
+ "ar-empanadas": {
+  "src": "/photos/ar-empanadas.webp",
+  "author": "Horacio Cambeiro",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandeja_de_empanadas_argentinas_de_carne_fritas_servidas_con_limones.jpg"
  },
  "ar-locro": {
   "src": "/photos/ar-locro.webp",
@@ -62,6 +76,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:ANZAC_biscuits_(14_April_2006).jpg"
  },
+ "au-barramundi": {
+  "src": "/photos/au-barramundi.webp",
+  "author": "Chris Olszewski",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Barramundi_dish,_Robin_Hood_Hotel,_Orange,_2026.jpg"
+ },
+ "au-damper": {
+  "src": "/photos/au-damper.webp",
+  "author": "Finbar.concaig",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wattleseed_Damper_(cropped).jpg"
+ },
  "au-lamington": {
   "src": "/photos/au-lamington.webp",
   "author": "Spacekadet at English Wikipedia",
@@ -75,6 +103,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Aussie_meat_pie_(cropped).jpg"
+ },
+ "be-liege-waffles": {
+  "src": "/photos/be-liege-waffles.webp",
+  "author": "Frinck51",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Li%C3%A8ge_Gaufre.jpg"
  },
  "be-moules-marinieres": {
   "src": "/photos/be-moules-marinieres.webp",
@@ -146,12 +181,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:ButtertartS1360020.jpg"
  },
+ "ca-maple-salmon": {
+  "src": "/photos/ca-maple-salmon.webp",
+  "author": "Haydn Blackey from Cardiff, Wales",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Honey_Maple_Glazed_Salmon_with_sweet_potato_and_corn_hash_Brussels_sprouts_and_corn_bread_-_The_Landing,_Marblehead_(43872530271).jpg"
+ },
  "ca-nanaimo-bars": {
   "src": "/photos/ca-nanaimo-bars.webp",
   "author": "Stephanie Spencer",
   "licence": "CC BY 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Nanaimo_bar.JPG"
+ },
+ "ca-poutine": {
+  "src": "/photos/ca-poutine.webp",
+  "author": "Antonydstevens",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Poutine_from_Windsor,_ON.jpg"
  },
  "ca-tourtiere": {
   "src": "/photos/ca-tourtiere.webp",
@@ -167,6 +216,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%C3%84lplermagronen_2021.jpeg"
  },
+ "ch-barley-soup": {
+  "src": "/photos/ch-barley-soup.webp",
+  "author": "Benreis",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:B%C3%BCndner_Gerstensuppe_Schweizerhof_Lenzerheide.jpg"
+ },
+ "ch-birchermuesli": {
+  "src": "/photos/ch-birchermuesli.webp",
+  "author": "Bricetofly",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Birchermuesli_TLodico.jpg"
+ },
  "ch-rosti": {
   "src": "/photos/ch-rosti.webp",
   "author": "Poupou l'quourouce",
@@ -180,6 +243,13 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrcher_Geschnetzeltes_at_Zur_rote_Buech.jpg"
+ },
+ "cl-cazuela": {
+  "src": "/photos/cl-cazuela.webp",
+  "author": "LuisCG11",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cazuela_de_pollo_chilena_(2021).jpg"
  },
  "cl-pastel-de-choclo": {
   "src": "/photos/cl-pastel-de-choclo.webp",
@@ -209,6 +279,13 @@
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Sopaipillas_chilenas.jpg"
  },
+ "cn-congee": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chinese_rice_congee_by_hirotomo_in_Yokohama_Chinatown.jpg/500px-Chinese_rice_congee_by_hirotomo_in_Yokohama_Chinatown.jpg",
+  "author": "hirotomo from Chinese congee and Cantonese cuisine restaurant Shatenki in Yokohama Chinatown, Naka, Yokohama",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinese_rice_congee_by_hirotomo_in_Yokohama_Chinatown.jpg"
+ },
  "cn-dan-dan-noodles": {
   "src": "/photos/cn-dan-dan-noodles.webp",
   "author": "Steven G. Johnson",
@@ -236,6 +313,13 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ping_SJ_hot_%26_sour_soup.JPG"
+ },
+ "cn-jiaozi": {
+  "src": "/photos/cn-jiaozi.webp",
+  "author": "Francesc Fort",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jiaozi_-_Don_Pepe.jpg"
  },
  "cn-kung-pao-chicken": {
   "src": "/photos/cn-kung-pao-chicken.webp",
@@ -279,12 +363,40 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%98%9F%E6%9C%88%E6%A8%93_Sky_Cuisine_Restaurant_Saturday_morning_%E6%97%A9%E9%A4%90_breakfast_steamed_siu_mai_%E9%BB%9E%E5%BF%83_dim_sum_April_2023_Px3_01.jpg"
  },
+ "cn-soy-sauce-chicken": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/A_Chicken_dishes_with_soy_sauce_from_Ming_Yuen.jpg/500px-A_Chicken_dishes_with_soy_sauce_from_Ming_Yuen.jpg",
+  "author": "Peachyeung316",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Chicken_dishes_with_soy_sauce_from_Ming_Yuen.jpg"
+ },
+ "cn-steamed-fish": {
+  "src": "/photos/cn-steamed-fish.webp",
+  "author": "Apeach316",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cantonese_style_steamed_fish_and_special_side_dishes_in_lunch.jpg"
+ },
+ "cn-sweet-sour-chicken": {
+  "src": "/photos/cn-sweet-sour-chicken.webp",
+  "author": "Miansari66",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Sweet_and_Sour_Chicken.JPG"
+ },
  "cn-tomato-egg": {
   "src": "/photos/cn-tomato-egg.webp",
   "author": "Huangdan2060",
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_stir-fried_tomato_with_eggs.jpg"
+ },
+ "cn-yangzhou-fried-rice": {
+  "src": "/photos/cn-yangzhou-fried-rice.webp",
+  "author": "Ceeseven",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yeung_Chow_Fried_Rice_in_Hong_Kong_Fast_Food_Shop.JPG"
  },
  "co-ajiaco": {
   "src": "/photos/co-ajiaco.webp",
@@ -300,6 +412,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Colombian_Arepas_with_cheese_.jpg"
  },
+ "co-arroz-con-coco": {
+  "src": "/photos/co-arroz-con-coco.webp",
+  "author": "Adriblanco",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arroz_con_coco.JPG"
+ },
+ "co-bandeja-paisa": {
+  "src": "/photos/co-bandeja-paisa.webp",
+  "author": "Matt Lemmon from Colorado, USA",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandeja_paisa_antioque%C3%B1a,_Colombia.jpg"
+ },
  "co-patacones": {
   "src": "/photos/co-patacones.webp",
   "author": "AMartiniouk",
@@ -313,6 +439,13 @@
   "licence": "CC BY-SA 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Arroz-con-Pollo.jpg"
+ },
+ "cu-moros-y-cristianos": {
+  "src": "/photos/cu-moros-y-cristianos.webp",
+  "author": "Rinaldo Wurglitsch from Vienna, Austria",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moros_y_Cristianos,_Cuba_(9419810743).jpg"
  },
  "cu-picadillo": {
   "src": "/photos/cu-picadillo.webp",
@@ -328,12 +461,26 @@
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Ropas_viejas.jpg"
  },
+ "cu-tostones": {
+  "src": "/photos/cu-tostones.webp",
+  "author": "Arnold Gatilao from Fremont, CA, USA",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tostones_-_Arnold_Gatilao.jpg"
+ },
  "de-black-forest-cake": {
   "src": "/photos/de-black-forest-cake.webp",
   "author": "Mikelo",
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Black_Forest_gateau.jpg"
+ },
+ "de-kartoffelsalat": {
+  "src": "/photos/de-kartoffelsalat.webp",
+  "author": "Kobako",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Kartoffelsalat.jpg"
  },
  "de-pretzel": {
   "src": "/photos/de-pretzel.webp",
@@ -383,6 +530,13 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Rugbr%C3%B8d.JPG"
+ },
+ "dk-smorrebrod": {
+  "src": "/photos/dk-smorrebrod.webp",
+  "author": "Anneli Salo",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sm%C3%B8rrebr%C3%B8d_at_Kastrup_IMG_8275_C.JPG"
  },
  "eg-basbousa": {
   "src": "/photos/eg-basbousa.webp",
@@ -440,6 +594,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno,_Playa_Burriana_(cropped).jpg"
  },
+ "es-seafood-paella": {
+  "src": "/photos/es-seafood-paella.webp",
+  "author": "Kgbo",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seafood_paella_in_Brisbane,_Queensland.jpg"
+ },
  "es-tortilla-espanola": {
   "src": "/photos/es-tortilla-espanola.webp",
   "author": "Kent Wang",
@@ -468,6 +629,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lohikeitto.jpg"
  },
+ "fi-mustikkapiirakka": {
+  "src": "/photos/fi-mustikkapiirakka.webp",
+  "author": "Anneli Salo",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mustikkapiirakka_2,_kyps%C3%A4_C_IMG_7763.jpg"
+ },
+ "fi-sauteed-shaved-beef": {
+  "src": "/photos/fi-sauteed-shaved-beef.webp",
+  "author": "Wikbigidy",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yumyum.JPG"
+ },
  "fr-crepes": {
   "src": "/photos/fr-crepes.webp",
   "author": "David Monniaux",
@@ -488,6 +663,13 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg"
+ },
+ "fr-quiche": {
+  "src": "/photos/fr-quiche.webp",
+  "author": "Karen and Brad Emerson",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spinach_quiche_(4333163002).jpg"
  },
  "fr-ratatouille": {
   "src": "/photos/fr-ratatouille.webp",
@@ -706,6 +888,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sate_lilit.jpg"
  },
+ "id-sate-madura": {
+  "src": "/photos/id-sate-madura.webp",
+  "author": "Kakakku keren",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sate_Ayam_dengan_kuah_saus_kacang_makanan_khas_Indonesia.jpg"
+ },
  "id-sayur-asem": {
   "src": "/photos/id-sayur-asem.webp",
   "author": "Sakurai Midori",
@@ -741,12 +930,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Commercial_Barmbrack.jpg"
  },
+ "ie-boxty": {
+  "src": "/photos/ie-boxty.webp",
+  "author": "さえぼー",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Ansolas_boxty_2.jpg"
+ },
  "ie-colcannon": {
   "src": "/photos/ie-colcannon.webp",
   "author": "Alison Cassidy",
   "licence": "Public domain",
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Colcannon.JPG"
+ },
+ "ie-irish-stew": {
+  "src": "/photos/ie-irish-stew.webp",
+  "author": "Asmoo at German Wikipedia",
+  "licence": "Public domain",
+  "licenceUrl": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Irish_stew_2007_(cropped).jpg"
  },
  "ie-soda-bread": {
   "src": "/photos/ie-soda-bread.webp",
@@ -804,6 +1007,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg"
  },
+ "in-hyderabadi-biryani": {
+  "src": "/photos/in-hyderabadi-biryani.webp",
+  "author": "Miansari66",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Mutton_Biryani..JPG"
+ },
  "in-kheer": {
   "src": "/photos/in-kheer.webp",
   "author": "stu spivack",
@@ -817,6 +1027,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg"
+ },
+ "in-lemon-rice": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Lemon_Rice_-_Perfect_use_of_Left_over_rice.JPG/500px-Lemon_Rice_-_Perfect_use_of_Left_over_rice.JPG",
+  "author": "Zeel Patel",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lemon_Rice_-_Perfect_use_of_Left_over_rice.JPG"
  },
  "in-masala-dosa": {
   "src": "/photos/in-masala-dosa.webp",
@@ -930,6 +1147,13 @@
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Arancini_002.jpg"
  },
+ "it-biscotti": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Biscotti_%28cantucci%29.jpg/500px-Biscotti_%28cantucci%29.jpg",
+  "author": "VD",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biscotti_(cantucci).jpg"
+ },
  "it-bruschetta": {
   "src": "/photos/it-bruschetta.webp",
   "author": "Takeaway",
@@ -972,6 +1196,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Focaccia_with_Crumb.jpg"
  },
+ "it-gnocchi": {
+  "src": "/photos/it-gnocchi.webp",
+  "author": "Ivan Vighetto",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Gnocchi_al_pomodoro.JPG"
+ },
  "it-lasagne": {
   "src": "/photos/it-lasagne.webp",
   "author": "Sambawamba",
@@ -1007,12 +1238,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pasta_e_fagioli_cannellini.jpg"
  },
+ "it-pesto-pasta": {
+  "src": "/photos/it-pesto-pasta.webp",
+  "author": "Pastalovers",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trofie_al_pesto_.jpg"
+ },
  "it-pizza-margherita": {
   "src": "/photos/it-pizza-margherita.webp",
   "author": "Bex Walton from London, England",
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
+ },
+ "it-risotto-milanese": {
+  "src": "/photos/it-risotto-milanese.webp",
+  "author": "Number55",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Risotto_alla_Milanese.JPG"
  },
  "it-tiramisu": {
   "src": "/photos/it-tiramisu.webp",
@@ -1105,12 +1350,40 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg"
  },
+ "jp-kitsune-udon": {
+  "src": "/photos/jp-kitsune-udon.webp",
+  "author": "毒島みるく",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Kitsune_udon_of_Nakau.jpg"
+ },
+ "jp-maki-sushi": {
+  "src": "/photos/jp-maki-sushi.webp",
+  "author": "Priscila Guimarães",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sushi_platter_with_omelette,_cooked_salmon,_kani_and_cucumber_sushi.jpg"
+ },
+ "jp-matcha-mochi": {
+  "src": "/photos/jp-matcha-mochi.webp",
+  "author": "Fumikas Sagisavas",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Matcha_flavored_mochi.jpg"
+ },
  "jp-miso-soup": {
   "src": "/photos/jp-miso-soup.webp",
   "author": "Ocdp",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Miso_Soup_001.jpg"
+ },
+ "jp-naporitan": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Spaghetti_Naporitan_001.jpg/500px-Spaghetti_Naporitan_001.jpg",
+  "author": "Ocdp",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_Naporitan_001.jpg"
  },
  "jp-nikujaga": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Nikujaga_by_donaldglen.jpg/500px-Nikujaga_by_donaldglen.jpg",
@@ -1126,12 +1399,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg"
  },
+ "jp-onigiri": {
+  "src": "/photos/jp-onigiri.webp",
+  "author": "Ocdp",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg"
+ },
  "jp-oyakodon": {
   "src": "/photos/jp-oyakodon.webp",
   "author": "Ocdp",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Oyakodon_003.jpg"
+ },
+ "jp-shoyu-ramen": {
+  "src": "/photos/jp-shoyu-ramen.webp",
+  "author": "Guilhem Vellut",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen.jpg"
  },
  "jp-takoyaki": {
   "src": "/photos/jp-takoyaki.webp",
@@ -1266,6 +1553,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Korean_cuisine_japchae.jpg"
  },
+ "kr-kimchi": {
+  "src": "/photos/kr-kimchi.webp",
+  "author": "Unknown",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_Gimchi01.jpg"
+ },
  "kr-kimchi-fried-rice": {
   "src": "/photos/kr-kimchi-fried-rice.webp",
   "author": "Sharon Ang",
@@ -1280,12 +1574,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tuna_kimchi-jjigae.jpg"
  },
+ "kr-kongnamul-guk": {
+  "src": "/photos/kr-kongnamul-guk.webp",
+  "author": "by HapaK at Flickr",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_bean_sprout_soup-Kongnamulguk-01.jpg"
+ },
  "kr-korean-fried-chicken": {
   "src": "/photos/kr-korean-fried-chicken.webp",
   "author": "ewhity",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_(banban).jpg"
+ },
+ "kr-la-galbi": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Korean_BBQ-LA_Galbi-01.jpg/500px-Korean_BBQ-LA_Galbi-01.jpg",
+  "author": "SauceSupreme",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_BBQ-LA_Galbi-01.jpg"
  },
  "kr-naengmyeon": {
   "src": "/photos/kr-naengmyeon.webp",
@@ -1322,6 +1630,13 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Tteokbokki.JPG"
  },
+ "lb-chicken-shawarma": {
+  "src": "/photos/lb-chicken-shawarma.webp",
+  "author": "Andy Li",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg"
+ },
  "lb-fattoush": {
   "src": "/photos/lb-fattoush.webp",
   "author": "Arousing Appetites",
@@ -1356,6 +1671,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tajine-marocain-un-plat-varie-et-sain_(cropped).jpg"
+ },
+ "ma-couscous-vegetables": {
+  "src": "/photos/ma-couscous-vegetables.webp",
+  "author": "gatos.rojos",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moroccan_cuisine-Couscous_with_vegetables.jpg"
  },
  "ma-harira": {
   "src": "/photos/ma-harira.webp",
@@ -1398,6 +1720,13 @@
   "licence": "CC BY 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Pozole.jpg"
+ },
+ "mx-tacos-carne-asada": {
+  "src": "/photos/mx-tacos-carne-asada.webp",
+  "author": "Jon Sullivan",
+  "licence": "Public domain",
+  "licenceUrl": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Carne_asada_tacos_guacamole.jpg"
  },
  "mx-tres-leches": {
   "src": "/photos/mx-tres-leches.webp",
@@ -1455,6 +1784,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ayam_Percik.jpg"
  },
+ "my-ayam-pongteh": {
+  "src": "/photos/my-ayam-pongteh.webp",
+  "author": "Shaun@KL",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ayam_pongteh_(cropped).jpg"
+ },
+ "my-ayam-varuval": {
+  "src": "/photos/my-ayam-varuval.webp",
+  "author": "Nur Aishah Binti Abdullah",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Varuval.jpg"
+ },
  "my-bak-kut-teh": {
   "src": "/photos/my-bak-kut-teh.webp",
   "author": "(WT-en) Jpatokal at English Wikivoyage",
@@ -1511,6 +1854,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ikan_Bakar_1.jpg"
  },
+ "my-ipoh-hor-fun": {
+  "src": "/photos/my-ipoh-hor-fun.webp",
+  "author": "Sharon Hahn Darlin",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ipoh_Hor_Fun,_Yinzo_Kopi,_Ipoh,_Malaysia.jpg"
+ },
+ "my-kangkung-belacan": {
+  "src": "/photos/my-kangkung-belacan.webp",
+  "author": "Indradi Soemardjan http://www.indrani.net",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Kangkungblacan.jpg"
+ },
  "my-kari-kepala-ikan": {
   "src": "/photos/my-kari-kepala-ikan.webp",
   "author": "Chensiyuan",
@@ -1525,12 +1882,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Karipap_Daging.jpg"
  },
+ "my-kek-batik": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Malaysian_batik_cake.jpg/500px-Malaysian_batik_cake.jpg",
+  "author": "Night Lantern",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Malaysian_batik_cake.jpg"
+ },
  "my-kolo-mee": {
   "src": "/photos/my-kolo-mee.webp",
   "author": "Matja at ms.wikipedia",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Mi_kolok.jpg"
+ },
+ "my-kuih-bakul": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/4_mini_Nian_Gao_on_the_table.jpg/500px-4_mini_Nian_Gao_on_the_table.jpg",
+  "author": "Peachyeung316",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:4_mini_Nian_Gao_on_the_table.jpg"
  },
  "my-kuih-ketayap": {
   "src": "/photos/my-kuih-ketayap.webp",
@@ -1545,6 +1916,13 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Kue_lapis_-_driekleur_en_rozen.jpg"
+ },
+ "my-kuih-makmur": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Makmur.png/500px-Makmur.png",
+  "author": "Night Lantern",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Makmur.png"
  },
  "my-kuih-seri-muka": {
   "src": "/photos/my-kuih-seri-muka.webp",
@@ -1588,6 +1966,13 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Manuk_pansuh.jpg"
  },
+ "my-masak-lemak-cili-api": {
+  "src": "/photos/my-masak-lemak-cili-api.webp",
+  "author": "Mdsheth1986",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ayam_Salai_Masak_Lemak_Cili_Api.jpg"
+ },
  "my-mee-goreng-mamak": {
   "src": "/photos/my-mee-goreng-mamak.webp",
   "author": "Wiki Farazi",
@@ -1615,6 +2000,13 @@
   "licence": "CC BY 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Hainanese_Chicken_Rice.jpg"
+ },
+ "my-nasi-briyani-ayam": {
+  "src": "/photos/my-nasi-briyani-ayam.webp",
+  "author": "Nur Aishah Binti Abdullah",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasi_Briyani_Gam_Ayam.jpg"
  },
  "my-nasi-dagang": {
   "src": "/photos/my-nasi-dagang.webp",
@@ -1658,6 +2050,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Klepon_Khas_Tulungagung.jpg"
  },
+ "my-otak-otak": {
+  "src": "/photos/my-otak-otak.webp",
+  "author": "Lord Mountbatten",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Otak2_open.JPG"
+ },
  "my-pasembur": {
   "src": "/photos/my-pasembur.webp",
   "author": "L joo at en.wikipedia",
@@ -1678,6 +2077,13 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pie-Tee_-_Aunty_Nat_(4591377212).jpg"
+ },
+ "my-pulut-durian": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Ketan_saus_durian.jpg/500px-Ketan_saus_durian.jpg",
+  "author": "Taman Renyah",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ketan_saus_durian.jpg"
  },
  "my-rendang-daging": {
   "src": "/photos/my-rendang-daging.webp",
@@ -1721,6 +2127,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:CHICKEN_SATAY.jpg"
  },
+ "my-sup-daging": {
+  "src": "/photos/my-sup-daging.webp",
+  "author": "Onyaso",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sup_daging.jpg"
+ },
+ "my-telur-dadar-ikan-bilis": {
+  "src": "/photos/my-telur-dadar-ikan-bilis.webp",
+  "author": "Fido Cahya",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Telur_Dadar.jpg"
+ },
  "my-tosai": {
   "src": "/photos/my-tosai.webp",
   "author": "Vee Satayamas from Bangkok, Thailand",
@@ -1734,6 +2154,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Umai_Sarawak.png"
+ },
+ "my-wantan-mee": {
+  "src": "/photos/my-wantan-mee.webp",
+  "author": "Llling",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wantan_mee.jpg"
  },
  "my-yong-tau-foo": {
   "src": "/photos/my-yong-tau-foo.webp",
@@ -1756,6 +2183,13 @@
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Hollandse_appeltaart.jpg"
  },
+ "nl-erwtensoep": {
+  "src": "/photos/nl-erwtensoep.webp",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Erwtensoep_met_roggebrood_en_katenspek.jpg"
+ },
  "nl-poffertjes": {
   "src": "/photos/nl-poffertjes.webp",
   "author": "Illustratedjc",
@@ -1770,12 +2204,33 @@
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Boerenkool_stamppot.jpg"
  },
+ "no-baked-salmon-norway": {
+  "src": "/photos/no-baked-salmon-norway.webp",
+  "author": "MOs810",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baked_salmon_with_dill_and_lemon.jpg"
+ },
  "no-farikal": {
   "src": "/photos/no-farikal.webp",
   "author": "User:Xabier Cid",
   "licence": "Public domain",
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Farikal.jpg"
+ },
+ "no-fiskesuppe": {
+  "src": "/photos/no-fiskesuppe.webp",
+  "author": "cyclonebill",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Fiskesuppe_med_ristet_kammusling.jpg"
+ },
+ "no-kjottkaker": {
+  "src": "/photos/no-kjottkaker.webp",
+  "author": "Edward Russell",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_Kj%C3%B8ttkaker.jpg"
  },
  "no-lefse": {
   "src": "/photos/no-lefse.webp",
@@ -1790,6 +2245,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cheese_rolls,_Otago,_New_Zealand.jpg"
+ },
+ "nz-green-lipped-mussels": {
+  "src": "/photos/nz-green-lipped-mussels.webp",
+  "author": "Daderot",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Green-lipped_mussels_in_coconut_milk,_with_buttered_bread_-_Picton,_New_Zealand.jpg"
  },
  "nz-hangi-style": {
   "src": "/photos/nz-hangi-style.webp",
@@ -1861,6 +2323,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Halo-Halo.jpg"
  },
+ "ph-lumpia-chicken": {
+  "src": "/photos/ph-lumpia-chicken.webp",
+  "author": "Ralff Nestor Nacor",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lumpiang_Shanghai,_Aug_2024.jpg"
+ },
  "ph-pancit-canton": {
   "src": "/photos/ph-pancit-canton.webp",
   "author": "mooglet",
@@ -1875,12 +2344,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fely_J%27s_Sinigang_with_Guava.jpg"
  },
+ "pk-aloo-keema": {
+  "src": "/photos/pk-aloo-keema.webp",
+  "author": "Miansari66",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Aaloo_Keema.JPG"
+ },
  "pk-chapli-kebab": {
   "src": "/photos/pk-chapli-kebab.webp",
   "author": "Murcotipton",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chapli_Kebab.jpg"
+ },
+ "pk-chicken-karahi": {
+  "src": "/photos/pk-chicken-karahi.webp",
+  "author": "Kskhh",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Karahi_in_Pakistan.jpg"
  },
  "pk-haleem": {
   "src": "/photos/pk-haleem.webp",
@@ -2015,12 +2498,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ma%27amoul_Filled_with_Dates_and_Nuts.jpg"
  },
+ "sa-mutabbaq": {
+  "src": "/photos/sa-mutabbaq.webp",
+  "author": "AhmadElq",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mutabbaq.jpg"
+ },
  "sa-saleeg": {
   "src": "/photos/sa-saleeg.webp",
   "author": "Basil343",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chicken_Saleeg.jpg"
+ },
+ "sct-clapshot": {
+  "src": "/photos/sct-clapshot.webp",
+  "author": "Mutt Lunker",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Clapshot_and_oatcakes.jpg"
  },
  "sct-cullen-skink": {
   "src": "/photos/sct-cullen-skink.webp",
@@ -2064,6 +2561,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Kanelbullar.JPG"
  },
+ "se-kottbullar": {
+  "src": "/photos/se-kottbullar.webp",
+  "author": "N509FZ",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%B6ttbullar_at_IKEA_Beijing_Xihongmen_Store_(20200729181732).jpg"
+ },
  "sg-chilli-crab": {
   "src": "/photos/sg-chilli-crab.webp",
   "author": "megawatts86",
@@ -2085,6 +2589,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kaya_toast_on_a_plate.jpg"
  },
+ "sg-sambal-stingray": {
+  "src": "/photos/sg-sambal-stingray.webp",
+  "author": "Zhongwenqi",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_stingray.png"
+ },
  "sg-sg-bee-hoon": {
   "src": "/photos/sg-sg-bee-hoon.webp",
   "author": "Midori",
@@ -2092,12 +2603,33 @@
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Bihun_goreng.JPG"
  },
+ "th-bua-loi": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bualoi_Boiled_flour_balls_with_coconut_milk.jpg/500px-Bualoi_Boiled_flour_balls_with_coconut_milk.jpg",
+  "author": "Kapook.com",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bualoi_Boiled_flour_balls_with_coconut_milk.jpg"
+ },
+ "th-gai-yang": {
+  "src": "/photos/th-gai-yang.webp",
+  "author": "Nissy-KITAQ",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gai_yang_Khuukam.JPG"
+ },
  "th-green-curry": {
   "src": "/photos/th-green-curry.webp",
   "author": "Takeaway",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg"
+ },
+ "th-khao-pad-gai": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Fried_Rice_Chicken_-_Ghin_Khao_%281115240535%29.jpg/500px-Fried_Rice_Chicken_-_Ghin_Khao_%281115240535%29.jpg",
+  "author": "Alpha from Melbourne, Australia",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_Rice_Chicken_-_Ghin_Khao_(1115240535).jpg"
  },
  "th-khao-pad-sapparod": {
   "src": "/photos/th-khao-pad-sapparod.webp",
@@ -2112,6 +2644,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg"
+ },
+ "th-larb-gai": {
+  "src": "/photos/th-larb-gai.webp",
+  "author": "Alpha from Melbourne, Australia",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Larb_Gai_with_Rice_-_Mint_Thai_AUD12_(5799807438).jpg"
  },
  "th-mango-sticky-rice": {
   "src": "/photos/th-mango-sticky-rice.webp",
@@ -2148,6 +2687,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Som_tam_thai.JPG"
  },
+ "th-thai-basil-eggplant": {
+  "src": "/photos/th-thai-basil-eggplant.webp",
+  "author": "tomatoes and friends",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegan_Thai_Basil_Eggplant_(14271347306).jpg"
+ },
  "th-tod-man-pla": {
   "src": "/photos/th-tod-man-pla.webp",
   "author": "Takeaway",
@@ -2162,12 +2708,33 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4711943668--Tom_kha_gai.jpg"
  },
+ "th-tom-yum-gai": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Tom_Yum_Gai_1_2016-10-01.jpg/500px-Tom_Yum_Gai_1_2016-10-01.jpg",
+  "author": "FASTILY",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tom_Yum_Gai_1_2016-10-01.jpg"
+ },
  "th-tom-yum-goong": {
   "src": "/photos/th-tom-yum-goong.webp",
   "author": "Takeaway",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg"
+ },
+ "th-tub-tim-krob": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Crispy_rubies_-_Bangkok_-_2017-07-11_%28002%29.jpg/500px-Crispy_rubies_-_Bangkok_-_2017-07-11_%28002%29.jpg",
+  "author": "Iudexvivorum",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Crispy_rubies_-_Bangkok_-_2017-07-11_(002).jpg"
+ },
+ "th-yum-woon-sen": {
+  "src": "/photos/th-yum-woon-sen.webp",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yam_wunsen.jpg"
  },
  "tn-brik": {
   "src": "/photos/tn-brik.webp",
@@ -2197,6 +2764,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
  },
+ "tn-tunisian-couscous": {
+  "src": "/photos/tn-tunisian-couscous.webp",
+  "author": "Habib M'henni",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Couscous_aux_poissons,_Tunisie,_22_juin_2019.jpg"
+ },
  "tr-baklava": {
   "src": "/photos/tr-baklava.webp",
   "author": "Sakaman",
@@ -2211,6 +2785,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%C4%B0mam_bay%C4%B1ld%C4%B1_AvL.JPG"
  },
+ "tr-kofte": {
+  "src": "/photos/tr-kofte.webp",
+  "author": "E4024",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ineg%C3%B6l_k%C3%B6fte.jpg"
+ },
  "tr-menemen": {
   "src": "/photos/tr-menemen.webp",
   "author": "E4024",
@@ -2218,12 +2799,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Menemen_in_a_sahan.jpg"
  },
+ "tr-mercimek": {
+  "src": "/photos/tr-mercimek.webp",
+  "author": "E4024",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercimek_%C3%A7orbas%C4%B1_in_Ankara,_Turkey.jpg"
+ },
  "us-apple-pie": {
   "src": "/photos/us-apple-pie.webp",
   "author": "Shisma",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Apple_pie_14.jpg"
+ },
+ "us-bbq-beef-ribs": {
+  "src": "/photos/us-bbq-beef-ribs.webp",
+  "author": "Southern Foodways Alliance",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Interstate_Beef_Ribs.jpg"
  },
  "us-brownies": {
   "src": "/photos/us-brownies.webp",
@@ -2252,6 +2847,13 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Caesar_salad_(2).jpg"
+ },
+ "us-chili-con-carne": {
+  "src": "/photos/us-chili-con-carne.webp",
+  "author": "JIP",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chili_con_carne_in_Helsinki.jpg"
  },
  "us-chocolate-chip-cookies": {
   "src": "/photos/us-chocolate-chip-cookies.webp",
@@ -2344,12 +2946,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sloppy_Joe_%22homemade%22.jpg"
  },
+ "vn-banh-mi": {
+  "src": "/photos/vn-banh-mi.webp",
+  "author": "StoppedTime",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_Lemongrass_Chicken_B%C3%A1nh_M%C3%AC_with_Sate_Sauce,_Viet_Sub,_Vancouver,_BC.jpg"
+ },
  "vn-banh-xeo": {
   "src": "/photos/vn-banh-xeo.webp",
   "author": "HungryHuy",
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Banh_Xeo_with_fish_sauce_and_vegetables.jpg"
+ },
+ "vn-bun-cha-chicken": {
+  "src": "/photos/vn-bun-cha-chicken.webp",
+  "author": "Viethavvh",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_Th%E1%BB%A5y_Khu%C3%AA.jpg"
  },
  "vn-goi-cuon": {
   "src": "/photos/vn-goi-cuon.webp",
@@ -2392,5 +3008,12 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Malva_pudding_1.jpg"
+ },
+ "za-pap": {
+  "src": "/photos/za-pap.webp",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Potjiekos_servi_avec_du_pap-Namibie.jpg"
  }
 }

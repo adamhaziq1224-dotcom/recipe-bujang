@@ -18,6 +18,8 @@ const config = read(path.join(ROOT, 'recipes', 'drive.json'), { manifestId: '', 
 const versionsFile = path.join(ROOT, 'recipes', 'dataset-versions.json');
 const versions = read(versionsFile, {});
 const images = read(path.join(ROOT, 'recipes', 'images.json'), {});
+// Photos found after the files were uploaded travel with the app, so the files in Drive do not have to change.
+const inApp = read(path.join(ROOT, 'src', 'data', 'extraPhotos.json'), {});
 
 const extra = loadSet('extra');
 checkSet(extra, loadSet('built-in'));
@@ -32,7 +34,7 @@ for (const [country, recipes] of extra) {
   countries[country] = [];
   for (let n = 0; n * PER_FILE < recipes.length; n++) {
     const file = `recipes_${String(n + 1).padStart(3, '0')}.json`;
-    const part = recipes.slice(n * PER_FILE, (n + 1) * PER_FILE).map((r) => ({ ...r, image: images[r.id] || null }));
+    const part = recipes.slice(n * PER_FILE, (n + 1) * PER_FILE).map((r) => ({ ...r, image: (!inApp[r.id] && images[r.id]) || null }));
     const text = JSON.stringify(part);
     const sha256 = crypto.createHash('sha256').update(text).digest('hex');
     const key = `${country}/${file}`;
