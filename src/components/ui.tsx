@@ -204,15 +204,21 @@ export function PageTitle({ title, sub }: { title: string; sub?: string }) {
   );
 }
 
+/** `onReload` shows other items in the same section. The icon turns once with every tap. */
 export function SectionTitle({ title, sub, onSeeAll, onReload }: { title: string; sub?: string; onSeeAll?: () => void; onReload?: () => void }) {
   const { t } = useApp();
+  const [turns, setTurns] = useState(0);
   return (
     <div className="mb-2">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[1.35rem] leading-tight font-bold tracking-[-0.02em]">{title}</h2>
         {(onSeeAll || onReload) && (
-          <div className="flex flex-col items-end shrink-0">
-            {onReload && <button type="button" onClick={onReload} aria-label={`${t.refresh}: ${title}`} className="min-h-12 px-1 text-sm font-semibold text-brand flex items-center gap-1.5"><RefreshCw className="w-4 h-4" aria-hidden /> {t.refresh}</button>}
+          <div className="flex items-center shrink-0">
+            {onReload && (
+              <button type="button" onClick={() => { haptic('tick'); setTurns(turns + 1); onReload(); }} aria-label={`${t.showOthers}: ${title}`} title={t.showOthers} className="w-12 h-12 flex items-center justify-center text-brand">
+                <span className="w-9 h-9 rounded-full bg-sage flex items-center justify-center"><RefreshCw className="w-4.5 h-4.5 transition-transform duration-500 ease-glide" style={{ transform: `rotate(${turns * 360}deg)` }} aria-hidden /></span>
+              </button>
+            )}
             {onSeeAll && <button type="button" onClick={onSeeAll} aria-label={`${t.seeAll}: ${title}`} className="min-h-12 px-1 text-sm font-semibold text-brand">{t.seeAll}</button>}
           </div>
         )}

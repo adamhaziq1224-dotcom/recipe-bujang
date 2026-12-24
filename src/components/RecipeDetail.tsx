@@ -138,7 +138,7 @@ export function RecipeDetail({ id }: { id: string }) {
           <div ref={hero} data-hero className="overflow-hidden">
             {isAi && !image ? (
               <div className="h-60 bg-linear-to-br from-sage to-surface text-brand flex flex-col items-center justify-center gap-2"><Sparkles className="w-12 h-12" strokeWidth={1.5} aria-hidden /><p className="text-sm font-medium text-brand-dark">{t.aiNoPhoto}</p></div>
-            ) : <RecipeImage src={image?.src} alt={isAi ? fill(t.servingSuggestion, { dish: like!.name[lang] }) : image ? title : ''} category={app?.category} eager retry className="w-full h-80 md:h-[26rem]" />}
+            ) : <RecipeImage src={image?.src} alt={isAi ? fill(t.servingSuggestion, { dish: like!.name[lang] }) : image ? title : ''} category={app?.category} eager large retry className="w-full h-80 md:h-[26rem]" />}
           </div>
         </div>
       }

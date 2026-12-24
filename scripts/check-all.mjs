@@ -38,6 +38,10 @@ for (const [id, image] of Object.entries(images)) {
   used.set(image.page, id);
   if (image.src.startsWith('/') && !fs.existsSync(path.join(ROOT, 'public', image.src))) errors.push(`${id}: ${image.src} is missing`);
 }
+// Everything is packed in the app: a card photo and a sharp one for every credited photo.
+for (const id of Object.keys(images)) {
+  for (const file of [`public/photos/${id}.webp`, `public/photos/large/${id}.webp`]) if (!fs.existsSync(path.join(ROOT, file))) errors.push(`${file} is missing. Run scripts/build-large-photos.py`);
+}
 const without = all.filter((r) => !images[r.id]);
 notes.push(`${all.length - without.length} of ${all.length} recipes have a checked photo. The rest show the placeholder.`);
 

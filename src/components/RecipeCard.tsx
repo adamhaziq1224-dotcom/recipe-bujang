@@ -74,20 +74,6 @@ export const RecipeCard = memo(function RecipeCard({ recipe, bookmark }: { recip
   );
 });
 
-/** Only a photo with the name under it, for sideways rows. */
-export const PhotoCard = memo(function PhotoCard({ recipe }: { recipe: StoredRecipe }) {
-  const { lang } = useApp();
-  const { box, hold, open } = useCard(recipe);
-  return (
-    <article ref={box} {...hold} className="press relative w-34 md:w-44">
-      <div data-photo={recipe.id} className="rounded-3xl overflow-hidden shadow-soft"><RecipeImage src={recipe.image?.src} alt="" small category={recipe.category} className="w-full aspect-[7/6]" /></div>
-      <h3 className="mt-2 px-1 text-center text-[13px] font-semibold leading-tight line-clamp-2">
-        <button type="button" onClick={open} className="still after:absolute after:inset-0">{recipe.name[lang]}</button>
-      </h3>
-    </article>
-  );
-});
-
 /** Row with the photo on the left, for search results and pantry matches. */
 export const RecipeRow = memo(function RecipeRow({ recipe, showMatch }: { recipe: StoredRecipe; showMatch?: boolean }) {
   const { lang, t, matchOf } = useApp();

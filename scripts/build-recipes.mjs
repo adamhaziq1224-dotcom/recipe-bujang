@@ -182,8 +182,18 @@ export function checkSet(set, others = new Map()) {
   console.log(`\nAll ${ids.size - before} recipes are complete in both languages.`);
 }
 
+/** Recipes from recipes/extra that are also in the Viral Food collection. They keep their id, so nothing is stored twice. */
+export const ALSO_VIRAL = { drinks: { 'kr-dalgona-coffee': ['drink'] } };
+
+/** Everything that exists. All of it is packed in the app, so no recipe has to wait for the server. */
+export function loadPacked() {
+  const tags = Object.assign({}, ...Object.values(ALSO_VIRAL));
+  const extra = new Map([...loadSet('extra')].map(([c, list]) => [c, list.map((r) => (tags[r.id] ? { ...r, collections: { viral: tags[r.id] } } : r))]));
+  return together(loadSet('built-in'), extra, loadSet('viral'));
+}
+
 function main() {
-  const builtIn = loadSet('built-in');
+  const builtIn = loadPacked();
   checkSet(builtIn);
   if (checkOnly) return;
 
@@ -193,15 +203,20 @@ function main() {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   const hash = crypto.createHash('sha256');
+  // The recipes in Google Drive have the address of their photo on the internet. Here the packed copy is used.
+  const photo = (id) => images[id] ? { ...images[id], src: fs.existsSync(path.join(ROOT, 'public', 'photos', `${id}.webp`)) ? `/photos/${id}.webp` : images[id].src } : null;
+  // Drive files that are already in the app, so "Load More" only downloads newer ones.
+  const versionsFile = path.join(ROOT, 'recipes', 'dataset-versions.json');
+  const packed = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(versionsFile, 'utf8'))).map(([key, v]) => [key, v.version]));
   for (const [country, recipes] of builtIn) {
-    const withImages = recipes.map((r) => ({ ...r, image: images[r.id] || null }));
+    const withImages = recipes.map((r) => ({ ...r, image: photo(r.id) }));
     const text = JSON.stringify(withImages);
     hash.update(text);
     fs.writeFileSync(path.join(out, `${country}.json`), text);
   }
   // The app copies the recipes into its database again only when this version changes.
   const countries = Object.fromEntries([...builtIn].map(([c, r]) => [c, r.length]));
-  fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ version: hash.digest('hex').slice(0, 16), countries }));
+  fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ version: hash.digest('hex').slice(0, 16), countries, packed }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) main();

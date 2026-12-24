@@ -55,12 +55,6 @@ const ms = {
   noCountryFound: 'Negara tidak dijumpai',
   generateAIForCountry: 'Jana resipi {country} (AI)',
 
-  // Viral Food
-  viral: 'Makanan Viral',
-  viralSub: 'Pilihan RASA daripada hidangan yang popular di media sosial, kafe dan pasar malam.',
-  viralSearch: 'Cari makanan viral',
-  viralGroup: { main: 'Hidangan Utama', street: 'Makanan Jalanan', snack: 'Snek', dessert: 'Pencuci Mulut', pastry: 'Pastri', drink: 'Minuman' } satisfies Record<ViralGroup, string>,
-
   // Load more
   loadMore: 'Muat Lagi Resipi',
   loadMoreHint: 'Boleh dibaca luar talian selepas dimuat turun.',
@@ -416,6 +410,22 @@ const ms = {
   touchFeedbackSub: 'Getaran kecil apabila anda menekan. Ia juga mengikut tetapan telefon anda.',
   tickWhatYouHave: { pantry: 'Tandakan bahan yang anda ada.', shop: 'Tandakan bahan yang anda mahu beli.', ai: 'Tandakan bahan untuk resipi AI.' },
 
+  dishes: 'Hidangan',
+  countriesFound: 'Negara',
+  popular: 'Popular',
+  popularWorld: 'Makanan popular seluruh dunia',
+  typeLabel: 'Jenis makanan',
+  nothingFound: 'Tiada hidangan atau negara dijumpai',
+  nothingFoundSub: 'Cuba perkataan lain, contohnya nasi atau Jepun.',
+
+  // Viral Food
+  viralFood: 'Makanan Viral',
+  showOthers: 'Tunjuk yang lain',
+  viralSub: 'Hidangan dari serata dunia yang popular di Malaysia.',
+  viralSearch: 'Cari makanan viral',
+  viralNote: 'Dipilih sendiri, bukan kedudukan rasmi. Resipi gaya kafe ialah versi rumah, bukan resipi mana-mana kedai.',
+  viralKind: { main: 'Hidangan Utama', street: 'Makanan Jalanan', snack: 'Snek', dessert: 'Pencuci Mulut', pastry: 'Pastri', drink: 'Minuman' } satisfies Record<ViralGroup, string>,
+
   group: { main: 'Hidangan utama', breakfast: 'Sarapan', snack: 'Snek', dessert: 'Pencuci mulut', drink: 'Minuman' } satisfies Record<Group, string>,
   sort: { standard: 'Cadangan', time: 'Paling cepat', name: 'Nama', difficulty: 'Paling mudah', pantry: 'Paling sepadan dengan pantri' } satisfies Record<Sort, string>,
   ingredientGroup: {
@@ -495,11 +505,6 @@ const en: Translation = {
   countrySearchPlaceholder: 'Search countries or dishes',
   noCountryFound: 'No country found',
   generateAIForCountry: 'Generate {country} recipe (AI)',
-
-  viral: 'Viral Food',
-  viralSub: 'Picked by RASA from dishes popular on social media, in cafés and at night markets.',
-  viralSearch: 'Search viral food',
-  viralGroup: { main: 'Main Dishes', street: 'Street Food', snack: 'Snacks', dessert: 'Desserts', pastry: 'Pastries', drink: 'Drinks' },
 
   loadMore: 'Load More Recipes',
   loadMoreHint: 'Available offline after download.',
@@ -848,6 +853,21 @@ const en: Translation = {
   touchFeedback: 'Touch vibration',
   touchFeedbackSub: 'A small vibration when you tap. It also follows your phone settings.',
   tickWhatYouHave: { pantry: 'Tick what you have.', shop: 'Tick what you want to buy.', ai: 'Tick what the AI recipe should use.' },
+
+  dishes: 'Dishes',
+  countriesFound: 'Countries',
+  popular: 'Popular',
+  popularWorld: 'Popular food around the world',
+  typeLabel: 'Type of food',
+  nothingFound: 'No dish or country found',
+  nothingFoundSub: 'Try another word, for example rice or Japan.',
+
+  viralFood: 'Viral Food',
+  showOthers: 'Show others',
+  viralSub: 'Dishes from around the world that are popular in Malaysia.',
+  viralSearch: 'Search viral food',
+  viralNote: 'Picked by hand, not an official ranking. Café-style recipes are home versions, not recipes of any shop.',
+  viralKind: { main: 'Main Dishes', street: 'Street Food', snack: 'Snacks', dessert: 'Desserts', pastry: 'Pastries', drink: 'Drinks' },
 
   group: { main: 'Main dishes', breakfast: 'Breakfast', snack: 'Snacks', dessert: 'Desserts', drink: 'Drinks' },
   sort: { standard: 'Suggested', time: 'Quickest', name: 'Name', difficulty: 'Easiest', pantry: 'Best pantry match' },

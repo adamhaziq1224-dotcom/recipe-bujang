@@ -83,3 +83,14 @@ export function findRecipes(recipes: StoredRecipe[], query: string, f: Filters, 
     }
   }
 }
+
+/** Recipes whose name has every typed word, in either language. The full name comes first, then names that start with it. */
+export function findByName(recipes: StoredRecipe[], query: string): StoredRecipe[] {
+  const q = asWords(query);
+  const words = q.split(' ').filter(Boolean).map((w) => ` ${w}`);
+  if (!words.length) return [];
+  const names = (r: StoredRecipe) => [asWords(r.name.ms.replace(/\(.*?\)/g, '')), asWords(r.name.en.replace(/\(.*?\)/g, ''))];
+  const rank = (r: StoredRecipe) => (names(r).includes(q) ? 0 : names(r).some((n) => n.startsWith(q.trimEnd())) ? 1 : 2);
+  const found = recipes.filter((r) => words.every((w) => textOf(r).title.includes(w))).map((r) => ({ r, k: rank(r) }));
+  return found.sort((a, b) => a.k - b.k).map((x) => x.r);
+}

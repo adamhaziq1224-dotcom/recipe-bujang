@@ -32,7 +32,7 @@ export function CuisineView({ countryId }: { countryId: string }) {
     <Page title={title} actions={(clear) => <IconButton Icon={Search} raised={clear} label={t.searchBtn} onClick={() => push({ kind: 'search', filters: { country: countryId } })} />}
       immersive banner={
         <div className="on-dark relative h-64 md:h-80 text-white overflow-hidden">
-          <RecipeImage src={own.find((r) => r.image)?.image?.src} alt="" small eager className="absolute! inset-0 w-full h-full" />
+          <RecipeImage src={own.find((r) => r.image)?.image?.src} alt="" small eager large className="absolute! inset-0 w-full h-full" />
           <span aria-hidden className="absolute inset-0 bg-linear-to-t from-[#002616]/90 via-[#002616]/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 max-w-6xl mx-auto px-5 pb-5">
             <Flag country={country} className="w-11 h-[33px]" />

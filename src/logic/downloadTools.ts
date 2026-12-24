@@ -1,4 +1,5 @@
 import { getAllRecipes, getDownloads } from '../data/db';
+import { haveVersions } from '../data/downloads';
 import { apiUrl } from '../native/api';
 
 /** Removes downloaded recipes, for one country or all of them. Recipes the user saved stay on the device. */
@@ -31,11 +32,11 @@ export async function findUpdates(): Promise<{ country: string; count: number }[
   const res = await fetch(apiUrl('/api/datasets/manifest'), { signal: AbortSignal.timeout(90_000) });
   const manifest = res.ok ? await res.json() : null;
   if (!manifest?.countries) throw new Error(`Manifest: ${res.status}`);
-  const have = new Map((await getDownloads()).map((d) => [d.key, d.version]));
+  const have = await haveVersions();
   return Object.entries(manifest.countries as Record<string, { file: string; version: number; count: number }[]>)
     .map(([country, files]) => ({
       country,
-      count: files.filter((f) => (have.get(`${country}/${f.file}`) ?? 0) < f.version).reduce((sum, f) => sum + f.count, 0),
+      count: files.filter((f) => have(`${country}/${f.file}`) < f.version).reduce((sum, f) => sum + f.count, 0),
     }))
     .filter((u) => u.count > 0);
 }

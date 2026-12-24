@@ -10,6 +10,8 @@ import { BookmarkFace, RecipeCard } from './RecipeCard';
 import { RecipeImage, SkeletonCard } from './RecipeImage';
 import { btnOutline, btnPrimary, btnSoft, card, Chips, Empty, Flag, Page, PageTitle, SearchField, SectionTitle } from './ui';
 
+const IDEAS = 6;
+
 export function SavedView() {
   const { t, lang, recipes, saved, savedState, savedOffline, savedIds, byId, byCountry, matchOf, pantry, reloadSaved, unsave, goTab, openRecipe } = useApp();
   const [search, setSearch] = useState('');
@@ -31,12 +33,15 @@ export function SavedView() {
   const ideas = useMemo(() => {
     const ready = pantry.items.length ? recipes.filter((r) => r.image && matchOf(r).have > 0 && !matchOf(r).missing.length) : [];
     const known = (byCountry.get('MY') ?? []).filter((r) => r.image);
-    return [...new Set([...ready.slice(0, 3), ...known])].filter((r) => !savedIds.has(r.id)).slice(0, 6);
+    return [...new Set([...ready.slice(0, 3), ...known])].filter((r) => !savedIds.has(r.id));
   }, [recipes, byCountry, matchOf, pantry.items, savedIds]);
+  /** The refresh icon shows the next ones. After the last it starts again. */
+  const [from, setFrom] = useState(0);
+  const shownIdeas = Array.from({ length: Math.min(IDEAS, ideas.length) }, (_, i) => ideas[(from + i) % ideas.length]);
   const suggestions = savedState === 'ready' && ideas.length > 0 && (
     <section className="mt-6">
-      <SectionTitle title={saved.length ? t.youMayLike : t.startWithThese} sub={t.ideasSub} />
-      <div className="mt-2 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">{ideas.map((r) => <RecipeCard key={r.id} recipe={r} />)}</div>
+      <SectionTitle title={saved.length ? t.youMayLike : t.startWithThese} sub={t.ideasSub} onReload={ideas.length > IDEAS ? () => setFrom((from + IDEAS) % ideas.length) : undefined} />
+      <div key={from} className="animate-rise mt-2 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">{shownIdeas.map((r) => <RecipeCard key={r.id} recipe={r} />)}</div>
     </section>
   );
   const fan = (byCountry.get('MY') ?? []).filter((r) => r.image).slice(0, 3);

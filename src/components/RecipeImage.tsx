@@ -4,7 +4,7 @@ import { useApp } from '../appContext';
 import { resolveImage } from '../data/imageCache';
 import type { Category } from '../data/types';
 
-const ICONS: Record<Category, LucideIcon> = {
+export const CATEGORY_ICONS: Record<Category, LucideIcon> = {
   rice: CookingPot, noodles: Utensils, meat: Drumstick, seafood: Fish, vegetable: Salad,
   soup: Soup, bread: Croissant, snack: Cookie, dessert: CakeSlice, breakfast: EggFried, drink: CupSoda,
 };
@@ -25,23 +25,30 @@ interface Props {
   retry?: boolean;
   /** Shown straight away, for the main photo of a page. */
   eager?: boolean;
+  /** Puts the sharp copy over the small one when it is ready. For big photos. */
+  large?: boolean;
 }
 
+/** Photos packed in the app are ready at once: no skeleton and no fading in. */
+const isPacked = (src: string) => src.startsWith('/photos/');
+
 /** Shows the photo when it is close to the screen. With no photo, or if it fails, shows a neutral placeholder. */
-export function RecipeImage({ src, alt, className = '', small, category, retry, eager }: Props) {
+export function RecipeImage({ src, alt, className = '', small, category, retry, eager, large }: Props) {
   const { t } = useApp();
   const box = useRef<HTMLSpanElement>(null);
-  const known = src ? seen.get(src) : undefined;
-  const [visible, setVisible] = useState(!!eager || !!known);
+  const packed = !!src && isPacked(src);
+  const known = src ? seen.get(src) ?? (packed ? src : undefined) : undefined;
+  const [visible, setVisible] = useState(!!eager || (!!known && !packed) || (packed && seen.has(src!)));
   const [url, setUrl] = useState<string | null>(known ?? null);
   const [loaded, setLoaded] = useState(!!known);
+  const [sharp, setSharp] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const shownSrc = useRef(src);
 
   useEffect(() => {
     if (!box.current || visible) return;
-    const watcher = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setVisible(true), { rootMargin: '400px' });
+    const watcher = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setVisible(true), { rootMargin: packed ? '1200px' : '400px' });
     watcher.observe(box.current);
     return () => watcher.disconnect();
   }, [visible]);
@@ -51,6 +58,7 @@ export function RecipeImage({ src, alt, className = '', small, category, retry, 
       shownSrc.current = src;
       setUrl(null);
       setLoaded(false);
+      setSharp(false);
     }
     setFailed(false);
     if (!visible || !src) return;
@@ -71,7 +79,7 @@ export function RecipeImage({ src, alt, className = '', small, category, retry, 
   }, [failed]);
 
   if (!src || failed) {
-    const Icon = category ? ICONS[category] : CookingPot;
+    const Icon = category ? CATEGORY_ICONS[category] : CookingPot;
     return (
       <span ref={box} className={`relative flex flex-col items-center justify-center gap-2 overflow-hidden bg-linear-to-br from-sage to-surface text-brand ${className}`}>
         <span className="contents" {...(alt ? { role: 'img', 'aria-label': `${alt}. ${failed ? t.photoFailed : t.photoMissing}` } : { 'aria-hidden': true })}>
@@ -86,9 +94,13 @@ export function RecipeImage({ src, alt, className = '', small, category, retry, 
   return (
     <span ref={box} className={`relative block overflow-hidden bg-sage ${className}`}>
       {!loaded && <Shine />}
-      {url && (
+      {url && visible && (
         <img src={url} alt={alt} decoding="async" draggable={false} onLoad={() => { seen.set(src, url); setLoaded(true); }} onError={() => (seen.delete(src) ? again() : setFailed(true))}
-          className={`absolute inset-0 w-full h-full object-cover transition-[opacity,scale] duration-500 ease-glide ${loaded ? '' : 'opacity-0 scale-105'}`} />
+          className={`absolute inset-0 w-full h-full object-cover ${packed ? '' : `transition-[opacity,scale] duration-500 ease-glide ${loaded ? '' : 'opacity-0 scale-105'}`}`} />
+      )}
+      {large && packed && loaded && (
+        <img src={src.replace('/photos/', '/photos/large/')} alt="" aria-hidden decoding="async" draggable={false} onLoad={() => setSharp(true)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${sharp ? '' : 'opacity-0'}`} />
       )}
     </span>
   );

@@ -51,6 +51,14 @@ The server log says `not shared by link` when the folder sharing was turned off.
 
 To test without Drive: set `LOCAL_DATASETS=drive-upload/PantryPintar` and run `npm run dev`.
 
+## Every recipe is also inside the app
+
+Since 25 December 2026 the app contains all recipes, also the ones in Google Drive, with a card photo and a sharp photo each.
+Nothing has to be downloaded first. Google Drive is for recipes that are added after an APK was made:
+
+- `public/data/recipes/index.json` lists the version of every Drive file that is packed in the app. "Load More" only downloads newer ones.
+- After adding a recipe with a photo, run `python scripts/build-large-photos.py <folder>` to make the packed photos. `npm test` reports missing ones.
+
 ## Viral Food
 
 Viral Food is a collection, not a country. It has its own folder, so older versions of the app are not affected:

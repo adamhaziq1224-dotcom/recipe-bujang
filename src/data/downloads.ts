@@ -97,6 +97,13 @@ async function sha256(data: Uint8Array): Promise<string> {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** Version of every recipe file on this device: downloaded, or packed in the app. */
+export async function haveVersions(): Promise<(key: string) => number> {
+  const packed: Record<string, number> = await fetch('/data/recipes/index.json').then((r) => r.json()).then((i) => i.packed ?? {}, () => ({}));
+  const downloaded = new Map((await getDownloads()).map((d) => [d.key, d.version]));
+  return (key) => Math.max(packed[key] ?? 0, downloaded.get(key) ?? 0);
+}
+
 /**
  * Downloads the next file for one country.
  * Returns how many recipes were new, or null when the device already has everything.
@@ -106,8 +113,8 @@ export async function loadMoreRecipes(country: string, report: (stage: DownloadS
   const manifest: Manifest = await (await request('/api/datasets/manifest')).json().catch(() => null);
   if (!manifest?.countries || manifest.format !== SUPPORTED_FORMAT) throw new DownloadError('invalid', 'manifest');
 
-  const have = new Map((await getDownloads()).map((d) => [d.key, d.version]));
-  const next = (manifest.countries[country] || []).find((f) => (have.get(`${country}/${f.file}`) ?? 0) < f.version);
+  const have = await haveVersions();
+  const next = (manifest.countries[country] || []).find((f) => have(`${country}/${f.file}`) < f.version);
   if (!next) return null;
 
   return download(next, country, `/api/datasets/${country}/${next.file}`, (r) => isValidRecipe(r, country), report);
@@ -167,8 +174,8 @@ const downloadViral = (file: DatasetFile, report: (stage: DownloadStage) => void
 export async function loadMoreViral(group: ViralGroup | 'all', report: (stage: DownloadStage) => void): Promise<number | null> {
   report({ stage: 'checking' });
   const { files } = await viralManifest();
-  const have = new Map((await getDownloads()).map((d) => [d.key, d.version]));
-  const open = files.filter((f) => (have.get(`${VIRAL}/${f.file}`) ?? 0) < f.version);
+  const have = await haveVersions();
+  const open = files.filter((f) => have(`${VIRAL}/${f.file}`) < f.version);
   const next = open.find((f) => group !== 'all' && f.groups.includes(group)) ?? open[0];
   return next ? downloadViral(next, report) : null;
 }

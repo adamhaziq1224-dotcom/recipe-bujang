@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { StoredRecipe } from './data/types';
+import type { Category, StoredRecipe } from './data/types';
 import type { SavedRecipe, SavedRecipeInput } from './firebase';
 import type { Filters } from './logic/filters';
 import type { IngredientGroup } from './logic/ingredients';
@@ -9,6 +9,9 @@ import type { Viral } from './logic/viral';
 import type { Language, Translation } from './utils/translations';
 
 export type Tab = 'home' | 'explore' | 'ai' | 'pantry' | 'saved';
+
+/** What the lower part of Explore shows: popular dishes, the list of countries, or one kind of dish. */
+export type ExploreType = 'popular' | 'country' | Category;
 
 /** Where the Add ingredients page puts what was ticked. */
 export type AddTo = 'pantry' | 'ai' | 'shop';
@@ -97,6 +100,11 @@ export interface AppState {
   replace: (screen: Screen) => void;
   pop: () => void;
   goTab: (tab: Tab) => void;
+  /** `jump` goes up when another page asks to see the countries, so Explore scrolls to them. */
+  explore: { type: ExploreType; jump: number };
+  setExploreType: (type: ExploreType) => void;
+  /** Opens Explore at its list of countries. */
+  showCountries: () => void;
   /** Closes the open pages of this tab and shows Home. */
   goHome: () => void;
 

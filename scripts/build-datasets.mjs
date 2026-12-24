@@ -6,7 +6,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkSet, loadFiles, loadSet, together } from './build-recipes.mjs';
+import { ALSO_VIRAL, checkSet, loadFiles, loadSet, together } from './build-recipes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'drive-upload', 'PantryPintar');
@@ -55,13 +55,11 @@ for (const [country, recipes] of extra) {
 }
 
 // Viral Food has its own folder and manifest, so older versions of the app are not affected by it.
-/** Recipes from recipes/extra that also belong here. They keep their id, so a phone never gets them twice. */
-const ALSO = { drinks: { 'kr-dalgona-coffee': ['drink'] } };
 const byExtraId = new Map([...extra.values()].flat().map((r) => [r.id, r]));
 const viralFiles = [];
 const FILE_GROUPS = { main_dishes: ['main'], street_food: ['street', 'snack'], desserts: ['dessert', 'pastry'], drinks: ['drink'] };
 for (const [name, recipes] of loadFiles('viral')) {
-  const also = Object.entries(ALSO[name] ?? {}).map(([id, groups]) => ({ ...byExtraId.get(id), collections: { viral: groups } }));
+  const also = Object.entries(ALSO_VIRAL[name] ?? {}).map(([id, groups]) => ({ ...byExtraId.get(id), collections: { viral: groups } }));
   const all = [...recipes, ...also];
   viralFiles.push({ ...pack(path.join(OUT, 'viral_food'), `${name}.json`, `viral/${name}.json`, all), groups: FILE_GROUPS[name], ids: all.map((r) => r.id) });
 }

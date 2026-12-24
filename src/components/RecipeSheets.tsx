@@ -55,7 +55,7 @@ export function RecipePreview({ recipe, onClose }: { recipe: StoredRecipe; onClo
       {(close) => (
         <>
           <div className="relative p-1.5 pb-0">
-            <div data-preview className="rounded-[1.7rem] overflow-hidden"><RecipeImage src={recipe.image?.src} alt={recipe.image ? recipe.name[lang] : ''} category={recipe.category} retry eager className="w-full h-60" /></div>
+            <div data-preview className="rounded-[1.7rem] overflow-hidden"><RecipeImage src={recipe.image?.src} alt={recipe.image ? recipe.name[lang] : ''} category={recipe.category} retry eager large className="w-full h-60" /></div>
             <button type="button" onClick={close} aria-label={t.close} className="absolute top-3 right-3 w-12 h-12 flex items-center justify-center"><span className="w-10 h-10 rounded-full bg-white shadow-soft flex items-center justify-center"><X className="w-5 h-5" aria-hidden /></span></button>
           </div>
           <div className="px-5 pt-4 pb-5">

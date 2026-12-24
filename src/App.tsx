@@ -5,7 +5,7 @@
 
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { RefreshCw, WifiOff } from 'lucide-react';
-import { AppContext, AppState, Draft, PantryUi, Screen, Tab, UserProfile } from './appContext';
+import { AppContext, AppState, Draft, ExploreType, PantryUi, Screen, Tab, UserProfile } from './appContext';
 import { AddIngredientsView } from './components/AddIngredientsView';
 import { AiView } from './components/AiView';
 import { CartSheet } from './components/CartSheet';
@@ -133,6 +133,8 @@ export default function App() {
   const [drafts, setDrafts] = useState<Map<string, Draft>>(new Map());
   const [aiItems, setAiItems] = useState<Named[]>([]);
   const [pantryUi, setUi] = useState<PantryUi>({ manage: false, group: 'all', place: 'MY' });
+  const [explore, setExplore] = useState<AppState['explore']>({ type: 'popular', jump: 0 });
+  const setExploreType = useCallback((type: ExploreType) => setExplore((now) => ({ ...now, type })), []);
   /** The window that is open on top of the page. */
   const [sheet, setSheet] = useState<{ kind: 'dashboard' | 'cart' } | { kind: 'menu' | 'preview'; recipe: StoredRecipe } | null>(null);
 
@@ -170,6 +172,11 @@ export default function App() {
     move = TABS.indexOf(next) < TABS.indexOf(tab) ? 'tab-left' : 'tab-right';
     setOpened((o) => new Set(o).add(next));
     setTab(next);
+  });
+  const showCountries = useStable(() => {
+    setExplore((now) => ({ type: 'country', jump: now.jump + 1 }));
+    setStacks((all) => ({ ...all, explore: [] }));
+    goTab('explore');
   });
   const goHome = useStable(() => {
     setStacks((all) => ({ ...all, [tab]: [], home: [] }));
@@ -358,8 +365,8 @@ export default function App() {
     recipes, byId, byCountry, viral, reloadRecipes,
     saved, savedState, savedOffline, savedIds, reloadSaved, saveRecipe, saveText, unsave, drafts, addDraft,
     pantry, matchOf, pantryUi, setPantryUi, shopping, aiItems, setAiItems,
-    push, replace, pop, goTab, goHome, openRecipe, openMenu, openPreview, openDashboard, openCart, showToast,
-  }, [lang, user, recipes, byId, byCountry, viral, reloadRecipes, saved, savedState, savedOffline, savedIds, reloadSaved, drafts, pantry, matchOf, pantryUi, shopping, aiItems]);
+    push, replace, pop, goTab, explore, setExploreType, showCountries, goHome, openRecipe, openMenu, openPreview, openDashboard, openCart, showToast,
+  }, [lang, user, recipes, byId, byCountry, viral, reloadRecipes, saved, savedState, savedOffline, savedIds, reloadSaved, drafts, pantry, matchOf, pantryUi, shopping, aiItems, explore]);
 
   const toastView = toast && <ToastView key={toast.id} toast={toast} onClose={() => setToast(null)} />;
 
