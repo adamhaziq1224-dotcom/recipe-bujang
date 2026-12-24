@@ -7,8 +7,9 @@ import { fill } from '../utils/translations';
 import { FilterDialog } from './FilterDialog';
 import { LoadMore } from './LoadMore';
 import { RecipeList } from './RecipeCard';
+import { RecipeImage } from './RecipeImage';
 import { ActiveFilters, FilterButton } from './SearchView';
-import { btnOutline, btnSoft, Chips, Empty, Flag, IconButton, Leaf, Page } from './ui';
+import { btnOutline, btnSoft, Chips, Empty, Flag, IconButton, Page } from './ui';
 
 export function CuisineView({ countryId }: { countryId: string }) {
   const { t, lang, recipes, matchOf, push, reloadRecipes } = useApp();
@@ -27,13 +28,15 @@ export function CuisineView({ countryId }: { countryId: string }) {
   const title = fill(t.cuisineOf, { country: name });
 
   return (
-    <Page title={title} actions={<IconButton Icon={Search} label={t.searchBtn} onClick={() => push({ kind: 'search', filters: { country: countryId } })} />}
-      banner={
-        <div className="bg-brand-dark text-white relative overflow-hidden">
-          <Leaf className="absolute -right-6 -bottom-10 w-44 h-44 text-white/10" />
-          <div className="max-w-6xl mx-auto px-4 py-6 flex items-center gap-4">
-            <Flag country={country} className="w-14 h-[42px]" />
-            <div className="min-w-0"><h1 className="text-[1.625rem] leading-tight font-bold tracking-tight">{title}</h1><p className="mt-0.5">{fill(t.showingRecipes, { count: own.length })}</p></div>
+    <Page title={title} actions={(clear) => <IconButton Icon={Search} raised={clear} label={t.searchBtn} onClick={() => push({ kind: 'search', filters: { country: countryId } })} />}
+      immersive banner={
+        <div className="on-dark relative h-64 md:h-80 text-white overflow-hidden">
+          <RecipeImage src={own.find((r) => r.image)?.image?.src} alt="" small eager className="absolute! inset-0 w-full h-full" />
+          <span aria-hidden className="absolute inset-0 bg-linear-to-t from-[#002616]/90 via-[#002616]/20 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 max-w-6xl mx-auto px-5 pb-5">
+            <Flag country={country} className="w-11 h-[33px]" />
+            <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-[-0.035em]">{title}</h1>
+            <p className="text-[15px]">{fill(t.showingRecipes, { count: own.length })}</p>
           </div>
         </div>
       }>
@@ -44,7 +47,7 @@ export function CuisineView({ countryId }: { countryId: string }) {
         <FilterButton filters={filters} onClick={() => setChoosing(true)} />
       </div>
       <ActiveFilters filters={filters} onChange={setFilters} />
-      <p role="status" className="text-sm text-muted mt-3 mb-3">{fill(t.showingRecipes, { count: found.length })}</p>
+      <p role="status" className="text-sm text-muted my-2.5">{fill(t.showingRecipes, { count: found.length })}</p>
       {found.length ? <RecipeList recipes={found} /> : (
         <Empty Icon={Search} title={t.noRecipesFound} sub={t.noRecipesSub}>
           <button type="button" onClick={() => { setFilters(NO_FILTERS); setGroup('all'); }} className={btnSoft}>{t.clearAll}</button>

@@ -1,63 +1,82 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useApp } from '../appContext';
-import { COUNTRIES, Country } from '../data/countries';
-import type { StoredRecipe } from '../data/types';
+import { COUNTRIES, Country, Region } from '../data/countries';
+import { findUpdates } from '../logic/downloadTools';
 import { plain } from '../logic/filters';
 import { fill } from '../utils/translations';
+import { CountryCard, countryOf, POPULAR, usePhotoOf } from './CountryParts';
 import { RecipeImage } from './RecipeImage';
-import { Empty, Flag, Page, PageTitle, SearchField, SectionTitle } from './ui';
+import { Chips, Empty, Flag, Page, PageTitle, SearchField, SectionTitle } from './ui';
 
 export function ExploreView() {
-  const { t, lang, recipes, push } = useApp();
+  const { t, lang, byCountry, push, showToast } = useApp();
+  const photoOf = usePhotoOf();
   const [search, setSearch] = useState('');
-
-  const byCountry = useMemo(() => {
-    const map = new Map<string, StoredRecipe[]>();
-    recipes.forEach((r) => { const list = map.get(r.country); if (list) list.push(r); else map.set(r.country, [r]); });
-    return map;
-  }, [recipes]);
+  const [region, setRegion] = useState<Region | 'all'>('all');
 
   const q = plain(search.trim());
-  const listed = COUNTRIES.filter((c) => {
-    const own = byCountry.get(c.id);
-    return own && (!q || plain([c.name.ms, c.name.en, ...own.flatMap((r) => [r.name.ms, r.name.en])].join(' ')).includes(q));
-  });
-  const malaysia = listed.find((c) => c.rank === 0);
-  const popular = listed.filter((c) => c.rank > 0 && c.rank < 99);
-  const others = listed.filter((c) => c.rank === 99).sort((a, b) => a.name[lang].localeCompare(b.name[lang]));
-  const photoOf = (c: Country) => byCountry.get(c.id)!.find((r) => r.image)?.image?.src;
-  const count = (c: Country) => fill(t.showingRecipes, { count: byCountry.get(c.id)!.length });
+  const listed = useMemo(() => COUNTRIES
+    .filter((c) => byCountry.has(c.id) && (!q || plain([c.name.ms, c.name.en, ...byCountry.get(c.id)!.flatMap((r) => [r.name.ms, r.name.en])].join(' ')).includes(q)))
+    .sort((a, b) => a.name[lang].localeCompare(b.name[lang])), [byCountry, q, lang]);
+  const shown = q || region === 'all' ? listed : listed.filter((c) => c.region === region);
+  const regions = [...new Set(COUNTRIES.map((c) => c.region))];
+  const count = (c: Country) => fill(t.showingRecipes, { count: byCountry.get(c.id)?.length ?? 0 });
+  const open = (c: Country) => push({ kind: 'cuisine', country: c.id });
 
-  const row = (c: Country) => (
-    <button key={c.id} type="button" onClick={() => push({ kind: 'cuisine', country: c.id })} className="w-full text-left bg-white border border-line rounded-2xl p-3 flex items-center gap-3 hover:bg-surface">
-      <Flag country={c} className="w-10 h-[30px]" />
-      <span className="flex-1 min-w-0">
-        <span className="block text-[17px] font-semibold leading-snug">{c.name[lang]}</span>
-        <span className="block text-[13px] text-muted leading-snug line-clamp-2">{fill(t.andMore, { dishes: byCountry.get(c.id)!.slice(0, 2).map((r) => r.name[lang].replace(/\s*\(.*?\)/g, '')).join(', ') })}</span>
-        <span className="block text-[13px] text-brand font-medium mt-0.5">{count(c)}</span>
-      </span>
-      <RecipeImage src={photoOf(c)} alt="" small className="w-20 h-16 rounded-xl shrink-0" />
-      <ChevronRight className="w-5 h-5 text-muted shrink-0" aria-hidden />
-    </button>
-  );
+  const refresh = async () => {
+    try {
+      const updates = await findUpdates();
+      if (updates.length) showToast(fill(t.updatesFound, { count: updates.length }), 'success', { label: t.viewSaved, run: () => push({ kind: 'downloads' }) });
+      else showToast(t.updatesNone);
+    } catch (error) {
+      console.warn('Update check failed:', error);
+      showToast(navigator.onLine ? t.updatesFailed : t.downloadOffline, 'error');
+    }
+  };
 
+  // Countries under their first letter, like the contacts on a phone.
+  const letters = useMemo(() => {
+    const groups = new Map<string, Country[]>();
+    shown.forEach((c) => { const l = plain(c.name[lang])[0].toUpperCase(); groups.set(l, [...(groups.get(l) ?? []), c]); });
+    return [...groups];
+  }, [shown, lang]);
+
+  const malaysia = countryOf('MY');
   return (
-    <Page>
+    <Page heading={t.countryTitle} onRefresh={refresh}>
       <PageTitle title={t.countryTitle} sub={t.countrySubtitle} />
-      <div className="mt-4"><SearchField value={search} onChange={setSearch} placeholder={t.countrySearchPlaceholder} /></div>
-      {listed.length === 0 && <div role="status"><Empty Icon={Search} title={t.noCountryFound} sub={t.noRecipesSub} /></div>}
-      {malaysia && (
-        <button type="button" onClick={() => push({ kind: 'cuisine', country: malaysia.id })} className="on-dark mt-4 w-full text-left bg-brand text-white rounded-2xl overflow-hidden flex min-h-32">
-          <span className="flex-1 min-w-0 py-5 pl-5 pr-3 flex flex-col justify-center gap-2.5">
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-2"><Flag country={malaysia} className="w-11 h-8 shrink-0" /><span className="text-2xl font-bold tracking-tight min-w-0 break-words">{malaysia.name[lang]}</span></span>
-            <span className="self-start bg-sage text-brand-dark rounded-lg px-3 py-1 text-sm font-medium">{count(malaysia)}</span>
-          </span>
-          <RecipeImage src={photoOf(malaysia)} alt="" className="w-2/5 shrink-0" />
-        </button>
+      <div className="mt-3"><SearchField value={search} onChange={setSearch} placeholder={t.countrySearchPlaceholder} /></div>
+      {!q && (
+        <>
+          <button type="button" onClick={() => open(malaysia)} className="on-dark mt-3.5 relative block w-full h-44 md:h-72 rounded-[1.75rem] overflow-hidden text-left text-white shadow-soft">
+            <RecipeImage src={photoOf('MY')} alt="" eager className="absolute! inset-0 w-full h-full" />
+            <span className="absolute inset-0 bg-linear-to-t from-[#002616]/90 via-[#002616]/20 to-transparent" />
+            <span className="absolute left-5 bottom-4"><Flag country={malaysia} className="w-10 h-[30px]" /><span className="block mt-1.5 text-3xl font-extrabold tracking-[-0.03em]">{malaysia.name[lang]}</span><span className="block text-[15px]">{count(malaysia)}</span></span>
+          </button>
+          <section className="mt-4">
+            <SectionTitle title={t.popularCuisines} />
+            <div className="rail gap-3 pb-1">{POPULAR.slice(1).map(countryOf).filter((c) => byCountry.has(c.id)).map((c) => <CountryCard key={c.id} country={c} sub={count(c)} onClick={() => open(c)} />)}</div>
+          </section>
+          <div className="mt-5"><SectionTitle title={t.allCountriesAz} /></div>
+          <Chips<Region | 'all'> label={t.regionLabel} value={region} onChange={setRegion} options={[{ id: 'all', label: t.all }, ...regions.map((r) => ({ id: r, label: t.region[r] }))]} />
+        </>
       )}
-      {popular.length > 0 && <section className="mt-6"><SectionTitle title={t.popularCuisines} /><div className="grid grid-cols-1 md:grid-cols-2 gap-3">{popular.map(row)}</div></section>}
-      {others.length > 0 && <section className="mt-6"><SectionTitle title={t.otherCountries} /><div className="grid grid-cols-1 md:grid-cols-2 gap-3">{others.map(row)}</div></section>}
+      {!shown.length && <div role="status"><Empty Icon={Search} title={t.noCountryFound} sub={t.noRecipesSub} /></div>}
+      {letters.map(([letter, list]) => (
+        <section key={letter} aria-label={letter} className="mt-2.5">
+          <h3 className="text-sm font-bold text-brand px-1 pb-1.5">{letter}</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+            {list.map((c) => (
+              <button key={c.id} type="button" onClick={() => open(c)} className="bg-white rounded-3xl shadow-soft p-3.5 text-left">
+                <Flag country={c} className="w-9 h-[27px]" />
+                <span className="block mt-2.5 text-base font-bold leading-tight tracking-tight break-words">{c.name[lang]}</span>
+                <span className="block mt-0.5 text-[13px] text-muted">{count(c)}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
     </Page>
   );
 }

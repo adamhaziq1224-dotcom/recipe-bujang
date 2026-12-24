@@ -3,22 +3,27 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Archive, Bookmark, Home, RefreshCw, Search, Sparkles, WifiOff } from 'lucide-react';
-import { AppContext, AppState, Screen, Tab, ToastAction, UserProfile } from './appContext';
+import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { RefreshCw, WifiOff } from 'lucide-react';
+import { AppContext, AppState, Draft, PantryUi, Screen, Tab, UserProfile } from './appContext';
 import { AddIngredientsView } from './components/AddIngredientsView';
 import { AiView } from './components/AiView';
+import { CartSheet } from './components/CartSheet';
 import { CookingComplete, CookingMode } from './components/CookingMode';
 import { CuisineView } from './components/CuisineView';
+import { Dashboard } from './components/Dashboard';
+import { Dock, TABS } from './components/Dock';
 import { DownloadsView } from './components/DownloadsView';
 import { ExploreView } from './components/ExploreView';
 import { HomeView } from './components/HomeView';
 import { LoginView } from './components/LoginView';
 import { MyPantryView } from './components/MyPantryView';
 import { RecipeDetail } from './components/RecipeDetail';
+import { RecipeMenu, RecipePreview } from './components/RecipeSheets';
 import { SavedView } from './components/SavedView';
 import { SearchView } from './components/SearchView';
 import { SettingsView } from './components/SettingsView';
+import { Toast, ToastView } from './components/ToastView';
 import { AppName, btnPrimary, Empty, Leaf } from './components/ui';
 import { getCountry } from './data/countries';
 import { getAllRecipes, seedBuiltInRecipes } from './data/db';
@@ -34,15 +39,16 @@ import {
   syncUserProfile,
 } from './firebase';
 import { GUEST_UID, isGuestSession, setGuestSession } from './guest';
-import { Match, matchRecipe, usePantry } from './logic/pantry';
+import { useStable } from './logic/gestures';
+import { animate, calm, photoArrives, photoLeaves } from './logic/motion';
+import { Match, matchRecipe, Named, usePantry } from './logic/pantry';
+import { useShopping } from './logic/shopping';
 import { wakeServer } from './native/api';
 import { useAndroidBack } from './native/backButton';
+import { haptic } from './native/haptics';
 import { fill, Language, TRANSLATIONS } from './utils/translations';
 
-interface Toast { message: string; type: 'success' | 'error'; action?: ToastAction }
-
 const GUEST: UserProfile = { id: GUEST_UID, name: '', email: '' };
-const TABS: Tab[] = ['home', 'explore', 'ai', 'pantry', 'saved'];
 type Stacks = Record<Tab, Screen[]>;
 const NO_SCREENS: Stacks = { home: [], explore: [], ai: [], pantry: [], saved: [] };
 
@@ -62,13 +68,24 @@ function inOrder(recipes: StoredRecipe[]): StoredRecipe[] {
   return [...recipes].sort((a, b) => rank(a) - rank(b) || a.country.localeCompare(b.country) || a.order - b.order);
 }
 
-/** Keeps a page alive while it is behind another one, so its scroll position, search and tabs are still there on return. */
-function Layer({ active, children }: { active: boolean; children: ReactNode }) {
+/** What the last page change was. It decides how the new page moves in. */
+let move: 'tab-left' | 'tab-right' | 'forward' | 'back' | null = null;
+
+/**
+ * Keeps a page alive while it is behind another one, so its scroll position, search and tabs are still there on return.
+ * `level` says which changes move this layer: a tab slides sideways, a page inside a tab rises.
+ */
+function Layer({ active, level, still, children }: { active: boolean; level: 'tab' | 'page'; still?: boolean; children: ReactNode }) {
   const lastFocus = useRef<HTMLElement | null>(null);
   const box = useRef<HTMLDivElement>(null);
-  const wasActive = useRef(active);
-  useEffect(() => {
-    if (active && !wasActive.current && lastFocus.current?.isConnected && document.activeElement === document.body) lastFocus.current.focus({ preventScroll: true });
+  const wasActive = useRef(false);
+  useLayoutEffect(() => {
+    if (active && !wasActive.current) {
+      if (level === 'tab' && move?.startsWith('tab')) void animate(box.current, [{ opacity: 0, transform: `translateX(${move === 'tab-left' ? -28 : 28}px)` }, { opacity: 1, transform: 'none' }], 300);
+      if (level === 'page' && move === 'forward') void animate(box.current, [{ opacity: 0, ...(still ? {} : { transform: 'translateY(26px)' }) }, { opacity: 1, transform: 'none' }], 320);
+      if (level === 'page' && move === 'back') void animate(box.current, [{ opacity: 0.4 }, { opacity: 1 }], 260);
+      if (lastFocus.current?.isConnected && document.activeElement === document.body) lastFocus.current.focus({ preventScroll: true });
+    }
     wasActive.current = active;
   }, [active]);
   return (
@@ -85,9 +102,9 @@ function ScreenView({ screen }: { screen: Screen }) {
     case 'recipe': return <RecipeDetail id={screen.id} />;
     case 'cook': return <CookingMode id={screen.id} servings={screen.servings} />;
     case 'done': return <CookingComplete id={screen.id} />;
-    case 'add': return <AddIngredientsView />;
+    case 'add': return <AddIngredientsView to={screen.to} />;
     case 'ai': return <AiView country={screen.country} />;
-    case 'settings': return <SettingsView />;
+    case 'settings': return <SettingsView start={screen.open} />;
     case 'downloads': return <DownloadsView />;
   }
 }
@@ -109,53 +126,74 @@ export default function App() {
   const [savedOffline, setSavedOffline] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   const [toast, setToast] = useState<Toast | null>(null);
-  const toastBox = useRef<HTMLDivElement>(null);
   const toastTimer = useRef(0);
+  const [drafts, setDrafts] = useState<Map<string, Draft>>(new Map());
+  const [aiItems, setAiItems] = useState<Named[]>([]);
+  const [pantryUi, setUi] = useState<PantryUi>({ manage: false, group: 'all', place: 'MY' });
+  /** The window that is open on top of the page. */
+  const [sheet, setSheet] = useState<{ kind: 'dashboard' | 'cart' } | { kind: 'menu' | 'preview'; recipe: StoredRecipe } | null>(null);
 
   const t = TRANSLATIONS[lang];
   const isGuest = user?.id === GUEST_UID;
 
   // ------------------------------------------------------------ navigation
-  const change = useCallback((edit: (stack: Screen[]) => Screen[]) => setStacks((all) => ({ ...all, [tab]: edit(all[tab]) })), [tab]);
-  const push = useCallback((screen: Screen) => change((s) => [...s, screen]), [change]);
-  const replace = useCallback((screen: Screen) => change((s) => [...s.slice(0, -1), screen]), [change]);
-  const pop = useCallback(() => change((s) => s.slice(0, -1)), [change]);
-  const goTab = useCallback((next: Tab) => {
+  const mainBox = useRef<HTMLElement>(null);
+  const activePage = () => [...(mainBox.current?.querySelectorAll<HTMLElement>('[data-scroll]') ?? [])].find((p) => !p.closest('[inert]'));
+  const change = useStable((edit: (stack: Screen[]) => Screen[]) => setStacks((all) => ({ ...all, [tab]: edit(all[tab]) })));
+  const push = useStable((screen: Screen) => { move = 'forward'; change((s) => [...s, screen]); });
+  const replace = useStable((screen: Screen) => { move = 'forward'; change((s) => [...s.slice(0, -1), screen]); });
+  /** Recipe whose photo is on its way back to its card. */
+  const returning = useRef<string | null>(null);
+  const pop = useStable(() => {
+    const top = stacks[tab][stacks[tab].length - 1];
+    if (top?.kind === 'recipe') {
+      photoLeaves(activePage()?.querySelector('[data-hero]'));
+      returning.current = top.id;
+    }
+    move = 'back';
+    change((s) => s.slice(0, -1));
+  });
+  useLayoutEffect(() => {
+    const id = returning.current;
+    returning.current = null;
+    if (id) photoArrives(...[...(mainBox.current?.querySelectorAll<HTMLElement>(`[data-photo="${CSS.escape(id)}"]`) ?? [])].filter((p) => !p.closest('[inert]')));
+  }, [stacks]);
+  const openRecipe = useStable((id: string, from?: Element | null) => {
+    haptic('tick');
+    photoLeaves(from);
+    push({ kind: 'recipe', id });
+  });
+  const goTab = useStable((next: Tab) => {
+    move = TABS.indexOf(next) < TABS.indexOf(tab) ? 'tab-left' : 'tab-right';
     setOpened((o) => new Set(o).add(next));
     setTab(next);
-  }, []);
-  const goHome = () => {
+  });
+  const goHome = useStable(() => {
     setStacks((all) => ({ ...all, [tab]: [], home: [] }));
     goTab('home');
-  };
-  const mainBox = useRef<HTMLElement>(null);
+  });
   /** Tapping the tab you are on scrolls up. If the page is already at the top, it goes back to the tab's first page. */
   const pressTab = (next: Tab) => {
+    haptic('select');
     if (next !== tab) return goTab(next);
-    const page = [...(mainBox.current?.querySelectorAll<HTMLElement>('[data-scroll]') ?? [])].find((p) => !p.closest('[inert]'));
+    const page = activePage();
     if (page && page.scrollTop > 4) {
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       page.scrollTop = Math.min(page.scrollTop, 800); // From far down, only the last part is animated.
-      page.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      page.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
     } else {
+      move = 'back';
       setStacks((all) => ({ ...all, [next]: [] }));
     }
   };
   const depth = stacks[tab].length;
   useAndroidBack(!!user && (depth > 0 || tab !== 'home'), () => (depth ? pop() : goTab('home')));
 
-  const showToast = useCallback((message: string, type: Toast['type'] = 'success', action?: ToastAction) => {
+  const showToast = useCallback((message: string, type: Toast['type'] = 'success', action?: Toast['action']) => {
     window.clearTimeout(toastTimer.current);
-    setToast({ message, type, action });
+    if (type === 'error') haptic('reject');
+    setToast({ id: Date.now() + Math.random(), message, type, action });
     toastTimer.current = window.setTimeout(() => setToast(null), 5000);
   }, []);
-
-  // As a popover the message is also visible above an open dialog.
-  useEffect(() => {
-    if (!toast || !toastBox.current?.showPopover) return;
-    if (toastBox.current.matches(':popover-open')) toastBox.current.hidePopover();
-    toastBox.current.showPopover();
-  }, [toast]);
 
   useEffect(() => {
     localStorage.setItem('pantry_lang', lang);
@@ -230,8 +268,13 @@ export default function App() {
 
   const savedIds = useMemo(() => new Set(saved.map((s) => s.id)), [saved]);
   const byId = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
+  const byCountry = useMemo(() => {
+    const map = new Map<string, StoredRecipe[]>();
+    recipes.forEach((r) => { const list = map.get(r.country); if (list) list.push(r); else map.set(r.country, [r]); });
+    return map;
+  }, [recipes]);
 
-  const store = async (input: SavedRecipeInput, id?: string, quiet = false) => {
+  const store = useStable(async (input: SavedRecipeInput, id?: string, quiet = false) => {
     if (!userId) return showToast(t.signInFirst, 'error');
     try {
       await saveUserRecipe(userId, input, id);
@@ -241,9 +284,10 @@ export default function App() {
       console.error('Recipe not saved:', error);
       showToast(t.saveFailed, 'error');
     }
-  };
+  });
+  const saveText = useStable((input: SavedRecipeInput, id: string) => store(input, id));
 
-  const saveRecipe = async (r: StoredRecipe) => {
+  const saveRecipe = useStable(async (r: StoredRecipe) => {
     if (savedIds.has(r.id)) return;
     await store({
       title: r.name[lang],
@@ -256,9 +300,9 @@ export default function App() {
       ingredients: r.ingredients[lang],
       instructions: r.steps[lang],
     }, r.id);
-  };
+  });
 
-  const unsave = async (id: string) => {
+  const unsave = useStable(async (id: string) => {
     const old = saved.find((s) => s.id === id);
     if (!userId || !old) return;
     try {
@@ -270,11 +314,13 @@ export default function App() {
       console.error('Recipe not removed:', error);
       showToast(t.deleteFailed, 'error');
     }
-  };
+  });
 
   // ---------------------------------------------------------------- pantry
   const pantryError = useCallback(() => showToast(TRANSLATIONS[localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'].pantryFailed, 'error'), [showToast]);
   const pantry = usePantry(pantryError);
+  const shopping = useShopping(pantryError);
+  const setPantryUi = useCallback((part: Partial<PantryUi>) => setUi((now) => ({ ...now, ...part })), []);
   const matchOf = useMemo(() => {
     const known = new Map<StoredRecipe, Match>();
     return (r: StoredRecipe) => {
@@ -284,28 +330,38 @@ export default function App() {
     };
   }, [pantry.items]);
 
-  const logout = async () => {
+  const logout = useStable(async () => {
     setGuestSession(false);
     await signOutFirebase();
     setUser(null);
     setStacks(NO_SCREENS);
     setTab('home');
     setOpened(new Set(['home']));
+    setAiItems([]);
+    setDrafts(new Map());
     showToast(t.loggedOut);
-  };
+  });
 
-  const toastView = (
-    <div ref={toastBox} popover="manual" role="status" className={`fixed inset-auto bottom-24 left-1/2 -translate-x-1/2 m-0 w-max max-w-[calc(100%-2rem)] pl-4 pr-2 py-1 min-h-12 rounded-xl shadow-lg items-center gap-3 text-white text-sm border-0 ${toast ? 'flex' : 'hidden'} ${toast?.type === 'error' ? 'bg-danger' : 'bg-ink'}`}>
-      <span className="py-2 pr-2">{toast?.message}</span>
-      {toast?.action && (
-        <button type="button" onClick={() => { toast.action!.run(); setToast(null); }} className="font-semibold text-sage min-h-12 px-3 shrink-0">{toast.action.label}</button>
-      )}
-    </div>
-  );
+  const addDraft = useCallback((draft: Draft) => setDrafts((all) => new Map(all).set(draft.id, draft)), []);
+  const openMenu = useCallback((recipe: StoredRecipe) => setSheet({ kind: 'menu', recipe }), []);
+  const openPreview = useCallback((recipe: StoredRecipe) => setSheet({ kind: 'preview', recipe }), []);
+  const openDashboard = useCallback(() => setSheet({ kind: 'dashboard' }), []);
+  const openCart = useCallback(() => setSheet({ kind: 'cart' }), []);
+
+  // Kept the same between draws, so a message or a tab change does not redraw every card.
+  const app = useMemo<AppState | null>(() => user && {
+    lang, setLang, t, user, isGuest, logout,
+    recipes, byId, byCountry, reloadRecipes,
+    saved, savedState, savedOffline, savedIds, reloadSaved, saveRecipe, saveText, unsave, drafts, addDraft,
+    pantry, matchOf, pantryUi, setPantryUi, shopping, aiItems, setAiItems,
+    push, replace, pop, goTab, goHome, openRecipe, openMenu, openPreview, openDashboard, openCart, showToast,
+  }, [lang, user, recipes, byId, byCountry, reloadRecipes, saved, savedState, savedOffline, savedIds, reloadSaved, drafts, pantry, matchOf, pantryUi, shopping, aiItems]);
+
+  const toastView = toast && <ToastView key={toast.id} toast={toast} onClose={() => setToast(null)} />;
 
   if (!authReady || recipeState === 'loading') return <Splash lang={lang} />;
 
-  if (!user) {
+  if (!app) {
     return (
       <>
         <LoginView lang={lang} setLang={setLang} onGuest={() => { setGuestSession(true); setUser(GUEST); }} />
@@ -322,50 +378,28 @@ export default function App() {
     );
   }
 
-  const app: AppState = {
-    lang, setLang, t, user, isGuest, logout,
-    recipes, byId, reloadRecipes,
-    saved, savedState, savedOffline, savedIds, reloadSaved, saveRecipe, saveText: (input) => store(input), unsave,
-    pantry, matchOf,
-    push, replace, pop, goTab, goHome, showToast,
-  };
-
-  const nav = [
-    { id: 'home', Icon: Home, label: t.tabHome },
-    { id: 'explore', Icon: Search, label: t.tabExplore },
-    { id: 'ai', Icon: Sparkles, label: t.tabAi },
-    { id: 'pantry', Icon: Archive, label: t.tabPantry },
-    { id: 'saved', Icon: Bookmark, label: t.tabSaved },
-  ] as const;
   const top = stacks[tab][depth - 1]?.kind;
 
   return (
     <AppContext.Provider value={app}>
-      <div className="h-app flex flex-col overflow-hidden bg-white text-ink">
-        {!online && <p role="status" className="shrink-0 bg-sage text-brand-dark text-sm px-4 py-2 flex items-center justify-center gap-2"><WifiOff className="w-4 h-4 shrink-0" aria-hidden /> {t.offlineNow}</p>}
-        <main ref={mainBox} className="flex-1 min-h-0 relative">
-          {TABS.filter((id) => opened.has(id)).map((id) => (
-            <Layer key={id} active={id === tab}>
-              <Layer active={id === tab && !stacks[id].length}>{ROOTS[id]()}</Layer>
-              {stacks[id].map((screen, i) => <Layer key={`${i}-${screen.kind}`} active={id === tab && i === stacks[id].length - 1}><ScreenView screen={screen} /></Layer>)}
-            </Layer>
-          ))}
-        </main>
-
-        {top !== 'cook' && (
-          <nav aria-label={t.mainMenu} className="shrink-0 border-t border-line bg-white">
-            <div className="max-w-2xl mx-auto h-16 flex">
-              {nav.map(({ id, Icon, label }) => (
-                <button key={id} type="button" onClick={() => pressTab(id)} aria-current={tab === id ? 'page' : undefined}
-                  className={`${id === 'ai' ? 'flex-[1.45]' : 'flex-1'} min-w-0 flex flex-col items-center justify-center gap-1 text-xs ${tab === id ? 'text-brand font-semibold' : 'text-muted font-medium'}`}>
-                  <Icon className={`w-6 h-6 ${tab === id ? 'fill-sage' : ''}`} aria-hidden />
-                  <span className="truncate max-w-full px-0.5">{label}</span>
-                </button>
-              ))}
-            </div>
-          </nav>
-        )}
+      <div className="app-shell h-app flex flex-col overflow-hidden bg-paper text-ink">
+        {!online && <p role="status" className="shrink-0 bg-sage text-brand-dark text-sm px-4 py-2 flex items-center justify-center gap-2 animate-rise"><WifiOff className="w-4 h-4 shrink-0" aria-hidden /> {t.offlineNow}</p>}
+        <div className="flex-1 min-h-0 relative">
+          <main ref={mainBox} className="absolute inset-0 overflow-hidden">
+            {TABS.filter((id) => opened.has(id)).map((id) => (
+              <Layer key={id} level="tab" active={id === tab}>
+                <Layer level="page" active={id === tab && !stacks[id].length}>{ROOTS[id]()}</Layer>
+                {stacks[id].map((screen, i) => <Layer key={`${i}-${screen.kind}`} level="page" still={screen.kind === 'recipe'} active={id === tab && i === stacks[id].length - 1}><ScreenView screen={screen} /></Layer>)}
+              </Layer>
+            ))}
+          </main>
+          {top !== 'cook' && top !== 'add' && <Dock tab={tab} t={t} onPress={pressTab} />}
+        </div>
       </div>
+      {sheet?.kind === 'dashboard' && <Dashboard onClose={() => setSheet(null)} />}
+      {sheet?.kind === 'cart' && <CartSheet onClose={() => setSheet(null)} />}
+      {sheet?.kind === 'menu' && <RecipeMenu recipe={sheet.recipe} onClose={() => setSheet(null)} onPreview={() => setSheet({ kind: 'preview', recipe: sheet.recipe })} />}
+      {sheet?.kind === 'preview' && <RecipePreview recipe={sheet.recipe} onClose={() => setSheet(null)} />}
       {toastView}
     </AppContext.Provider>
   );

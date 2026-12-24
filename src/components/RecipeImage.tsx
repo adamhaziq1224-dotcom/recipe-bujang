@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { CookingPot } from 'lucide-react';
+import { CakeSlice, Cookie, CookingPot, Croissant, Drumstick, EggFried, Fish, LucideIcon, RefreshCw, Salad, Soup, Utensils } from 'lucide-react';
 import { useApp } from '../appContext';
 import { resolveImage } from '../data/imageCache';
+import type { Category } from '../data/types';
+
+const ICONS: Record<Category, LucideIcon> = {
+  rice: CookingPot, noodles: Utensils, meat: Drumstick, seafood: Fish, vegetable: Salad,
+  soup: Soup, bread: Croissant, snack: Cookie, dessert: CakeSlice, breakfast: EggFried,
+};
+
+/** Photos that were already shown. They appear at once the next time, without a skeleton. If the storage was emptied since, they load again. */
+const seen = new Map<string, string>();
 
 interface Props {
   src: string | null | undefined;
@@ -10,27 +19,39 @@ interface Props {
   className?: string;
   /** Small pictures show only the icon when there is no photo. */
   small?: boolean;
+  /** Chooses the drawing for a dish without a photo. It says what kind of dish it is and never pretends to be a photo. */
+  category?: Category;
+  /** Shows a button after a failed download. Leave it out when the picture is inside a button. */
+  retry?: boolean;
+  /** Shown straight away, for the main photo of a page. */
+  eager?: boolean;
 }
 
 /** Shows the photo when it is close to the screen. With no photo, or if it fails, shows a neutral placeholder. */
-export function RecipeImage({ src, alt, className = '', small }: Props) {
+export function RecipeImage({ src, alt, className = '', small, category, retry, eager }: Props) {
   const { t } = useApp();
   const box = useRef<HTMLSpanElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [url, setUrl] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const known = src ? seen.get(src) : undefined;
+  const [visible, setVisible] = useState(!!eager || !!known);
+  const [url, setUrl] = useState<string | null>(known ?? null);
+  const [loaded, setLoaded] = useState(!!known);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const shownSrc = useRef(src);
 
   useEffect(() => {
     if (!box.current || visible) return;
-    const watcher = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setVisible(true), { rootMargin: '300px' });
+    const watcher = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setVisible(true), { rootMargin: '400px' });
     watcher.observe(box.current);
     return () => watcher.disconnect();
   }, [visible]);
 
   useEffect(() => {
-    setUrl(null);
-    setLoaded(false);
+    if (shownSrc.current !== src) {
+      shownSrc.current = src;
+      setUrl(null);
+      setLoaded(false);
+    }
     setFailed(false);
     if (!visible || !src) return;
     let active = true;
@@ -39,20 +60,50 @@ export function RecipeImage({ src, alt, className = '', small }: Props) {
       () => active && setFailed(true)
     );
     return () => { active = false; };
-  }, [src, visible]);
+  }, [src, visible, attempt]);
+
+  const again = () => { setUrl(null); setLoaded(false); setAttempt((n) => n + 1); };
+  // A photo that failed without internet is tried again when the internet is back.
+  useEffect(() => {
+    if (!failed) return;
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, [failed]);
 
   if (!src || failed) {
+    const Icon = category ? ICONS[category] : CookingPot;
     return (
-      <span ref={box} className={`relative flex flex-col items-center justify-center gap-1.5 overflow-hidden bg-sage text-brand-dark ${className}`}
-        {...(alt ? { role: 'img', 'aria-label': `${alt}. ${t.photoMissing}` } : { 'aria-hidden': true })}>
-        <CookingPot className={small ? 'w-7 h-7' : 'w-9 h-9'} strokeWidth={1.5} aria-hidden />
-        {!small && <span className="text-xs px-2 text-center">{t.photoMissing}</span>}
+      <span ref={box} className={`relative flex flex-col items-center justify-center gap-2 overflow-hidden bg-linear-to-br from-sage to-surface text-brand ${className}`}>
+        <span className="contents" {...(alt ? { role: 'img', 'aria-label': `${alt}. ${failed ? t.photoFailed : t.photoMissing}` } : { 'aria-hidden': true })}>
+          <span className={`rounded-full bg-white/60 flex items-center justify-center ${small ? 'w-11 h-11' : 'w-16 h-16'}`}><Icon className={small ? 'w-6 h-6' : 'w-8 h-8'} strokeWidth={1.5} aria-hidden /></span>
+        </span>
+        {failed && retry
+          ? <button type="button" onClick={again} className="relative z-10 min-h-12 px-3 text-[13px] font-semibold flex items-center gap-1.5"><RefreshCw className="w-4 h-4" aria-hidden /> {t.photoRetry}</button>
+          : !small && <span aria-hidden className="text-xs px-2 text-center text-brand-dark">{failed ? t.photoFailed : t.photoMissing}</span>}
       </span>
     );
   }
   return (
-    <span ref={box} className={`relative block overflow-hidden bg-sage ${loaded ? '' : 'animate-pulse'} ${className}`}>
-      {url && <img src={url} alt={alt} decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className={`absolute inset-0 w-full h-full object-cover transition-opacity ${loaded ? '' : 'opacity-0'}`} />}
+    <span ref={box} className={`relative block overflow-hidden bg-sage ${className}`}>
+      {!loaded && <Shine />}
+      {url && (
+        <img src={url} alt={alt} decoding="async" draggable={false} onLoad={() => { seen.set(src, url); setLoaded(true); }} onError={() => (seen.delete(src) ? again() : setFailed(true))}
+          className={`absolute inset-0 w-full h-full object-cover transition-[opacity,scale] duration-500 ease-glide ${loaded ? '' : 'opacity-0 scale-105'}`} />
+      )}
     </span>
+  );
+}
+
+/** Moving light over something that is still loading. */
+export const Shine = () => <span aria-hidden className="absolute inset-0 animate-shimmer bg-linear-to-r from-transparent via-white/55 to-transparent" />;
+
+/** The shape of a recipe card, while the real one is on its way. */
+export function SkeletonCard() {
+  return (
+    <div className="bg-white rounded-3xl shadow-soft overflow-hidden relative">
+      <div className="aspect-[6/5] bg-sage" />
+      <div className="p-3.5 space-y-2.5"><div className="h-4 rounded-full bg-surface w-4/5" /><div className="h-3 rounded-full bg-surface w-1/2" /></div>
+      <Shine />
+    </div>
   );
 }

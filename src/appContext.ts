@@ -2,10 +2,30 @@ import { createContext, useContext } from 'react';
 import type { StoredRecipe } from './data/types';
 import type { SavedRecipe, SavedRecipeInput } from './firebase';
 import type { Filters } from './logic/filters';
-import type { Match, Pantry } from './logic/pantry';
+import type { IngredientGroup } from './logic/ingredients';
+import type { Match, Named, Pantry } from './logic/pantry';
+import type { Shopping } from './logic/shopping';
 import type { Language, Translation } from './utils/translations';
 
 export type Tab = 'home' | 'explore' | 'ai' | 'pantry' | 'saved';
+
+/** Where the Add ingredients page puts what was ticked. */
+export type AddTo = 'pantry' | 'ai' | 'shop';
+
+/** What the pantry page shows. Kept here because the dashboard can change it. */
+export interface PantryUi {
+  /** The full list, to edit and remove. Otherwise only small buttons. */
+  manage: boolean;
+  group: IngredientGroup | 'all' | 'low' | 'own';
+  /** Country of the recipe suggestions, or "all". */
+  place: string;
+}
+
+/** An AI recipe that is not saved yet. It stays until the app is closed. */
+export interface Draft extends SavedRecipe {
+  servings: number;
+  lang: Language;
+}
 
 /** A page opened on top of a tab. Each tab keeps its own pile of open pages. */
 export type Screen =
@@ -14,9 +34,9 @@ export type Screen =
   | { kind: 'recipe'; id: string }
   | { kind: 'cook'; id: string; servings: number }
   | { kind: 'done'; id: string }
-  | { kind: 'add' }
+  | { kind: 'add'; to: AddTo }
   | { kind: 'ai'; country?: string }
-  | { kind: 'settings' }
+  | { kind: 'settings'; open?: 'credits' }
   | { kind: 'downloads' };
 
 export interface UserProfile {
@@ -38,6 +58,7 @@ export interface AppState {
 
   recipes: StoredRecipe[];
   byId: Map<string, StoredRecipe>;
+  byCountry: Map<string, StoredRecipe[]>;
   reloadRecipes: () => Promise<void>;
 
   saved: SavedRecipe[];
@@ -46,14 +67,29 @@ export interface AppState {
   savedIds: Set<string>;
   reloadSaved: () => Promise<void>;
   saveRecipe: (recipe: StoredRecipe) => Promise<void>;
-  saveText: (input: SavedRecipeInput) => Promise<void>;
+  saveText: (input: SavedRecipeInput, id: string) => Promise<void>;
+  drafts: Map<string, Draft>;
+  addDraft: (draft: Draft) => void;
   /** Removes a saved recipe. The message offers to undo it. */
   unsave: (id: string) => Promise<void>;
 
   pantry: Pantry;
+  pantryUi: PantryUi;
+  setPantryUi: (part: Partial<PantryUi>) => void;
+  shopping: Shopping;
+  /** Ingredients chosen for the next AI recipe. */
+  aiItems: Named[];
+  setAiItems: (change: (items: Named[]) => Named[]) => void;
   matchOf: (recipe: StoredRecipe) => Match;
 
   push: (screen: Screen) => void;
+  /** Opens a recipe. The photo in `from` moves to its place on the recipe page. */
+  openRecipe: (id: string, from?: Element | null) => void;
+  /** The long-press menu of a recipe. */
+  openMenu: (recipe: StoredRecipe) => void;
+  openPreview: (recipe: StoredRecipe) => void;
+  openDashboard: () => void;
+  openCart: () => void;
   /** Swaps the top page, so "back" skips the one that is finished. */
   replace: (screen: Screen) => void;
   pop: () => void;

@@ -1,15 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
-import { Bookmark, ChartNoAxesColumnIncreasing, Clock, ExternalLink, Info, Minus, Play, Plus, Star, UtensilsCrossed, Users } from 'lucide-react';
+import { ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ChartNoAxesColumnIncreasing, Clock, Info, LucideIcon, Play, ShieldCheck, Sparkles, Star, UtensilsCrossed, Users } from 'lucide-react';
 import { useApp } from '../appContext';
 import { getCountry } from '../data/countries';
 import { getPreference, setPreference } from '../data/db';
 import { auth, saveUserRating } from '../firebase';
 import { minutesOf } from '../logic/filters';
+import { AI_CATEGORY, similarDish } from '../logic/aiRecipe';
+import { photoArrives } from '../logic/motion';
 import { lineStatuses } from '../logic/pantry';
 import { useRecipe } from '../logic/useRecipe';
+import { haptic } from '../native/haptics';
 import { fill, formatMinutes } from '../utils/translations';
+import { BookmarkFace } from './RecipeCard';
 import { RecipeImage } from './RecipeImage';
-import { btn, btnPrimary, Empty, Flag, IconButton, Page } from './ui';
+import { btnOutline, btnPrimary, btnSoft, Empty, Flag, Page, Stepper } from './ui';
 
 const MAX_SERVINGS = 50;
 
@@ -22,6 +26,7 @@ function oldRating(title: string): number {
   }
 }
 
+/** The user's own rating. There are no ratings from other people, so the number of reviews is 0 or 1. */
 function RatingRow({ id, title }: { id: string; title: string }) {
   const { t, showToast } = useApp();
   const [stars, setStars] = useState(0);
@@ -32,24 +37,30 @@ function RatingRow({ id, title }: { id: string; title: string }) {
     return () => { active = false; };
   }, [id, title]);
 
-  const rate = async (value: number) => {
+  const store = async (value: number) => {
     setStars(value);
-    showToast(fill(t.ratingToast, { stars: value }));
     const all = await getPreference<Record<string, number>>('ratings', {});
     await setPreference('ratings', { ...all, [id]: value });
-    if (auth.currentUser) saveUserRating(auth.currentUser.uid, title, value).catch((e) => console.warn('Rating not synced:', e));
+    if (value && auth.currentUser) saveUserRating(auth.currentUser.uid, title, value).catch((e) => console.warn('Rating not synced:', e));
+  };
+  const rate = (tapped: number) => {
+    const before = stars;
+    const value = tapped === stars ? 0 : tapped;
+    haptic(value ? 'success' : 'tick');
+    const failed = (e: unknown) => { console.error('Rating not saved:', e); setStars(before); showToast(t.actionFailed, 'error'); };
+    store(value).then(() => showToast(value ? fill(t.ratingToast, { stars: value }) : t.ratingRemoved, 'success', { label: t.undo, run: () => void store(before).catch(failed) }), failed);
   };
 
   return (
-    <div role="group" aria-label={t.yourRating}>
-      <p className="text-[15px] font-medium">{t.yourRating}</p>
-      <div className="flex -ml-3">
+    <div role="group" aria-label={t.yourRating} className="flex items-center flex-wrap gap-x-3">
+      <div className="flex -ml-2.5">
         {[1, 2, 3, 4, 5].map((value) => (
-          <button key={value} type="button" onClick={() => rate(value)} aria-label={fill(t.rateStar, { count: value })} aria-pressed={stars === value} className="w-12 h-12 flex items-center justify-center">
-            <Star className={`w-6 h-6 ${value <= stars ? 'fill-brand text-brand' : 'text-muted'}`} aria-hidden />
+          <button key={value} type="button" onClick={() => rate(value)} aria-label={fill(t.rateStar, { count: value })} aria-pressed={stars === value} className="w-11 h-12 flex items-center justify-center">
+            <Star key={String(value <= stars)} className={`w-7 h-7 ${value <= stars ? 'fill-star text-star animate-pop' : 'text-muted/60'}`} strokeWidth={1.75} aria-hidden />
           </button>
         ))}
       </div>
+      <p className="text-sm text-muted leading-tight">{stars ? <>{t.yourRating}: <b className="text-ink font-semibold">{stars}/5</b></> : t.tapToRate}<span className="block text-[13px]">{fill(t.reviews, { count: stars ? 1 : 0 })}</span></p>
     </div>
   );
 }
@@ -63,157 +74,181 @@ function YouTubeSymbol() {
   );
 }
 
+function Fact({ Icon, label, children }: { Icon: LucideIcon; label: string; children: ReactNode }) {
+  return <span className="flex items-center gap-1.5"><Icon className="w-4 h-4 shrink-0" aria-hidden /><span className="sr-only">{label}: </span>{children}</span>;
+}
+
+/** One page for recipes in the app, saved AI recipes and an AI recipe that was just made. */
 export function RecipeDetail({ id }: { id: string }) {
-  const { t, lang, byId, savedIds, saveRecipe, unsave, pantry, push, pop } = useApp();
+  const { t, lang, recipes, byId, savedIds, drafts, saveRecipe, saveText, unsave, pantry, push, pop } = useApp();
   const base = byId.get(id)?.servings ?? 0;
   const [servings, setServings] = useState(base);
   const [tab, setTab] = useState<'ingredients' | 'steps'>('ingredients');
   const [ticked, setTicked] = useState<Set<number>>(new Set());
-  const body = useRef<HTMLDivElement>(null);
+  const hero = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
   const recipe = useRecipe(id, servings);
+  useLayoutEffect(() => { photoArrives(hero.current); }, []);
+  const plain = recipe?.plain;
+  const isAi = plain?.category === AI_CATEGORY;
+  const like = useMemo(() => (isAi ? similarDish(plain!.title, recipes) : undefined), [isAi, plain, recipes]);
   if (!recipe) return <Page title={t.backBtn}><Empty Icon={UtensilsCrossed} title={t.noRecipesFound}><button type="button" onClick={pop} className={btnPrimary}>{t.backBtn}</button></Empty></Page>;
 
-  const { app, plain, title, about, ingredients, steps } = recipe;
+  const { app, title, about, ingredients, steps } = recipe;
+  const draft = drafts.get(id);
   const isSaved = savedIds.has(id);
+  const canSave = !!app || !!draft || isSaved;
   const statuses = app ? lineStatuses(app, pantry.items) : [];
   const total = statuses.filter((s) => s !== 'water').length;
   const have = statuses.filter((s) => s === 'have').length;
   const country = app && getCountry(app.country);
-  const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.videoWord} ${title.replace(/\(.*?\)/g, '')}`)}`;
+  const image = app ? app.image : like?.image;
+  const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.videoWord} ${title.replace(/\(.*?\)/g, '').trim()}`)}`;
 
   const choose = (next: typeof tab) => {
+    haptic('tick');
     setTab(next);
-    const scroller = body.current?.closest('[data-scroll]');
-    if (next === 'steps') scroller?.scrollTo(0, 0);
+    // Keep the tabs where they are. If they are stuck to the top, the new list starts from its beginning.
+    const scroller = tabs.current?.closest('[data-scroll]');
+    if (scroller && tabs.current) {
+      const start = tabs.current.parentElement!.offsetTop + tabs.current.parentElement!.parentElement!.offsetTop - 64;
+      if (scroller.scrollTop > start) scroller.scrollTo(0, start);
+    }
   };
-  const tick = (i: number) => setTicked((old) => { const next = new Set(old); if (!next.delete(i)) next.add(i); return next; });
-
-  const facts = (
-    <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-      {app ? (
-        <>
-          <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" aria-hidden /> {formatMinutes(minutesOf(app), t)}</span>
-          <span className="flex items-center gap-1.5"><Users className="w-4 h-4" aria-hidden /> {fill(t.servings, { count: servings })}</span>
-          <span className="flex items-center gap-1.5"><ChartNoAxesColumnIncreasing className="w-4 h-4" aria-hidden /> {t.difficulty[app.difficulty]}</span>
-        </>
-      ) : (
-        <>
-          {plain!.prepTime && <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" aria-hidden /> {plain!.prepTime}</span>}
-          {plain!.difficulty && <span className="flex items-center gap-1.5"><ChartNoAxesColumnIncreasing className="w-4 h-4" aria-hidden /> {plain!.difficulty}</span>}
-        </>
-      )}
-    </p>
-  );
+  const tick = (i: number) => { haptic('tick'); setTicked((old) => { const next = new Set(old); if (!next.delete(i)) next.add(i); return next; }); };
+  const bookmark = () => {
+    haptic(isSaved ? 'tick' : 'success');
+    if (isSaved) return void unsave(id);
+    if (app) return void saveRecipe(app);
+    if (draft) { const { id: _, servings: __, lang: ___, ...input } = draft; void saveText(input, id); }
+  };
+  const cook = (className = '') => <button type="button" onClick={() => push({ kind: 'cook', id, servings: servings || 1 })} className={`${btnPrimary} ${className}`}><Play className="w-5 h-5 fill-current" aria-hidden /> {t.startCooking}</button>;
+  const save = !app && canSave && <button type="button" onClick={bookmark} className={`${isSaved ? btnSoft : btnOutline} flex-1`}><BookmarkFace on={isSaved} /> {isSaved ? t.savedInCollectionBtn : t.saveToListBtn}</button>;
+  const cookBelow = tab === 'ingredients' && steps.length > 0;
 
   return (
-    <Page title={title} narrow
-      actions={(app || isSaved) && <IconButton Icon={Bookmark} pressed={isSaved} label={fill(isSaved ? t.unsaveRecipe : t.saveRecipe, { title })} className={isSaved ? 'text-brand [&_svg]:fill-brand' : ''} onClick={() => void (isSaved ? unsave(id) : saveRecipe(app!))} />}
-      banner={app && tab === 'ingredients' && (
-        <div className="max-w-3xl mx-auto">
-          <RecipeImage src={recipe.photo} alt={title} className="w-full h-56 md:h-96" />
-          {app.image && (
-            <p className="px-4 pt-2 text-xs text-muted">
-              <a href={app.image.page} target="_blank" rel="noopener noreferrer" className="underline">{fill(t.photoBy, { author: app.image.author, licence: app.image.licence })}</a>
-            </p>
-          )}
-        </div>
+    <Page title={title} narrow immersive
+      actions={(clear) => canSave && (
+        <button type="button" aria-pressed={isSaved} onClick={bookmark} aria-label={fill(isSaved ? t.unsaveRecipe : t.saveRecipe, { title })} className="w-12 h-12 flex items-center justify-center text-brand">
+          <span className={`w-10 h-10 rounded-full flex items-center justify-center ${clear ? 'glass shadow-soft' : ''}`}><BookmarkFace on={isSaved} className="w-[22px] h-[22px]" /></span>
+        </button>
       )}
-      footer={steps.length > 0 && <button type="button" onClick={() => push({ kind: 'cook', id, servings })} className={`${btnPrimary} w-full`}><Play className="w-5 h-5 fill-current" aria-hidden /> {t.startCooking}</button>}>
-      <div ref={body}>
-        {tab === 'steps' ? (
-          <div className="flex items-center gap-4">
-            {app && <RecipeImage src={recipe.photo} alt="" small className="w-24 h-20 rounded-xl shrink-0" />}
-            <div className="min-w-0 space-y-1.5"><h1 className="text-xl font-bold leading-snug tracking-tight">{title}</h1>{facts}</div>
+      banner={
+        <div className="max-w-3xl mx-auto">
+          <div ref={hero} data-hero className="overflow-hidden">
+            {isAi && !image ? (
+              <div className="h-60 bg-linear-to-br from-sage to-surface text-brand flex flex-col items-center justify-center gap-2"><Sparkles className="w-12 h-12" strokeWidth={1.5} aria-hidden /><p className="text-sm font-medium text-brand-dark">{t.aiNoPhoto}</p></div>
+            ) : <RecipeImage src={image?.src} alt={isAi ? fill(t.servingSuggestion, { dish: like!.name[lang] }) : image ? title : ''} category={app?.category} eager retry className="w-full h-80 md:h-[26rem]" />}
           </div>
-        ) : (
-          <div className="space-y-3">
-            <div>
-              <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight">{title}</h1>
-              {country && <p className="mt-1.5 text-sm text-muted flex items-center gap-2"><Flag country={country} className="w-6 h-[18px]" /> {country.name[lang]}</p>}
-            </div>
-            {about && <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{about}</p>}
-            {facts}
-            {plain && <p className="flex gap-2 text-sm bg-surface border border-line rounded-xl p-3.5"><Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden /> {t.savedOtherLanguage}</p>}
-            {app && (
+        </div>
+      }
+      footer={(cookBelow || save) && <div className="flex gap-2.5">{save}{cookBelow && cook('flex-1')}</div>}>
+      <div className="relative -mt-14 -mx-4 px-4 pt-5 bg-paper rounded-t-[2rem]">
+        {isAi && <p className="mb-1.5 inline-flex items-center gap-1.5 rounded-xl bg-sage text-brand-dark text-[13px] font-bold px-2.5 py-1"><Sparkles className="w-4 h-4" aria-hidden /> {t.generatedByAI}</p>}
+        <h1 className="text-[1.9rem] leading-[1.12] font-extrabold tracking-[-0.035em]">{title}</h1>
+        {country && <p className="mt-1.5 text-sm text-muted flex items-center gap-2"><Flag country={country} className="w-6 h-[18px]" /> {country.name[lang]}</p>}
+        {about && <p className="mt-2 text-[15px] leading-relaxed whitespace-pre-wrap">{about}</p>}
+
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-sm text-muted">
+            {app ? (
               <>
-                <dl className="grid grid-cols-2 gap-3 text-sm">
-                  {[[t.prepTime, formatMinutes(app.prepMin, t)], [t.cookTime, formatMinutes(app.cookMin, t)]].map(([label, value]) => (
-                    <div key={label} className="border border-line rounded-xl px-3.5 py-2.5"><dt className="text-muted">{label}</dt><dd className="font-semibold">{value}</dd></div>
-                  ))}
-                </dl>
-                <div role="group" aria-label={t.portions} className="bg-sage rounded-xl pl-4 pr-2 py-1.5 flex items-center gap-1">
-                  <span className="flex-1 font-medium text-[15px]">{t.portions}</span>
-                  <button type="button" disabled={servings <= 1} onClick={() => setServings(servings - 1)} aria-label={t.fewer} className="w-12 h-12 flex items-center justify-center disabled:opacity-40"><span className="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center"><Minus className="w-5 h-5" aria-hidden /></span></button>
-                  <output className="w-9 text-center text-lg font-semibold tabular-nums" aria-live="polite">{servings}</output>
-                  <button type="button" disabled={servings >= MAX_SERVINGS} onClick={() => setServings(servings + 1)} aria-label={t.moreServings} className="w-12 h-12 flex items-center justify-center disabled:opacity-40"><span className="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center"><Plus className="w-5 h-5" aria-hidden /></span></button>
-                </div>
+                <Fact Icon={Clock} label={t.time}>{formatMinutes(minutesOf(app), t)}</Fact>
+                <Fact Icon={Users} label={t.portions}>{servings}</Fact>
+                <Fact Icon={ChartNoAxesColumnIncreasing} label={t.difficultyLabel}>{t.difficulty[app.difficulty]}</Fact>
+              </>
+            ) : (
+              <>
+                {plain!.prepTime && <Fact Icon={Clock} label={t.time}>{plain!.prepTime}</Fact>}
+                {draft && <Fact Icon={Users} label={t.portions}>{draft.servings}</Fact>}
+                {plain!.difficulty && <Fact Icon={ChartNoAxesColumnIncreasing} label={t.difficultyLabel}>{plain!.difficulty}</Fact>}
               </>
             )}
           </div>
+          <a href={video} target="_blank" rel="noopener noreferrer" aria-label={`${t.videoTutorial}: ${title}`} className="press shrink-0 min-h-12 px-3.5 rounded-2xl bg-youtube text-white text-sm font-bold inline-flex items-center gap-2"><YouTubeSymbol /> YouTube</a>
+        </div>
+        {app && <div className="mt-1"><RatingRow id={app.id} title={app.name.ms} /></div>}
+
+        {isAi && <p className="mt-3 flex gap-2.5 text-sm leading-relaxed bg-warn-soft text-warn rounded-2xl p-3.5"><ShieldCheck className="w-5 h-5 shrink-0" aria-hidden /> {t.aiCaution}</p>}
+        {isAi && like?.image && <p className="mt-2 text-[13px] text-muted">{fill(t.servingSuggestion, { dish: like.name[lang] })}</p>}
+        {(draft ? draft.lang !== lang : plain) && <p className="mt-3 flex gap-2 text-sm bg-surface rounded-2xl p-3.5"><Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden /> {isAi ? t.aiOneLanguage : t.savedOtherLanguage}</p>}
+
+        {app && (
+          <div className="mt-3 space-y-2.5">
+            <dl className="grid grid-cols-2 gap-2.5 text-sm">
+              {[[t.prepTime, formatMinutes(app.prepMin, t)], [t.cookTime, formatMinutes(app.cookMin, t)]].map(([label, value]) => (
+                <div key={label} className="bg-white shadow-soft rounded-2xl px-4 py-2.5"><dt className="text-muted">{label}</dt><dd className="font-bold">{value}</dd></div>
+              ))}
+            </dl>
+            <Stepper label={t.portions} value={servings} min={1} max={MAX_SERVINGS} onChange={setServings} />
+          </div>
         )}
 
-        <div role="tablist" className="flex border-b border-line mt-4 sticky top-0 bg-white z-10">
-          {([['ingredients', t.ingredientsHeading], ['steps', t.stepsHeading]] as const).map(([key, label]) => (
-            <button key={key} type="button" role="tab" id={`${id}-tab-${key}`} aria-selected={tab === key} aria-controls={`${id}-panel`} onClick={() => choose(key)}
-              className={`flex-1 min-h-12 px-2 text-[15px] border-b-[3px] -mb-px ${tab === key ? 'border-brand text-brand font-semibold' : 'border-transparent text-muted font-medium'}`}>{label}</button>
-          ))}
+        <div>
+          <div ref={tabs} role="tablist" className="sticky top-16 z-10 mt-4 bg-surface rounded-2xl p-1 grid grid-cols-2">
+            <span aria-hidden className={`absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-xl bg-white shadow-soft transition-transform duration-400 ease-(--spring) ${tab === 'steps' ? 'translate-x-full' : ''}`} />
+            {([['ingredients', t.ingredientsHeading], ['steps', t.stepsHeading]] as const).map(([key, label]) => (
+              <button key={key} type="button" role="tab" id={`${id}-tab-${key}`} aria-selected={tab === key} aria-controls={`${id}-panel`} onClick={() => choose(key)}
+                className={`relative min-h-12 px-2 text-[15px] font-semibold ${tab === key ? 'text-brand' : 'text-muted'}`}>{label}</button>
+            ))}
+          </div>
+
+          <div role="tabpanel" id={`${id}-panel`} key={tab} aria-labelledby={`${id}-tab-${tab}`} className="pt-3 animate-rise">
+            {tab === 'steps' && steps.length > 0 && cook('w-full mb-1')}
+            {servings !== base && app && <p className="flex gap-2 text-sm bg-surface rounded-2xl p-3.5 my-2"><Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden /> {fill(t.scaledNote, { count: servings, original: base })}</p>}
+            {tab === 'ingredients' ? (
+              <>
+                {ingredients.length === 0 && <p className="text-muted">{t.noIngredients}</p>}
+                {pantry.items.length > 0 && total > 0 && <p className="text-sm font-semibold text-brand py-1">{fill(t.pantrySummary, { have, total })}</p>}
+                <ul className="divide-y divide-line">
+                  {ingredients.map((line, i) => (
+                    <li key={i}>
+                      <label className="flex items-center gap-3 min-h-13 py-2.5">
+                        <input type="checkbox" checked={ticked.has(i)} onChange={() => tick(i)} className="w-6 h-6 shrink-0 accent-brand" />
+                        <span className={`flex-1 text-base leading-snug transition-colors ${ticked.has(i) ? 'text-muted line-through' : ''}`}>{line}</span>
+                        {pantry.items.length > 0 && statuses[i] && statuses[i] !== 'water' && (
+                          <span className={`shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg ${statuses[i] === 'have' ? 'bg-sage text-brand-dark' : 'bg-white text-muted'}`}>{statuses[i] === 'have' ? t.inPantry : t.missing}</span>
+                        )}
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+                {app && (
+                  <div className="mt-4 text-sm bg-white shadow-soft rounded-3xl p-4 space-y-1.5">
+                    <p>{app.contains.length ? <><strong className="font-semibold">{t.containsLabel}:</strong> {app.contains.map((c) => t.allergen[c]).join(', ')}</> : t.containsNone}</p>
+                    <p className="text-muted text-[13px] leading-relaxed">{t.allergenNote}</p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                {steps.length === 0 && <p className="text-muted">{t.noSteps}</p>}
+                <ol className="divide-y divide-line">
+                  {steps.map((step, i) => (
+                    <li key={i} className="flex gap-3.5 py-4">
+                      <span className="w-8 h-8 shrink-0 rounded-full bg-sage text-brand-dark font-bold text-sm flex items-center justify-center">{i + 1}</span>
+                      <p className="text-base leading-relaxed pt-0.5">{step}</p>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
         </div>
 
-        <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${tab}`} className="pt-3">
-          {servings !== base && app && <p className="flex gap-2 text-sm bg-surface border border-line rounded-xl p-3.5 mb-2"><Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden /> {fill(t.scaledNote, { count: servings, original: base })}</p>}
-          {tab === 'ingredients' ? (
-            <>
-              {ingredients.length === 0 && <p className="text-muted">{t.noIngredients}</p>}
-              {pantry.items.length > 0 && total > 0 && <p className="text-sm font-medium text-brand py-1">{fill(t.pantrySummary, { have, total })}</p>}
-              <ul className="divide-y divide-line">
-                {ingredients.map((line, i) => (
-                  <li key={i}>
-                    <label className="flex items-center gap-3 min-h-13 py-2.5">
-                      <input type="checkbox" checked={ticked.has(i)} onChange={() => tick(i)} className="w-6 h-6 shrink-0 accent-brand" />
-                      <span className={`flex-1 text-[15px] leading-snug ${ticked.has(i) ? 'text-muted line-through' : ''}`}>{line}</span>
-                      {pantry.items.length > 0 && statuses[i] && statuses[i] !== 'water' && (
-                        <span className={`shrink-0 text-xs font-medium px-2.5 py-1 rounded-lg border ${statuses[i] === 'have' ? 'bg-sage border-sage text-brand-dark' : 'bg-white border-line text-muted'}`}>{statuses[i] === 'have' ? t.inPantry : t.missing}</span>
-                      )}
-                    </label>
-                  </li>
-                ))}
-              </ul>
-              {app && (
-                <div className="mt-4 text-sm bg-surface border border-line rounded-xl p-4 space-y-1.5">
-                  <p>{app.contains.length ? <><strong className="font-semibold">{t.containsLabel}:</strong> {app.contains.map((c) => t.allergen[c]).join(', ')}</> : t.containsNone}</p>
-                  <p className="text-muted text-[13px] leading-relaxed">{t.allergenNote}</p>
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              {steps.length === 0 && <p className="text-muted">{t.noSteps}</p>}
-              <ol className="divide-y divide-line">
-                {steps.map((step, i) => (
-                  <li key={i} className="flex gap-3.5 py-4">
-                    <span className="w-8 h-8 shrink-0 rounded-full bg-sage text-brand-dark font-semibold text-sm flex items-center justify-center">{i + 1}</span>
-                    <p className="text-base leading-relaxed pt-0.5">{step}</p>
-                  </li>
-                ))}
-              </ol>
-            </>
-          )}
-        </div>
-
-        <section className="mt-6 pt-5 border-t border-line space-y-4">
-          <a href={video} target="_blank" rel="noopener noreferrer" className={`${btn} w-full bg-youtube text-white hover:bg-youtube-dark`}><YouTubeSymbol /> {t.videoTutorial} <ExternalLink className="w-4 h-4" aria-hidden /></a>
-          {app && (
-            <>
-              <RatingRow id={app.id} title={app.name.ms} />
-              <div className="text-sm text-muted space-y-1 leading-relaxed">
-                <h2 className="text-base font-semibold text-ink">{t.moreAbout}</h2>
+        {(app || image) && (
+          <section className="mt-5 pt-4 border-t border-line text-sm text-muted space-y-1 leading-relaxed">
+            {app && (
+              <>
+                <h2 className="text-base font-bold text-ink">{t.moreAbout}</h2>
                 <p>{t.origin}: {app.origin[lang]}</p>
                 <p>{t.sourceHeading}: {app.source.type === 'original' ? t.sourceOriginal : fill(t.sourceWikibooks, { licence: app.source.licence ?? 'CC BY-SA 4.0' })}</p>
-                {app.source.reference && <a href={app.source.reference} target="_blank" rel="noopener noreferrer" className="underline inline-flex items-center min-h-12">{t.sourceReference}</a>}
-              </div>
-            </>
-          )}
-        </section>
+                {app.source.reference && <a href={app.source.reference} target="_blank" rel="noopener noreferrer" className="underline flex items-center min-h-12">{t.sourceReference}</a>}
+              </>
+            )}
+            {image && <a href={image.page} target="_blank" rel="noopener noreferrer" className="underline text-[13px] flex items-center min-h-12">{fill(t.photoBy, { author: image.author, licence: image.licence })}</a>}
+          </section>
+        )}
       </div>
     </Page>
   );

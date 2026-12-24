@@ -17,27 +17,70 @@
 
 @theme {
   --font-sans: "Inter", Roboto, system-ui, sans-serif;
+  /* RASA brand colours: emerald, sage, warm white and charcoal. */
   --color-brand: #005c32;
-  --color-brand-dark: #004522;
+  --color-brand-dark: #004526;
+  --color-sage: #dde9cc;
+  --color-paper: #f7f5ef;
+  --color-ink: #161616;
   /* The green letter in the RASA name, on white and on the dark green opening screen. */
   --color-logo: #16a34a;
   --color-logo-light: #86d957;
-  --color-sage: #e6eddb;
-  --color-surface: #f7f8f5;
-  --color-ink: #171717;
-  --color-muted: #6b7280;
-  --color-line: #e2e5e0;
-  --color-danger: #dc2626;
+  --color-surface: #efece3;
+  --color-muted: #5f635c;
+  --color-line: #e4e0d5;
+  --color-warn: #8a4b00;
+  --color-warn-soft: #fbe9c8;
+  --color-star: #d18b00;
+  --color-danger: #c62828;
   --color-youtube: #cc0000;
   --color-youtube-dark: #a30000;
+
+  --shadow-soft: 0 1px 2px rgb(22 22 22 / 0.04), 0 6px 20px -8px rgb(22 22 22 / 0.12);
+  --shadow-float: 0 2px 6px rgb(22 22 22 / 0.06), 0 16px 40px -12px rgb(22 22 22 / 0.28);
+
+  /* A spring that goes a little past its end and settles. Phones without linear() get the curve in :root. */
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-chip: chip 0.45s var(--spring) both;
+  --animate-rise: rise 0.42s var(--ease-glide) both;
+  --animate-pop: pop 0.5s var(--spring) both;
+  --animate-toast: toast 0.5s var(--spring) both;
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-orbit: orbit 5s linear infinite;
+  --animate-slide: slide 1.5s ease-in-out infinite;
+
+  @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  @keyframes chip { from { opacity: 0; transform: scale(0.7); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes pop { 0% { transform: scale(0.6); } 55% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  @keyframes toast { from { opacity: 0; transform: translateY(28px) scale(0.94); } }
+  @keyframes breathe { 50% { transform: scale(1.08); } }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+}
+
+:root {
+  /* Shows the whole app a little smaller. 1 is the original size. */
+  --app-size: 0.9;
+  --spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  /* Space at the bottom of a page, so the floating dock never covers the last line. */
+  --dock: 5.75rem;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.088 24.4%, 1.09 26.4%, 1.063 32.4%, 1.008 42%, 0.996 48%, 0.997 58%, 1); }
 }
 
 @layer base {
-  /* Shows the whole app a little smaller. 1 is the original size. */
-  :root { --app-size: 0.9; }
   html { zoom: var(--app-size); -webkit-tap-highlight-color: transparent; }
-  body { background: #fff; color: var(--color-ink); }
+  body { background: var(--color-paper); color: var(--color-ink); overscroll-behavior: none; }
+  h1, h2, h3 { text-wrap: balance; }
   button:not(:disabled), select, summary, label { cursor: pointer; }
+  /* Every button gives a little under the finger and springs back. */
+  button, .press { user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: scale 0.45s var(--spring), background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s; }
+  button:active:not(:disabled), .press:active { scale: 0.96; transition-duration: 0.1s, 0.2s, 0.2s, 0.2s, 0.2s; }
+  .still:active:not(:disabled) { scale: 1; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
   .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; outline-offset: -4px; }
   input[type="search"]::-webkit-search-cancel-button { display: none; }
@@ -52,6 +95,46 @@
   &::-webkit-scrollbar { display: none; }
 }
 
+/* Frosted surface: solid enough to read on, light enough to show what moves behind it. */
+@utility glass {
+  background-color: color-mix(in srgb, #fff 86%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+@utility glass-paper {
+  background-color: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+/* Cards far outside the screen are not laid out or painted. */
+@utility lazy-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
+/* A sideways row that stops neatly on a card and reaches the edges of the screen. */
+@utility rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1rem;
+  overscroll-behavior-x: contain;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  & > * { scroll-snap-align: start; flex-shrink: 0; }
+}
+
+dialog.sheet::backdrop { background: rgb(22 22 22 / 0.45); animation: fade 0.25s ease-out both; }
+dialog.sheet[data-closing]::backdrop { opacity: 0; transition: opacity 0.2s; }
+@keyframes fade { from { opacity: 0; } }
+
+/* With the keyboard open there is little room, so the dock makes space for what is being typed. */
+@media (max-height: 520px) {
+  .app-shell:has(input:focus, select:focus) .dock { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation: none !important; transition: none !important; }
+  *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; }
+  button:active:not(:disabled), .press:active { scale: 1; }
 }

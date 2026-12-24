@@ -30,7 +30,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     if (this.state.hasError) {
       const t = TRANSLATIONS[localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'];
       return (
-        <div className="min-h-app bg-white text-ink flex flex-col items-center justify-center p-6 text-center" role="alert">
+        <div className="min-h-app bg-paper text-ink flex flex-col items-center justify-center p-6 text-center" role="alert">
           <span className="w-20 h-20 rounded-full bg-sage text-brand flex items-center justify-center"><TriangleAlert className="w-9 h-9" aria-hidden /></span>
           <h1 className="mt-4 text-xl font-semibold">{t.crashTitle}</h1>
           <p className="mt-1 text-[15px] text-muted">{t.crashText}</p>

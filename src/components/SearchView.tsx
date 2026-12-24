@@ -24,7 +24,7 @@ export function ActiveFilters({ filters, onChange }: { filters: Filters; onChang
   return (
     <div className="flex flex-wrap gap-2 mt-3">
       {chips.map((c) => (
-        <button key={c.label} type="button" onClick={() => onChange({ ...filters, ...c.off })} aria-label={fill(t.removeFilter, { name: c.label })} className="min-h-12 pl-4 pr-3 rounded-xl bg-sage text-brand-dark text-sm font-medium flex items-center gap-2">
+        <button key={c.label} type="button" onClick={() => onChange({ ...filters, ...c.off })} aria-label={fill(t.removeFilter, { name: c.label })} className="min-h-12 pl-4 pr-3 rounded-2xl bg-sage text-brand-dark text-sm font-medium flex items-center gap-2">
           {c.label} <X className="w-4 h-4" aria-hidden />
         </button>
       ))}
@@ -37,7 +37,7 @@ export function FilterButton({ filters, onClick }: { filters: Filters; onClick: 
   const { t } = useApp();
   const n = countFilters(filters);
   return (
-    <button type="button" onClick={onClick} aria-label={n ? `${t.filterAndSort} (${n})` : t.filterAndSort} className={`relative w-12 h-12 shrink-0 rounded-xl border flex items-center justify-center ${n ? 'bg-sage border-brand text-brand-dark' : 'bg-white border-line text-ink'}`}>
+    <button type="button" onClick={onClick} aria-label={n ? `${t.filterAndSort} (${n})` : t.filterAndSort} className={`relative w-12 h-12 shrink-0 rounded-2xl border flex items-center justify-center ${n ? 'bg-sage border-brand text-brand-dark' : 'bg-white border-line text-ink'}`}>
       <SlidersHorizontal className="w-5 h-5" aria-hidden />
       {n > 0 && <span aria-hidden className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-brand text-white text-xs font-semibold flex items-center justify-center">{n}</span>}
     </button>

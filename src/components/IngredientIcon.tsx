@@ -13,3 +13,8 @@ export function IngredientIcon({ id, className = 'w-6 h-6' }: { id: string; clas
   const Icon = BY_ID[id] ?? (known ? BY_GROUP[known.group] : CookingPot);
   return <Icon className={className} strokeWidth={1.75} aria-hidden />;
 }
+
+export function GroupIcon({ group, className = 'w-5 h-5' }: { group: IngredientGroup; className?: string }) {
+  const Icon = BY_GROUP[group];
+  return <Icon className={className} strokeWidth={1.75} aria-hidden />;
+}

@@ -19,11 +19,11 @@ export interface RecipeText {
 
 /** One recipe in the current language, with ingredient amounts for the chosen number of servings. */
 export function useRecipe(id: string, servings?: number): RecipeText | null {
-  const { byId, saved, lang } = useApp();
+  const { byId, saved, drafts, lang } = useApp();
   // A recipe that is removed from the saved list while it is open stays readable until the page is closed.
   const last = useRef<SavedRecipe | undefined>(undefined);
   const app = byId.get(id);
-  const plain = app ? undefined : saved.find((s) => s.id === id) ?? last.current;
+  const plain = app ? undefined : saved.find((s) => s.id === id) ?? drafts.get(id) ?? last.current;
   last.current = plain;
   if (app) {
     const factor = servings ? servings / app.servings : 1;

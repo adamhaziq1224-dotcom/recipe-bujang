@@ -1,163 +1,189 @@
-import { useEffect, useRef, useState } from 'react';
-import { Archive, Bookmark, ChartNoAxesColumnIncreasing, Clock, Info, Plus, Sparkles, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronRight, CircleAlert, CookingPot, Plus, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useApp } from '../appContext';
-import { COUNTRIES, getCountry } from '../data/countries';
-import { pantryName } from '../logic/pantry';
-import { apiUrl, ServerNotConfiguredError } from '../native/api';
-import { fill, Language, TRANSLATIONS } from '../utils/translations';
-import { btnOutline, btnPrimary, btnSoft, Page, PageTitle } from './ui';
+import { COUNTRIES } from '../data/countries';
+import { AI_CATEGORY, generateRecipe, requestText, TIME_CHOICES } from '../logic/aiRecipe';
+import { useStable } from '../logic/gestures';
+import { INGREDIENTS } from '../logic/ingredients';
+import { Named, pantryName } from '../logic/pantry';
+import { haptic } from '../native/haptics';
+import { fill } from '../utils/translations';
+import { CountryCard, CountryPicker, countryOf, OtherCard, POPULAR } from './CountryParts';
+import { IngredientBar } from './IngredientBar';
+import { btnOutline, btnPrimary, btnSoft, card, Chip, Page, PageTitle, SectionTitle, Stepper } from './ui';
 
-interface AiRecipe {
-  title: string;
-  cooking_time: string;
-  difficulty: string;
-  ingredients: string[];
-  steps: string[];
-}
+type State = { kind: 'form' } | { kind: 'busy'; since: number } | { kind: 'error'; message: string };
 
-/** An error whose message is already in the user's language. */
-class ShownError extends Error {}
-
-async function generateRecipe(ingredientsText: string, countryName: string, lang: Language): Promise<AiRecipe> {
-  const t = TRANSLATIONS[lang];
-  try {
-    const res = await fetch(apiUrl('/api/generate-recipe'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(90_000),
-      body: JSON.stringify({ ingredientsText, countryName, lang }),
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok) throw new ShownError(data?.error || t.aiFailed);
-    if (!data?.title || !Array.isArray(data.ingredients) || !Array.isArray(data.steps)) throw new ShownError(t.aiFailed);
-    return data;
-  } catch (error: any) {
-    if (error instanceof ShownError) throw error;
-    console.error('AI recipe failed:', error);
-    if (error instanceof ServerNotConfiguredError) throw new ShownError(t.aiServerMissing);
-    throw new ShownError(error?.name === 'TimeoutError' ? t.aiTimeout : t.aiFailed);
-  }
-}
-
-/** `main` is the page in the bottom menu. Without it, the page is opened from a country and has a back button. */
-export function AiView({ country: first, main }: { country?: string; main?: boolean }) {
-  const { t, lang, pantry, saveText, showToast } = useApp();
-  const [countryId, setCountryId] = useState(first ?? 'MY');
-  const country = getCountry(countryId) ?? COUNTRIES[0];
-  const name = country.name[lang];
-  const [text, setText] = useState('');
-  const [chosen, setChosen] = useState<string[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ recipe: AiRecipe; countryId: string } | null>(null);
-  const box = useRef<HTMLElement>(null);
-  useEffect(() => box.current?.scrollIntoView({ block: 'start' }), [result]);
-  const home = pantry.items.map((i) => pantryName(i, lang)).filter((n) => !chosen.includes(n));
-
-  const typed = () => text.split(',').map((s) => s.trim()).filter(Boolean);
-  const add = () => {
-    setChosen((list) => [...new Set([...list, ...typed()])]);
-    setText('');
-  };
-
-  const generate = async () => {
-    const all = [...new Set([...chosen, ...typed()])];
-    if (!all.length) return;
-    setBusy(true);
-    try {
-      setResult({ recipe: await generateRecipe(all.join(', '), name, lang), countryId: country.id });
-    } catch (error: any) {
-      showToast(error.message, 'error');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const save = () => {
-    if (!result) return;
-    const { recipe } = result;
-    const from = getCountry(result.countryId)!.name[lang];
-    return saveText({
-      title: recipe.title,
-      description: fill(t.aiSavedAbout, { country: from }),
-      cuisineType: 'Bujang AI',
-      country: from,
-      category: 'Bujang AI',
-      prepTime: recipe.cooking_time,
-      difficulty: recipe.difficulty,
-      ingredients: recipe.ingredients,
-      instructions: recipe.steps,
-    });
-  };
-
+/** What is known while waiting: the request is out, and how long it has taken. There is no made-up percentage. */
+function Waiting({ since, country, onCancel }: { since: number; country: string; onCancel: () => void }) {
+  const { t } = useApp();
+  const [seconds, setSeconds] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.focus({ preventScroll: true });
+    const every = window.setInterval(() => setSeconds(Math.floor((Date.now() - since) / 1000)), 1000);
+    return () => window.clearInterval(every);
+  }, [since]);
+  const stage = seconds < 3 ? t.aiStageSend : seconds < 20 ? t.aiStageWrite : t.aiStageSlow;
   return (
-    <Page title={main ? undefined : t.tabAi} narrow>
-      <PageTitle title={main ? t.tabAi : t.askAi} sub={t.pantrySubtitle} />
-      <form className="flex gap-2 mt-4" onSubmit={(e) => { e.preventDefault(); add(); }}>
-        <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.inputPlaceholder} aria-label={t.pantrySubtitle} className="flex-1 min-w-0 h-12 bg-surface border border-line rounded-[14px] px-4 text-base placeholder:text-muted" />
-        <button type="submit" className={btnSoft}>{t.addBtn}</button>
-      </form>
-      {home.length > 0 && <button type="button" onClick={() => setChosen([...chosen, ...home])} className={`${btnOutline} w-full mt-3`}><Archive className="w-5 h-5" aria-hidden /> {t.usePantry}</button>}
+    <div ref={box} tabIndex={-1} className="py-10 px-3 text-center outline-none animate-rise">
+      <div aria-hidden className="relative w-36 h-36 mx-auto">
+        <span className="absolute inset-0 rounded-full border-4 border-sage border-t-brand animate-spin" />
+        <span className="absolute inset-3 rounded-full bg-sage" />
+        <span className="absolute inset-0 animate-orbit"><CookingPot className="absolute left-1/2 -ml-3 top-5 w-6 h-6 text-brand/60" /></span>
+        <Sparkles className="absolute inset-0 m-auto w-14 h-14 text-brand animate-breathe" strokeWidth={1.5} />
+      </div>
+      <h2 className="mt-7 text-2xl font-extrabold tracking-[-0.03em]">{fill(t.aiCreating, { country })}</h2>
+      <p role="status" key={stage} className="mt-2 text-base text-muted leading-relaxed animate-rise">{stage}</p>
+      <div role="progressbar" aria-label={t.aiStageWrite} className="mt-6 mx-auto max-w-xs h-1.5 rounded-full bg-sage overflow-hidden"><span className="block h-full w-1/3 rounded-full bg-brand animate-slide" /></div>
+      <p aria-hidden className="mt-2.5 text-sm text-muted tabular-nums">{fill(t.secondsPassed, { count: seconds })}</p>
+      <button type="button" onClick={onCancel} className={`${btnOutline} mt-7 min-w-44`}><X className="w-5 h-5" aria-hidden /> {t.cancel}</button>
+    </div>
+  );
+}
 
-      <div className="mt-5">
-        <div className="flex justify-between items-center min-h-12">
-          <h2 className="text-base font-semibold">{fill(t.yourIngredients, { count: chosen.length })}</h2>
-          {chosen.length > 0 && <button type="button" onClick={() => setChosen([])} className="text-sm text-brand font-medium min-h-12 px-2">{t.clearAll}</button>}
+/** `main` is the page in the navigation dock. Without it, the page is opened from a country and has a back button. */
+export function AiView({ country: first, main }: { country?: string; main?: boolean }) {
+  const { t, lang, pantry, aiItems, setAiItems, drafts, addDraft, push, openRecipe, showToast } = useApp();
+  const [countryId, setCountryId] = useState(first ?? 'MY');
+  const [servings, setServings] = useState(2);
+  const [minutes, setMinutes] = useState<(typeof TIME_CHOICES)[number]>(30);
+  const [state, setState] = useState<State>({ kind: 'form' });
+  const [choosing, setChoosing] = useState(false);
+  const cancel = useRef<AbortController | null>(null);
+  const country = countryOf(countryId);
+  useEffect(() => () => cancel.current?.abort(), []);
+
+  const names = aiItems.map((i) => pantryName(i, lang));
+  const has = (id: string) => aiItems.some((i) => i.id === id);
+  const add = (list: Named[]) => {
+    const fresh = list.filter((i) => !has(i.id));
+    if (!fresh.length) return showToast(t.alreadyListed);
+    haptic('tick');
+    setAiItems((now) => [...now, ...fresh.map(({ id, name, names }) => ({ id, name, names }))]);
+  };
+  const home = pantry.items.filter((i) => !has(i.id));
+  // The usual ingredients of the chosen country, as listed ingredients, so their names follow the language.
+  const quick = useMemo(() => country.pantry.en.map((en, n): Named => {
+    const known = INGREDIENTS.find((i) => i.words.includes(en.toLowerCase()));
+    return known ? { id: known.id } : { id: `own:${en.toLowerCase().replace(/[^a-z0-9]/g, '')}`, names: { ms: country.pantry.ms[n], en } };
+  }).filter((i, n, all) => all.findIndex((x) => x.id === i.id) === n), [country]);
+  const { text, left } = requestText(names, servings, minutes, lang);
+  const last = [...drafts.values()].pop();
+
+  const generate = useStable(async () => {
+    if (!aiItems.length || state.kind === 'busy') return;
+    haptic('select');
+    const mine = (cancel.current = new AbortController());
+    setState({ kind: 'busy', since: Date.now() });
+    try {
+      const recipe = await generateRecipe(text, country.name[lang], lang, mine.signal);
+      const id = `ai-${Date.now()}`;
+      addDraft({
+        id, servings, lang,
+        title: recipe.title,
+        description: fill(t.aiSavedAbout, { country: country.name[lang], count: servings }),
+        cuisineType: AI_CATEGORY,
+        country: country.name[lang],
+        category: AI_CATEGORY,
+        prepTime: recipe.cooking_time,
+        difficulty: recipe.difficulty,
+        ingredients: recipe.ingredients,
+        instructions: recipe.steps,
+      });
+      haptic('success');
+      setState({ kind: 'form' });
+      push({ kind: 'recipe', id });
+    } catch (error: any) {
+      if (mine.signal.aborted) return;
+      haptic('reject');
+      setState({ kind: 'error', message: error.message });
+    }
+  });
+  const stop = () => {
+    cancel.current?.abort();
+    haptic('tick');
+    setState({ kind: 'form' });
+    showToast(t.aiCancelled);
+  };
+
+  const page = { heading: t.whatCanICook, title: main ? undefined : t.tabAi };
+  if (state.kind === 'busy') return <Page {...page} narrow><Waiting since={state.since} country={country.name[lang]} onCancel={stop} /></Page>;
+  if (state.kind === 'error') {
+    return (
+      <Page {...page} narrow>
+        <div role="alert" className="py-14 px-3 text-center animate-rise">
+          <span className="w-24 h-24 mx-auto rounded-full bg-warn-soft text-warn flex items-center justify-center"><CircleAlert className="w-11 h-11" strokeWidth={1.5} aria-hidden /></span>
+          <h2 className="mt-5 text-2xl font-extrabold tracking-[-0.03em]">{t.aiErrorTitle}</h2>
+          <p className="mt-2 text-base leading-relaxed">{state.message}</p>
+          <p className="mt-1 text-sm text-muted">{t.aiErrorKept}</p>
+          <div className="mt-7 max-w-xs mx-auto space-y-2.5">
+            <button type="button" onClick={() => void generate()} className={`${btnPrimary} w-full`}><RefreshCw className="w-5 h-5" aria-hidden /> {t.retry}</button>
+            <button type="button" onClick={() => setState({ kind: 'form' })} className={`${btnSoft} w-full`}>{t.changeIngredients}</button>
+          </div>
         </div>
-        {chosen.length === 0 ? <p className="text-sm text-muted">{t.noIngredientsYet}</p> : (
-          <ul className="flex flex-wrap gap-2">
-            {chosen.map((item) => (
-              <li key={item} className="bg-sage text-brand-dark pl-4 rounded-xl text-sm font-medium flex items-center">
-                {item}
-                <button type="button" onClick={() => setChosen(chosen.filter((x) => x !== item))} aria-label={fill(t.removeIngredient, { name: item })} className="w-11 h-12 flex items-center justify-center"><X className="h-4 w-4" aria-hidden /></button>
+      </Page>
+    );
+  }
+
+  const row = POPULAR.includes(countryId) ? POPULAR : [countryId, ...POPULAR];
+  return (
+    <Page {...page} narrow>
+      <PageTitle title={t.whatCanICook} sub={t.aiIntro} />
+      <div className="mt-3 bg-brand text-white rounded-3xl p-3.5 pl-5 flex items-center gap-3">
+        <span className="text-4xl font-extrabold tracking-tight tabular-nums">{pantry.items.length}</span>
+        <span className="flex-1 min-w-0 text-sm leading-tight">{t.inYourPantry}</span>
+        {home.length > 0 && <button type="button" onClick={() => add(home)} className={`${btnSoft} px-4! text-sm! shrink-0`}>{t.usePantry}</button>}
+        {!pantry.items.length && <button type="button" onClick={() => push({ kind: 'add', to: 'pantry' })} className={`${btnSoft} px-4! text-sm! shrink-0`}>{t.addIngredients}</button>}
+      </div>
+
+      {last && (
+        <button type="button" onClick={() => openRecipe(last.id)} className={`${card} mt-3 w-full p-3 flex items-center gap-3 text-left`}>
+          <span className="w-10 h-10 shrink-0 rounded-2xl bg-sage text-brand flex items-center justify-center"><Sparkles className="w-5 h-5" aria-hidden /></span>
+          <span className="flex-1 min-w-0"><span className="block text-[13px] text-muted">{t.lastAiRecipe}</span><span className="block font-bold truncate">{last.title}</span></span>
+          <ChevronRight className="w-5 h-5 text-muted shrink-0" aria-hidden />
+        </button>
+      )}
+
+      <section className="mt-5">
+        <div className="flex items-center justify-between min-h-11 mb-1">
+          <h2 className="text-[1.3rem] font-bold tracking-[-0.02em]">{fill(t.yourIngredients, { count: aiItems.length })}</h2>
+          {aiItems.length > 0 && <button type="button" onClick={() => { const before = aiItems; setAiItems(() => []); showToast(t.listCleared, 'success', { label: t.undo, run: () => setAiItems(() => before) }); }} className="text-sm text-brand font-semibold min-h-11 px-1">{t.clearAll}</button>}
+        </div>
+        <IngredientBar to="ai" items={aiItems} onAdd={add} onList={() => push({ kind: 'add', to: 'ai' })} />
+        {aiItems.length === 0 ? <p className="mt-3 text-sm text-muted">{t.noIngredientsYet}</p> : (
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {aiItems.map((i) => (
+              <li key={i.id} className="animate-chip max-w-full">
+                <button type="button" onClick={() => { haptic('tick'); setAiItems((now) => now.filter((x) => x.id !== i.id)); }} aria-label={fill(t.removeIngredient, { name: pantryName(i, lang) })} className="min-h-11 max-w-full bg-sage text-brand-dark pl-4 pr-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2"><span className="truncate">{pantryName(i, lang)}</span> <X className="h-4 w-4 shrink-0" aria-hidden /></button>
               </li>
             ))}
           </ul>
         )}
-      </div>
+        {left > 0 && <p role="status" className="mt-2 text-sm text-warn">{fill(t.aiTooMany, { count: aiItems.length - left })}</p>}
+      </section>
 
-      <div className="mt-5 pt-5 border-t border-line space-y-4">
-        <label className="block text-[15px] font-semibold">
-          <span className="block mb-2">{t.countryStyle}</span>
-          <select value={country.id} onChange={(e) => setCountryId(e.target.value)} className="w-full h-12 bg-surface border border-line rounded-xl px-3 text-base font-normal">
-            {COUNTRIES.map((c) => <option key={c.id} value={c.id}>{c.name[lang]}</option>)}
-          </select>
-        </label>
-        <div>
-          <p className="text-sm text-muted mb-2">{fill(t.recommendedIngredients, { country: name })} {t.tapToAdd}</p>
-          <div className="flex flex-wrap gap-2">
-            {country.pantry[lang].filter((item) => !chosen.includes(item)).map((item) => (
-              <button key={item} type="button" onClick={() => setChosen([...chosen, item])} className="min-h-12 text-sm px-3.5 rounded-xl border border-line bg-white flex items-center gap-1.5"><Plus className="w-4 h-4" aria-hidden /> {item}</button>
-            ))}
-          </div>
+      <section className="mt-5">
+        <SectionTitle title={t.cuisineLabelAi} />
+        <div role="group" aria-label={t.cuisineLabelAi} className="rail gap-4 py-2 pl-5!">
+          {row.map((id) => <CountryCard key={id} small country={countryOf(id)} on={countryId === id} onClick={() => { haptic('select'); setCountryId(id); }} />)}
+          <OtherCard count={COUNTRIES.length - POPULAR.length} onClick={() => setChoosing(true)} />
         </div>
-      </div>
+        <p className="mt-2 mb-2 text-sm text-muted">{fill(t.recommendedIngredients, { country: country.name[lang] })} {t.tapToAdd}</p>
+        <div className="flex flex-wrap gap-2">
+          {quick.filter((i) => !has(i.id)).slice(0, 8).map((i) => <button key={i.id} type="button" onClick={() => add([i])} className="animate-chip min-h-11 text-sm font-semibold px-3.5 rounded-2xl border border-line bg-white inline-flex items-center gap-1.5"><Plus className="w-4 h-4 text-brand" aria-hidden /> {pantryName(i, lang)}</button>)}
+        </div>
+      </section>
 
-      <button type="button" onClick={generate} disabled={busy || (!text.trim() && !chosen.length)} className={`${btnPrimary} w-full mt-6`}>
-        <Sparkles className={`h-5 w-5 ${busy ? 'animate-pulse' : ''}`} aria-hidden /> {fill(busy ? t.generatingAI : t.generateAIBtn, { country: name })}
-      </button>
+      <div className="mt-5"><Stepper label={t.portions} value={servings} min={1} max={12} onChange={setServings} /></div>
+      <section className="mt-4">
+        <h2 className="text-base font-bold mb-2">{t.totalTime}</h2>
+        <div role="group" aria-label={t.totalTime} className="flex flex-wrap gap-2">{TIME_CHOICES.map((m) => <Chip key={m} on={minutes === m} onClick={() => setMinutes(m)}>{m ? fill(t.upToMinutes, { count: m }) : t.anyOption}</Chip>)}</div>
+      </section>
 
-      {result && (
-        <section ref={box} className="mt-6 pt-6 border-t border-line space-y-5" aria-live="polite">
-          <div>
-            <p className="text-sm font-medium text-brand">{t.generatedByAI}</p>
-            <h2 className="text-2xl font-bold tracking-tight mt-1 leading-tight">{result.recipe.title}</h2>
-            <p className="mt-2 text-sm text-muted flex flex-wrap gap-x-4 gap-y-1">
-              <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" aria-hidden /> {result.recipe.cooking_time}</span>
-              <span className="flex items-center gap-1.5"><ChartNoAxesColumnIncreasing className="w-4 h-4" aria-hidden /> {result.recipe.difficulty}</span>
-            </p>
-          </div>
-          <p className="flex gap-2 text-sm bg-surface border border-line rounded-xl p-3.5"><Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden /> {t.aiCaution}</p>
-          <div>
-            <h3 className="text-lg font-semibold">{t.ingredientsHeading}</h3>
-            <ul className="divide-y divide-line">{result.recipe.ingredients.map((x, i) => <li key={i} className="py-2.5 text-[15px]">{x}</li>)}</ul>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold">{t.stepsHeading}</h3>
-            <ol className="divide-y divide-line">{result.recipe.steps.map((x, i) => <li key={i} className="flex gap-3.5 py-3.5 text-base leading-relaxed"><span className="w-8 h-8 shrink-0 rounded-full bg-sage text-brand-dark font-semibold text-sm flex items-center justify-center">{i + 1}</span>{x}</li>)}</ol>
-          </div>
-          <button type="button" onClick={save} className={`${btnPrimary} w-full`}><Bookmark className="w-5 h-5" aria-hidden /> {t.saveToListBtn}</button>
-        </section>
-      )}
+      <button type="button" onClick={() => void generate()} disabled={!aiItems.length} className={`${btnPrimary} w-full mt-6 min-h-15! text-base!`}><Sparkles className="h-5 w-5" aria-hidden /> {t.generateRecipe}</button>
+      <p className="mt-2.5 text-center text-[13px] text-muted">{aiItems.length ? t.aiPrivacyNote : t.selectFirst}</p>
+      {choosing && <CountryPicker value={countryId} onPick={setCountryId} onClose={() => setChoosing(false)} />}
     </Page>
   );
 }

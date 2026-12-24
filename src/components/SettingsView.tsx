@@ -1,12 +1,13 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { Bell, BookOpen, Check, ChevronRight, Download, Globe, Image, Info, LogOut, LucideIcon, ShieldCheck } from 'lucide-react';
+import { Bell, BookOpen, Check, ChevronRight, Download, Globe, Image, Info, LogOut, LucideIcon, ShieldCheck, Vibrate } from 'lucide-react';
 import { useApp } from '../appContext';
 import { getCountry } from '../data/countries';
 import { getPreference, setPreference } from '../data/db';
 import { clearImageCache, IMAGE_LIMITS_MB, setImageLimitMb } from '../data/imageCache';
 import { AlertSettings, DEFAULT_ALERTS } from '../logic/alarm';
+import { hapticsOn, setHaptics } from '../native/haptics';
 import { megabytes, useStorage } from '../logic/useStorage';
 import { fill } from '../utils/translations';
 import { Confirm, Dialog } from './Dialog';
@@ -26,12 +27,13 @@ const Head = ({ Icon, title, sub }: { Icon: LucideIcon; title: string; sub: stri
 );
 const Text = ({ children }: { children: ReactNode }) => <p className="text-[15px] leading-relaxed">{children}</p>;
 
-export function SettingsView() {
+export function SettingsView({ start }: { start?: 'credits' }) {
   const { t, lang, setLang, user, isGuest, logout, recipes, push, showToast } = useApp();
   const { images, limitMb, recipeBytes, downloaded, refresh } = useStorage();
-  const [open, setOpen] = useState<'images' | 'alerts' | 'credits' | 'privacy' | 'about' | null>(null);
+  const [open, setOpen] = useState<'images' | 'alerts' | 'credits' | 'privacy' | 'about' | null>(start ?? null);
   const [alerts, setAlerts] = useState<AlertSettings>(DEFAULT_ALERTS);
   const [version, setVersion] = useState('');
+  const [touch, setTouch] = useState(hapticsOn());
 
   useEffect(() => {
     void getPreference('timerAlerts', DEFAULT_ALERTS).then(setAlerts, () => {});
@@ -65,7 +67,7 @@ export function SettingsView() {
     <Page title={t.settings} narrow>
       <h1 className="sr-only">{t.settings}</h1>
       <div className="space-y-3">
-        <section className="bg-sage rounded-2xl p-4">
+        <section className="bg-sage rounded-3xl p-4">
           <Head Icon={Globe} title={t.language} sub={t.languageSub} />
           <div className="grid grid-cols-2 gap-2 mt-3">
             {([['en', 'English (EN)'], ['ms', 'Bahasa Melayu (BM)']] as const).map(([id, name]) => (
@@ -95,6 +97,10 @@ export function SettingsView() {
         <section className={`${card} p-4`}>
           <h2 className="text-[15px] font-medium mb-2">{t.storageLimit}</h2>
           <div className="flex gap-2">{IMAGE_LIMITS_MB.map((mb) => <Chip key={mb} on={limitMb === mb} onClick={() => void attempt(() => setImageLimitMb(mb))}>{mb} MB</Chip>)}</div>
+        </section>
+        <section className={`${card} px-4 py-2 flex items-center gap-4`}>
+          <Vibrate className="w-6 h-6 text-brand shrink-0" aria-hidden />
+          <div className="flex-1 min-w-0"><Toggle label={t.touchFeedback} on={touch} onChange={(on) => { setTouch(on); void attempt(() => setHaptics(on)); }} /><p className="text-sm text-muted leading-snug pb-2">{t.touchFeedbackSub}</p></div>
         </section>
         <Row Icon={Bell} title={t.notifications} sub={t.notificationsSub} onClick={() => setOpen('alerts')} />
         <Row Icon={BookOpen} title={t.aboutHeading} sub={fill(t.creditsCount, { count: photos.length })} onClick={() => setOpen('credits')} />

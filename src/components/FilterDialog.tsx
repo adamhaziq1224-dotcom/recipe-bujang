@@ -16,7 +16,7 @@ interface Props {
   country?: string;
 }
 
-const box = 'w-full h-12 bg-surface border border-line rounded-xl px-3 text-base';
+const box = 'w-full h-12 bg-white border border-line rounded-2xl px-3 text-base';
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   <fieldset><legend className="font-semibold text-[15px] mb-2">{title}</legend><div className="flex flex-wrap gap-2">{children}</div></fieldset>
 );
