@@ -34,7 +34,7 @@ const ALLERGEN_WORDS = {
 };
 
 // Common words that show a line is in the wrong language. Dish names are not in these lists.
-const MALAY_ONLY = /\b(dan|dengan|yang|untuk|sehingga|masukkan|tumis|sudu|cawan|biji|ulas|secukup|dalam|hidangkan|panaskan|minit|garam|gula|telur|kacau|gaul|potong|dihiris|dicincang|bawang|atau|kemudian|selama|hingga|minyak|tepung)\b/i;
+const MALAY_ONLY = /\b(dan|dengan|yang|untuk|sehingga|masukkan|tumis|sudu|cawan|biji|ulas|secukup|dalam|hidangkan|panaskan|minit|garam(?! masala)|gula|telur|kacau|gaul|potong|dihiris|dicincang|bawang|atau|kemudian|selama|hingga|minyak|tepung)\b/i;
 const ENGLISH_ONLY = /\b(the|and|with|until|minutes|cups?|tbsp|tsp|tablespoons?|teaspoons?|add|stir|heat|cook|serve|chopped|sliced|water|salt|sugar|into|from|boil|garlic|onions?|chicken|beef|flour|oil)\b/i;
 
 const problems = [];
