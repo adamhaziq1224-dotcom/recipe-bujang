@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Archive, ChevronRight, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { Archive, Check, ChevronRight, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { useApp } from '../appContext';
 import { plain } from '../logic/filters';
 import { getIngredient } from '../logic/ingredients';
@@ -18,9 +18,9 @@ function EditItem({ item, onClose }: { item: PantryItem; onClose: () => void }) 
   const [unit, setUnit] = useState(item.unit);
   // usePantry already shows a message when saving fails.
   const save = () => pantry.put([{ ...item, amount: readAmount(amount), unit }]).then(onClose, () => {});
-  const remove = () => pantry.remove(item.id).then(() => {
+  const remove = () => pantry.remove([item.id]).then(() => {
     onClose();
-    showToast(fill(t.itemRemoved, { name }), 'success', { label: t.undo, run: () => void pantry.restore(item) });
+    showToast(fill(t.itemRemoved, { name }), 'success', { label: t.undo, run: () => void pantry.restore([item]) });
   }, () => {});
   return (
     <Dialog title={name} closeLabel={t.close} onClose={onClose}>
@@ -36,9 +36,20 @@ function EditItem({ item, onClose }: { item: PantryItem; onClose: () => void }) 
 const SHOWN = 5;
 
 export function MyPantryView() {
-  const { t, lang, pantry, recipes, matchOf, push, goTab } = useApp();
+  const { t, lang, pantry, recipes, matchOf, push, goTab, showToast } = useApp();
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<PantryItem | null>(null);
+  /** Ids ticked for removal, or null when the cards open the amount window as usual. */
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const toggle = (id: string) => setPicked((now) => now && (now.includes(id) ? now.filter((i) => i !== id) : [...now, id]));
+  const removePicked = () => {
+    const gone = pantry.items.filter((i) => picked?.includes(i.id));
+    pantry.remove(gone.map((i) => i.id)).then(() => {
+      setPicked(null);
+      const text = gone.length === 1 ? fill(t.itemRemoved, { name: pantryName(gone[0], lang) }) : fill(t.itemsRemoved, { count: gone.length });
+      showToast(text, 'success', { label: t.undo, run: () => void pantry.restore(gone) });
+    }, () => {});
+  };
 
   const q = plain(search.trim());
   const shown = pantry.items.filter((i) => {
@@ -76,25 +87,41 @@ export function MyPantryView() {
                 <h2 className="text-lg font-semibold">{t.myIngredients}</h2>
                 <p className="text-sm text-brand-dark">{fill(t.itemsCount, { count: pantry.items.length })}</p>
               </div>
+              {picked && <p role="status" className="text-sm px-0.5 pb-3">{t.pickToRemove}</p>}
               {shown.length === 0 && <p role="status" className="text-sm pb-3">{t.noPantryMatch}</p>}
               <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(9rem,100%),1fr))] gap-2">
                 {shown.map((item) => {
                   const name = pantryName(item, lang);
+                  const ticked = !!picked?.includes(item.id);
                   return (
                     <li key={item.id}>
-                      <button type="button" onClick={() => setEditing(item)} aria-label={fill(t.editItem, { name })} className="w-full h-full min-h-16 bg-white rounded-xl pl-3 pr-2 py-2 flex items-center gap-2.5 text-left">
+                      <button type="button" onClick={() => (picked ? toggle(item.id) : setEditing(item))} aria-label={picked ? fill(t.removeIngredient, { name }) : fill(t.editItem, { name })} aria-pressed={picked ? ticked : undefined} className={`w-full h-full min-h-16 bg-white rounded-xl pl-3 pr-2 py-2 flex items-center gap-2.5 text-left ${ticked ? 'ring-2 ring-danger' : ''}`}>
                         <span className="text-brand"><IngredientIcon id={item.id} /></span>
                         <span className="flex-1 min-w-0">
                           <span className="block text-[15px] font-semibold leading-snug break-words">{name}</span>
                           <span className="block text-[13px] text-muted">{item.amount === null ? t.noAmount : `${item.amount} ${t.unit[item.unit]}`}</span>
                         </span>
-                        <Pencil className="w-4 h-4 text-muted shrink-0" aria-hidden />
+                        {picked
+                          ? <span className={`w-4 h-4 shrink-0 rounded border flex items-center justify-center ${ticked ? 'bg-danger border-danger text-white' : 'border-muted'}`}>{ticked && <Check className="w-3 h-3" aria-hidden />}</span>
+                          : <Pencil className="w-4 h-4 text-muted shrink-0" aria-hidden />}
                       </button>
                     </li>
                   );
                 })}
               </ul>
-              <button type="button" onClick={() => push({ kind: 'add' })} className={`${btnPrimary} w-full mt-3`}><Plus className="w-5 h-5" aria-hidden /> {t.addIngredient}</button>
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-2 mt-3">
+                {picked ? (
+                  <>
+                    <button type="button" onClick={() => setPicked(null)} className={`${btn} bg-white border border-line`}>{t.cancel}</button>
+                    <button type="button" disabled={!picked.length} onClick={removePicked} className={`${btn} bg-danger text-white disabled:opacity-50`}><Trash2 className="w-5 h-5" aria-hidden /> {picked.length ? fill(t.removePicked, { count: picked.length }) : t.deleteBtn}</button>
+                  </>
+                ) : (
+                  <>
+                    <button type="button" onClick={() => push({ kind: 'add' })} className={`${btnPrimary} px-2!`}><Plus className="w-5 h-5 shrink-0" aria-hidden /> {t.addIngredient}</button>
+                    <button type="button" onClick={() => setPicked([])} className={`${btn} px-2! bg-white text-danger border border-line`}><Trash2 className="w-5 h-5 shrink-0" aria-hidden /> {t.removeItems}</button>
+                  </>
+                )}
+              </div>
             </section>
           </div>
           <section className="mt-6 lg:mt-4">

@@ -32,9 +32,9 @@ export interface Pantry {
   has: (id: string) => boolean;
   /** Adds new items, and replaces the amount of items that are already there. */
   put: (items: PantryItem[]) => Promise<void>;
-  remove: (id: string) => Promise<void>;
-  /** Puts back an item that was just removed. */
-  restore: (item: PantryItem) => Promise<void>;
+  remove: (ids: string[]) => Promise<void>;
+  /** Puts back items that were just removed. */
+  restore: (items: PantryItem[]) => Promise<void>;
 }
 
 export function usePantry(onError: () => void): Pantry {
@@ -68,9 +68,9 @@ export function usePantry(onError: () => void): Pantry {
         const changed = new Map(incoming.map((i) => [i.id, i]));
         return save([...items.map((i) => changed.get(i.id) ?? i), ...[...changed.values()].filter((i) => !ids.has(i.id))]);
       },
-      remove: (id) => save(items.filter((i) => i.id !== id)),
+      remove: (gone) => save(items.filter((i) => !gone.includes(i.id))),
       // Runs from a message shown earlier, so it reads the newest list.
-      restore: (item) => (latest.current.some((i) => i.id === item.id) ? Promise.resolve() : save([...latest.current, item])),
+      restore: (removed) => save([...latest.current, ...removed.filter((r) => !latest.current.some((i) => i.id === r.id))]),
     };
   }, [items, ready, save]);
 }
