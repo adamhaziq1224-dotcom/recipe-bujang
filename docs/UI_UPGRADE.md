@@ -1,6 +1,7 @@
 # Interface upgrade: summary, 24 December 2026
 
-Branch `ui-interaction`, cut from `recipe-upgrade` at 08f70d5. Recipes, photos, the server and the app id are unchanged.
+Branch `ui-interaction`, cut from `recipe-upgrade` at 08f70d5 and brought up to date with ef16b49 (89 more photos, leaf icon).
+The server and the app id are unchanged.
 
 RASA is a React app inside an Android shell (Capacitor). Jetpack Compose would need a full rewrite, which the brief
 rules out, so the same behaviour is built with web animation, touch gestures and a small Android plugin for touch feedback.
