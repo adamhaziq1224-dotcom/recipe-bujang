@@ -136,15 +136,15 @@ export function ExploreView(props: BrowseProps) {
   );
 }
 
-function CountryCard({ country, count, lang, onOpen, large }: { country: Country; count: number; lang: Language; onOpen: () => void; large?: boolean }) {
+function CountryCard({ country, recipes, lang, onOpen, large }: { country: Country; recipes: StoredRecipe[]; lang: Language; onOpen: () => void; large?: boolean }) {
   const t = TRANSLATIONS[lang];
   return (
     <button type="button" onClick={onOpen} className={`text-left rounded-3xl border cursor-pointer flex gap-4 items-center ${large ? 'bg-[#5a5a40] text-white border-[#5a5a40] p-7 w-full' : 'bg-white text-[#3a3a2a] border-[#e5e5df] p-4 hover:border-[#5a5a40]'}`}>
       <span className={large ? 'text-6xl' : 'text-4xl'} aria-hidden>{country.flag}</span>
       <span className="min-w-0">
         <span className={`block font-bold ${large ? 'text-2xl font-serif italic' : 'text-base'}`}>{country.name[lang]}</span>
-        <span className={`block text-sm ${large ? 'text-white/90' : 'text-[#5c5c4e]'}`}>{fill(t.showingRecipes, { count })}</span>
-        <span className={`block text-xs mt-0.5 ${large ? 'text-white/90' : 'text-[#6e6e62]'}`}>{country.famous}</span>
+        <span className={`block text-sm ${large ? 'text-white/90' : 'text-[#5c5c4e]'}`}>{fill(t.showingRecipes, { count: recipes.length })}</span>
+        <span className={`block text-xs mt-0.5 ${large ? 'text-white/90' : 'text-[#6e6e62]'}`}>{recipes.slice(0, 2).map((r) => r.name[lang].replace(/\s*\(.*?\)/g, '')).join(', ')}</span>
       </span>
     </button>
   );
@@ -158,13 +158,13 @@ export function CountryView({ onOpenAIGenerator, onRecipesChanged, ...props }: B
   const [search, setSearch] = useState('');
   useAndroidBack(!!selected, () => setSelected(null));
 
-  const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    recipes.forEach((r) => map.set(r.country, (map.get(r.country) ?? 0) + 1));
+  const byCountry = useMemo(() => {
+    const map = new Map<string, StoredRecipe[]>();
+    recipes.forEach((r) => map.set(r.country, [...(map.get(r.country) ?? []), r]));
     return map;
   }, [recipes]);
   const country = selected ? getCountry(selected) : undefined;
-  const inCountry = useMemo(() => recipes.filter((r) => r.country === selected), [recipes, selected]);
+  const inCountry = (selected && byCountry.get(selected)) || [];
 
   if (country) {
     return (
@@ -190,7 +190,7 @@ export function CountryView({ onOpenAIGenerator, onRecipesChanged, ...props }: B
   }
 
   const q = plain(search.trim());
-  const listed = COUNTRIES.filter((c) => counts.has(c.id) && (!q || plain(`${c.name.ms} ${c.name.en} ${c.famous}`).includes(q)));
+  const listed = COUNTRIES.filter((c) => byCountry.has(c.id) && (!q || plain([c.name.ms, c.name.en, ...byCountry.get(c.id)!.flatMap((r) => [r.name.ms, r.name.en])].join(' ')).includes(q)));
   const main = listed.filter((c) => c.rank === 0);
   const popular = listed.filter((c) => c.rank > 0 && c.rank < 99);
   const others = listed.filter((c) => c.rank === 99).sort((a, b) => a.name[lang].localeCompare(b.name[lang]));
@@ -199,7 +199,7 @@ export function CountryView({ onOpenAIGenerator, onRecipesChanged, ...props }: B
       <section className="space-y-3">
         <h3 className="text-lg font-bold text-[#3a3a2a]">{title}</h3>
         <div className={large ? '' : 'grid sm:grid-cols-2 lg:grid-cols-3 gap-3'}>
-          {list.map((c) => <CountryCard key={c.id} country={c} count={counts.get(c.id) ?? 0} lang={lang} large={large} onOpen={() => setSelected(c.id)} />)}
+          {list.map((c) => <CountryCard key={c.id} country={c} recipes={byCountry.get(c.id) ?? []} lang={lang} large={large} onOpen={() => setSelected(c.id)} />)}
         </div>
       </section>
     );

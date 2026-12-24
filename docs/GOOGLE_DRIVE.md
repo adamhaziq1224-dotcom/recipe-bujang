@@ -1,0 +1,52 @@
+# "Load More Recipes" and Google Drive
+
+```text
+App  ->  our server (Render)  ->  Google Drive
+```
+
+The app never contacts Drive. The server reads files that are shared as "Anyone with the link: Viewer", so no
+password, key or token exists in the app or on the server.
+
+## Folders in Drive
+
+```text
+PantryPintar/
+  manifest.json            list of files, versions and checksums
+  datasets/
+    malaysia/recipes_001.json
+    japan/recipes_001.json
+    south_korea/  china/  thailand/  india/  italy/  united_states/
+    other_countries/<country code>/recipes_001.json
+  dataset_versions/        one copy of the manifest for each release
+```
+
+`images/` is not used: photos of extra recipes load from Wikimedia Commons, with credit, and are kept on the phone.
+
+## Publish more recipes
+
+1. Add them to `recipes/extra/` (same format as the built-in ones).
+2. `npm run datasets`. The files appear in `drive-upload/PantryPintar/`.
+3. Upload the changed dataset files. To replace an existing file, right-click it in Drive and choose
+   **File information > Manage versions > Upload new version**, so its link stays the same.
+4. Put each file's Drive id and checksum in `recipes/drive.json`, and run `npm run datasets` again.
+   The id is the long code in the file's link.
+5. Upload `manifest.json` last, also with **Manage versions**. The app sees it within 10 minutes.
+
+## First-time setup
+
+1. Share the `PantryPintar` folder: **Share > General access > Anyone with the link > Viewer**.
+   Everyone with a link can then read those recipe files. Keep nothing private in that folder.
+2. Put the id of `manifest.json` in `recipes/drive.json` as `manifestId`, or set `DRIVE_MANIFEST_ID` on Render.
+3. Deploy the server.
+
+## If it stops working
+
+| Message in the app | Usual cause |
+|---|---|
+| "The download failed" | The server is still waking up, or Drive is refusing. Try again after a minute. |
+| "The recipe file was damaged" | A dataset was changed without updating the manifest. Repeat steps 2 to 5. |
+| "You already have every recipe" | There is nothing newer for that country. |
+
+The server log says `not shared by link` when the folder sharing was turned off.
+
+To test without Drive: set `LOCAL_DATASETS=drive-upload/PantryPintar` and run `npm run dev`.

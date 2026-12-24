@@ -110,13 +110,26 @@ async function readDriveFile(id: string): Promise<Buffer> {
   return data;
 }
 
+/** For testing on this PC: LOCAL_DATASETS=drive-upload/PantryPintar reads the packaged files instead of Drive. */
+const LOCAL_DATASETS = process.env.NODE_ENV === 'production' ? '' : process.env.LOCAL_DATASETS || '';
+
+function readLocalDataset(sha256: string): Buffer {
+  const files = fs.readdirSync(path.join(LOCAL_DATASETS, 'datasets'), { recursive: true, encoding: 'utf8' });
+  for (const name of files.filter((n) => n.endsWith('.json'))) {
+    const data = fs.readFileSync(path.join(LOCAL_DATASETS, 'datasets', name));
+    if (crypto.createHash('sha256').update(data).digest('hex') === sha256) return data;
+  }
+  throw new Error('Local dataset not found');
+}
+
 let manifestCopy: { data: DriveManifest; readAt: number } | null = null;
 const datasetCopies = new Map<string, Buffer>();
 
 async function readManifest(): Promise<DriveManifest> {
   if (manifestCopy && Date.now() - manifestCopy.readAt < MANIFEST_MS) return manifestCopy.data;
   try {
-    const data: DriveManifest = JSON.parse((await readDriveFile(manifestDriveId())).toString('utf8'));
+    const raw = LOCAL_DATASETS ? fs.readFileSync(path.join(LOCAL_DATASETS, 'manifest.json')) : await readDriveFile(manifestDriveId());
+    const data: DriveManifest = JSON.parse(raw.toString('utf8'));
     if (!data.countries || typeof data.format !== 'number') throw new Error('Manifest has the wrong shape');
     manifestCopy = { data, readAt: Date.now() };
     return data;
@@ -153,7 +166,7 @@ function addDatasetRoutes(app: express.Express) {
       }
       let data = datasetCopies.get(entry.sha256);
       if (!data) {
-        data = await readDriveFile(entry.driveId);
+        data = LOCAL_DATASETS ? readLocalDataset(entry.sha256) : await readDriveFile(entry.driveId);
         if (crypto.createHash('sha256').update(data).digest('hex') !== entry.sha256) throw new Error(`${country}/${file} does not match the manifest`);
         if (datasetCopies.size >= 40) datasetCopies.delete(datasetCopies.keys().next().value!);
         datasetCopies.set(entry.sha256, data);

@@ -5,6 +5,7 @@
 // Format of one recipe (every text line is "Malay || English"):
 //   = XX      country code, for files with several countries
 //   @ slug | name ms | name en | cuisine | category | origin ms | origin en | servings | prep min | cook min | difficulty | contains | Wikipedia title
+//   The last part can be "wikibooks:Page name" for a recipe adapted from the Wikibooks Cookbook.
 //   > about ms || about en
 //   - ingredient ms || ingredient en
 //   + step ms || step en
@@ -37,6 +38,8 @@ const ALLERGEN_WORDS = {
 // Common words that show a line is in the wrong language. Dish names are not in these lists.
 const MALAY_ONLY = /\b(dan|dengan|yang|untuk|sehingga|masukkan|tumis|sudu|cawan|biji|ulas|secukup|dalam|hidangkan|panaskan|minit|garam(?! masala)|gula|telur|kacau|gaul|potong|dihiris|dicincang|bawang|atau|kemudian|selama|hingga|minyak|tepung)\b/i;
 const ENGLISH_ONLY = /\b(the|and|with|until|minutes|cups?|tbsp|tsp|tablespoons?|teaspoons?|add|stir|heat|cook|serve|chopped|sliced|water|salt|sugar|into|from|boil|garlic|onions?|chicken|beef|flour|oil)\b/i;
+
+const link = (host, title) => `https://${host}/wiki/${encodeURIComponent(title.replaceAll(' ', '_')).replaceAll('%3A', ':')}`;
 
 const problems = [];
 const fail = (where, message) => problems.push(`${where}: ${message}`);
@@ -74,13 +77,12 @@ function parseFile(file, country) {
         about: { ms: '', en: '' },
         ingredients: { ms: [], en: [] },
         steps: { ms: [], en: [] },
-        source: {
-          type: 'original',
-          reference: wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(wiki.replaceAll(' ', '_'))}` : null,
-        },
+        source: wiki.startsWith('wikibooks:')
+          ? { type: 'wikibooks', reference: link('en.wikibooks.org', `Cookbook:${wiki.slice(10)}`), licence: 'CC BY-SA 4.0' }
+          : { type: 'original', reference: wiki ? link('en.wikipedia.org', wiki) : null },
       };
       Object.defineProperty(r, 'where', { value: where });
-      Object.defineProperty(r, 'wiki', { value: wiki });
+      Object.defineProperty(r, 'wiki', { value: wiki.startsWith('wikibooks:') ? '' : wiki });
       recipes.push(r);
       return;
     }
@@ -107,7 +109,7 @@ function checkRecipe(r) {
   if (!r.name.ms || !r.name.en || !r.about.ms || !r.about.en) fail(w, 'name or description missing');
   if (!r.origin.ms || !r.origin.en) fail(w, 'origin missing');
   if (!(r.servings > 0) || !(r.prepMin >= 0) || !(r.cookMin >= 0)) fail(w, 'bad servings or time');
-  if (r.ingredients.en.length < 4) fail(w, `only ${r.ingredients.en.length} ingredients`);
+  if (r.ingredients.en.length < (r.source.type === 'wikibooks' ? 3 : 4)) fail(w, `only ${r.ingredients.en.length} ingredients`);
   if (r.steps.en.length < 4) fail(w, `only ${r.steps.en.length} steps`);
   for (const c of r.contains) if (!CONTAINS.includes(c)) fail(w, `unknown allergen "${c}"`);
   const text = r.ingredients.en.join('\n');

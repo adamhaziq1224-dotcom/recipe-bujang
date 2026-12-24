@@ -1,0 +1,529 @@
+# Extra recipes for "Load More", adapted and translated from the Wikibooks Cookbook (CC BY-SA 4.0).
+
+= MY
+
+@ roti-jala | Roti Jala | Roti Jala (Lacy Pancakes) | malay | bread | Seluruh Malaysia | Nationwide | 6 | 10 | 25 | easy | egg,gluten | wikibooks:Roti Jala (Malaysian Lacy Pancakes)
+> Lempeng nipis berjala yang dimakan dengan kari. || Thin, lacy pancakes eaten with curry.
+- 4 cawan tepung gandum || 4 cups wheat flour
+- 3 cawan air || 3 cups water
+- 2 biji telur || 2 eggs
+- 2 sudu teh garam || 2 tsp salt
+- 2 sudu besar minyak untuk kuali || 2 tbsp oil for the pan
++ Kisar tepung, air, telur dan garam sekadar sebati supaya tidak terlalu berbuih. || Blend the flour, water, eggs and salt just until combined so it does not foam too much.
++ Rehatkan adunan 30 minit dan isi ke dalam botol bermuncung halus. || Rest the batter for 30 minutes and fill a bottle with a fine nozzle.
++ Panaskan kuali leper dan sapu sedikit minyak. || Heat a flat pan and wipe with a little oil.
++ Lorekkan adunan membulat supaya menjadi corak jala. || Drizzle the batter in swirls to make a lace pattern.
++ Masak hingga kering tanpa keperangan, angkat dan lipat. Ulang hingga adunan habis. || Cook until dry but not browned, lift out and fold. Repeat until the batter is used up.
+
+@ kek-batik | Kek Batik | Kek Batik (No-Bake Biscuit Cake) | traditional-dessert | dessert | Seluruh Malaysia | Nationwide | 12 | 15 | 15 | easy | egg,milk,gluten | wikibooks:Kek Batik (Malaysian Tiffin)
+> Kek coklat tanpa bakar dengan biskut Marie. || A no-bake chocolate cake with Marie biscuits.
+- 250 g mentega, dipotong || 250 g butter, cut up
+- 1 cawan serbuk coklat bermalt || 1 cup malted chocolate powder
+- 1 cawan serbuk koko || 1 cup cocoa powder
+- 1 cawan susu pekat manis || 1 cup sweetened condensed milk
+- 3 biji telur || 3 eggs
+- 1 cawan air || 1 cup water
+- 400 g biskut Marie (gandum), dipatahkan || 400 g Marie biscuits (wheat), broken up
+- 1 cawan emping bijirin || 1 cup cereal flakes
++ Cairkan mentega dengan api perlahan. Pukul masuk serbuk coklat, koko dan susu pekat. || Melt the butter over low heat. Whisk in the chocolate powder, cocoa and condensed milk.
++ Masukkan telur dan air. Kacau tanpa henti hingga pekat dan berwap panas, sekurang-kurangnya 71°C. || Add the eggs and water. Stir constantly until thick and steaming, at least 71°C.
++ Tutup api, dan gaul biskut serta emping hingga bersalut coklat. || Turn off the heat, and fold in the biscuits and cereal until coated.
++ Tekan ke dalam loyang berlapik dan ketuk supaya rata. || Press into a lined tin and tap to level.
++ Sejukkan sepenuhnya sebelum dihiris. || Cool completely before slicing.
+
+@ kuih-makmur | Kuih Makmur | Kuih Makmur (Peanut Biscuits) | traditional-dessert | dessert | Seluruh Malaysia | Nationwide | 12 | 25 | 18 | easy | peanut,milk,gluten | wikibooks:Kuih Makmur (Malaysian Peanut Cookies)
+> Biskut raya berinti kacang yang disalut gula halus. || Festive peanut-filled biscuits coated in fine sugar.
+- 125 g tepung gandum, diayak || 125 g wheat flour, sifted
+- 60 g minyak sapi atau mentega || 60 g ghee or butter
+- 55 g kacang tanah sangai, dikisar kasar || 55 g toasted peanuts, coarsely ground
+- 60 g gula aising || 60 g icing sugar
++ Uli tepung dan minyak sapi menjadi doh kasar. || Knead the flour and ghee into a rough dough.
++ Bahagikan menjadi bebola kecil, leperkan dan buat lekuk di tengah. || Divide into small balls, flatten and press a hollow in the middle.
++ Isi dengan 1 hingga 2 sudu teh kacang, tutup dan bentuk semula. || Fill with 1 to 2 teaspoons of peanuts, close and reshape.
++ Bakar pada suhu 180°C selama 15 hingga 20 minit hingga kering dan pucat keemasan. || Bake at 180°C for 15 to 20 minutes until dry and very pale gold.
++ Golek biskut panas dalam gula aising dengan berhati-hati dan sejukkan. || Carefully roll the hot biscuits in the icing sugar and let them cool.
+
+@ kuih-bakul | Kuih Bakul | Kuih Bakul (Caramelised Rice Cake) | malaysian-chinese | dessert | Seluruh Malaysia | Nationwide | 8 | 30 | 450 | medium | none | wikibooks:Kuih Bakul (Malaysian Sweet Browned Rice Cake)
+> Kek pulut manis Tahun Baru Cina yang dikukus lama hingga perang. || A sweet sticky rice cake for Chinese New Year, steamed for hours until brown.
+- 250 g tepung pulut, diayak || 250 g glutinous rice flour, sifted
+- 250 ml air || 250 ml water
+- 280 g gula || 280 g sugar
+- Daun pisang untuk alas || Banana leaves for lining
++ Alas 4 hingga 5 tin tahan panas 10 cm dengan daun pisang dan ikat. || Line 4 to 5 heatproof 10 cm tins with banana leaves and tie in place.
++ Campur air ke dalam tepung sedikit demi sedikit hingga licin. || Mix the water into the flour a little at a time until smooth.
++ Kacau masuk gula hingga larut dan rehatkan 15 minit. || Stir in the sugar until dissolved and rest for 15 minutes.
++ Tuang ke dalam tin dan kukus 7 hingga 8 jam. Tambah air mendidih apabila berkurang. || Pour into the tins and steam for 7 to 8 hours. Top up with boiling water as it runs low.
++ Kuih masak apabila berwarna perang. Sejukkan semalaman sebelum dikeluarkan. || The cakes are done when brown. Cool overnight before unmoulding.
+
+@ pulut-durian | Pulut Durian | Pulut Durian (Sticky Rice with Durian) | traditional-dessert | dessert | Seluruh Malaysia | Nationwide | 8 | 15 | 45 | easy | none | wikibooks:Pulut Durian (Durian with Sticky Rice)
+> Pulut kukus dengan kuah santan durian. || Steamed sticky rice with durian coconut sauce.
+- 1 kg beras pulut, direndam 4 jam || 1 kg glutinous rice, soaked for 4 hours
+- 1 biji durian, isinya sahaja || 1 durian, flesh only
+- 500 ml santan || 500 ml coconut milk
+- 300 g gula || 300 g sugar
+- 2 helai daun pandan || 2 pandan leaves
+- 1 secubit garam || 1 pinch salt
++ Kukus pulut dengan sedikit garam hingga masak, kira-kira 30 minit. || Steam the rice with a little salt until cooked, about 30 minutes.
++ Satukan isi durian, santan, gula, garam dan pandan di dalam periuk. || Combine the durian flesh, coconut milk, sugar, salt and pandan in a pot.
++ Reneh sambil dikacau hingga kuah pekat. || Simmer, stirring, until the sauce thickens.
++ Hidangkan kuah panas di atas pulut. || Serve the hot sauce over the rice.
+
+@ abuk-abuk | Abuk-abuk | Abuk-abuk (Steamed Sago Parcels) | traditional-dessert | dessert | Kelantan dan Terengganu | Kelantan and Terengganu | 8 | 25 | 20 | easy | none | wikibooks:Abuk-abuk (Sweet Steamed Sago Dumplings)
+> Sagu dan kelapa kukus dalam daun pisang dengan inti gula. || Sago and coconut steamed in banana leaf with a sugar centre.
+- 120 g sagu mutiara || 120 g sago pearls
+- 100 g gula || 100 g sugar
+- 60 g kelapa parut || 60 g grated coconut
+- 1/4 sudu teh garam || 1/4 tsp salt
+- 8 keping kecil daun pandan || 8 small pieces pandan leaf
+- 8 helai daun pisang, digulung menjadi kon || 8 banana leaves, rolled into cones
++ Bilas sagu di bawah air mengalir dan toskan. || Rinse the sago under running water and drain.
++ Gaul sagu dengan kelapa dan garam. || Mix the sago with the coconut and salt.
++ Isi separuh kon dengan sagu, letak sesudu gula dan tutup dengan sagu lagi. || Half fill each cone with sago, add a spoonful of sugar and cover with more sago.
++ Letak daun pandan di atas dan lipat daun pisang hingga tertutup. || Top with pandan and fold the banana leaf closed.
++ Kukus 15 hingga 20 minit dan sejukkan sebelum dibuka. || Steam for 15 to 20 minutes and cool before unwrapping.
+
+@ semur-serani | Semur Serani | Smore (Eurasian Beef Stew) | everyday | meat | Masyarakat Serani, Melaka | Eurasian community, Melaka | 4 | 40 | 75 | easy | gluten,soy | wikibooks:Smore (Eurasian Beef Stew)
+> Rebusan daging berlada dengan kentang dan lobak merah. || Peppery beef stew with potatoes and carrots.
+- 300 g betis lembu, dipotong || 300 g beef shank, cubed
+- 1/4 sudu teh soda bikarbonat || 1/4 tsp bicarbonate of soda
+- 2 sudu besar lada hitam kisar || 2 tbsp ground pepper
+- 1 sudu teh garam || 1 tsp salt
+- 1 sudu teh gula || 1 tsp sugar
+- 2 sudu besar cuka || 2 tbsp vinegar
+- 4 sudu besar kicap pekat || 4 tbsp dark soy sauce
+- 3 biji bawang besar || 3 onions
+- 5 ulas bawang putih || 5 cloves garlic
+- 1 ruas halia, dihiris halus || 1 thumb ginger, shredded
+- 1 batang kayu manis || 1 cinnamon stick
+- 100 g lobak merah, dihiris || 100 g carrots, sliced
+- 3 biji kentang, dibelah empat || 3 potatoes, quartered
+- 1 biji tomato, dibelah empat || 1 tomato, quartered
+- 2 sudu besar minyak || 2 tbsp oil
+- 420 ml air || 420 ml water
++ Perap daging dengan soda, lada, garam, gula, cuka dan kicap 30 minit. || Marinate the beef with the bicarbonate of soda, pepper, salt, sugar, vinegar and soy sauce for 30 minutes.
++ Kisar bawang besar dan bawang putih. Tumis dengan halia dan kayu manis hingga wangi. || Blend the onions and garlic. Fry in the oil with the ginger and cinnamon until fragrant.
++ Masukkan daging dan goreng hingga bertukar warna. || Add the beef and fry until it changes colour.
++ Tuang air dan reneh hingga empuk, kira-kira 50 minit. Tambah air jika perlu. || Pour in the water and simmer until tender, about 50 minutes. Add more water if needed.
++ Masukkan lobak merah 5 minit, kemudian kentang hingga lembut. Masukkan tomato pada saat akhir. || Add the carrots for 5 minutes, then the potatoes until soft. Add the tomato at the end.
+
+@ arisa | Arisa | Arisa (Johor Chicken and Oat Porridge) | malay | meat | Johor | Johor | 12 | 30 | 90 | medium | milk,gluten | wikibooks:Arisa (Malaysian Blended Chicken)
+> Hidangan istana Johor yang jarang ditemui, daripada ayam dan oat. || A rare dish of the Johor court made with chicken and oats.
+- 2 ekor ayam muda, jumlah 1.2 kg || 2 young chickens, 1.2 kg in total
+- 500 g oat (boleh mengandungi gandum) || 500 g oats (may contain wheat)
+- 4 biji bawang merah besar || 4 red onions
+- 15 ulas bawang putih || 15 cloves garlic
+- 10 cm halia || 10 cm ginger
+- 15 biji buah pelaga || 15 cardamom pods
+- 10 kuntum bunga cengkih || 10 cloves
+- 1 batang kayu manis || 1 cinnamon stick
+- 2 sudu besar lada putih || 2 tbsp white pepper
+- 340 g minyak sapi || 340 g ghee
+- 2 sudu teh garam || 2 tsp salt
++ Kisar halia dan bawang putih. Rebus ayam dalam 3 liter air dengan bahan kisar, bawang, rempah dan garam hingga masak. || Blend the ginger and garlic. Boil the chickens in 3 litres of water with the paste, onions, spices and salt until cooked.
++ Angkat ayam, buang tulang dan kisar isinya. Tapis air rebusan. || Remove the chickens, bone them and blend the meat. Strain the stock.
++ Didihkan semula air rebusan dengan ayam, oat dan lada putih. || Bring the stock back to a boil with the chicken, oats and white pepper.
++ Kacau tanpa henti hingga pekat dan masukkan separuh minyak sapi. || Stir constantly until thick and add half the ghee.
++ Tuang ke dalam bekas, buat lekuk di tengah, dan isi dengan bawang yang digoreng dalam baki minyak sapi. || Pour into a dish, make a hollow in the middle, and fill with onions fried in the remaining ghee.
+
+= JP
+
+@ agedashi-tofu | Tauhu Agedashi | Agedashi Tofu | japanese | snack | Seluruh Jepun | Nationwide | 2 | 20 | 10 | easy | fish,gluten,soy,alcohol | wikibooks:Agedashi Tofu
+> Tauhu goreng lembut dalam kuah dashi panas. || Soft fried tofu in hot dashi broth.
+- 170 g tauhu lembut || 170 g soft tofu
+- 4 sudu besar tepung kentang || 4 tbsp potato starch
+- 2 cawan minyak untuk menggoreng || 2 cups oil for frying
+- 1/2 cawan dashi || 1/2 cup dashi
+- 2 sudu besar kicap cair || 2 tbsp light soy sauce
+- 1 1/2 sudu besar mirin || 1 1/2 tbsp mirin
+- 1 batang daun bawang, dihiris || 1 spring onion, sliced
+- 1 sudu besar halia parut || 1 tbsp grated ginger
+- 1 sudu besar lobak putih parut || 1 tbsp grated white radish
++ Potong tauhu setebal 2.5 cm dan toskan di atas kertas dapur 10 hingga 15 minit. || Cut the tofu 2.5 cm thick and drain on kitchen paper for 10 to 15 minutes.
++ Didihkan dashi, kicap dan mirin, dan tutup api. || Bring the dashi, soy sauce and mirin to a boil, and turn off the heat.
++ Salut tauhu dengan tepung kentang dan tepuk lebihannya. || Coat the tofu in the potato starch and pat off the extra.
++ Goreng beberapa keping sahaja pada suhu 180°C hingga keemasan, balikkan sekali. || Fry a few pieces at a time at 180°C until golden, turning once.
++ Toskan, tuang sos, dan hias dengan daun bawang, halia serta lobak putih. || Drain, pour over the sauce, and top with the spring onion, ginger and radish.
+
+@ daigakuimo | Daigakuimo | Daigakuimo (Candied Sweet Potato) | japanese | dessert | Tokyo | Tokyo | 4 | 10 | 20 | easy | gluten,soy,sesame | wikibooks:Daigakuimo (Japanese Candied Sweet Potato)
+> Ubi keledek goreng bersalut gula dan bijan. || Fried sweet potato in a sticky glaze with sesame.
+- 500 g ubi keledek Jepun || 500 g Japanese sweet potatoes
+- 1/3 cawan gula || 1/3 cup sugar
+- 1 sudu teh kicap || 1 tsp soy sauce
+- 2 sudu besar air || 2 tbsp water
+- 1 sudu teh bijan || 1 tsp sesame seeds
+- 2 cawan minyak untuk menggoreng || 2 cups oil for frying
++ Potong ubi sebesar sesuap. || Cut the sweet potatoes into bite-sized pieces.
++ Goreng pada suhu 175°C hingga perang dan lembut di dalam. || Fry at 175°C until brown and soft inside.
++ Panaskan air, gula dan kicap dengan api perlahan hingga melekit. || Heat the water, sugar and soy sauce over low heat until sticky.
++ Tutup api dan gaul ubi dengan pantas. || Turn off the heat and quickly toss in the sweet potatoes.
++ Tabur bijan. || Sprinkle with the sesame seeds.
+
+@ nikujaga | Nikujaga | Nikujaga (Beef and Potato Stew) | japanese | meat | Seluruh Jepun | Nationwide | 3 | 15 | 30 | easy | gluten,soy,alcohol | wikibooks:Meat and Potatoes in Broth (Niku Jaga)
+> Rebusan daging dan kentang yang biasa dimasak di rumah. || A home-style stew of beef and potatoes.
+- 200 g daging lembu, dihiris || 200 g beef, sliced
+- 4 biji kentang kecil || 4 small potatoes
+- 1 biji bawang besar, dihiris || 1 onion, sliced
+- 1 1/2 cawan air || 1 1/2 cups water
+- 2 sudu besar mirin || 2 tbsp mirin
+- 3 sudu besar kicap || 3 tbsp soy sauce
+- 2 sudu besar gula || 2 tbsp sugar
+- 1 hiris halia || 1 slice ginger
+- 100 g mi shirataki || 100 g shirataki noodles
++ Potong kentang dan rendam dalam air sejuk. || Cut up the potatoes and soak in cold water.
++ Rebus mirin, kicap, gula, halia dan daging 2 hingga 3 minit. || Boil the mirin, soy sauce, sugar, ginger and beef for 2 to 3 minutes.
++ Angkat daging. Masukkan kentang, bawang dan air, dan didihkan. || Remove the beef. Add the potatoes, onion and water, and bring to a boil.
++ Reneh tanpa penutup hingga kuah tinggal sepertiga. || Simmer uncovered until the broth reduces to a third.
++ Masukkan daging dan shirataki, dan reneh 5 minit. || Return the beef, add the shirataki, and simmer for 5 minutes.
+
+@ naporitan | Spageti Naporitan | Naporitan Spaghetti | japanese | noodles | Yokohama | Yokohama | 2 | 10 | 15 | easy | milk,gluten | wikibooks:Spaghetti with Meat Sauce (Naporitan)
+> Spageti gaya Jepun dengan sos tomato dan sosej. || Japanese-style spaghetti with ketchup and sausage.
+- 200 g spageti || 200 g spaghetti
+- 1 biji lada benggala hijau, dihiris || 1 green bell pepper, sliced
+- 1/2 biji bawang besar, dihiris || 1/2 onion, sliced
+- 110 g sosej ayam, dihiris || 110 g chicken sausage, sliced
+- 1/3 cawan sos tomato || 1/3 cup tomato ketchup
+- 2 sudu teh mentega || 2 tsp butter
+- 2 sudu teh minyak || 2 tsp oil
+- 1/2 sudu teh garam || 1/2 tsp salt
++ Rebus spageti mengikut pek. || Boil the spaghetti as the packet says.
++ Tumis bawang, lada benggala dan sosej dalam minyak hingga lembut. Masukkan garam. || Fry the onion, pepper and sausage in the oil until soft. Add the salt.
++ Masukkan spageti yang ditoskan dan goreng bersama. || Add the drained spaghetti and fry together.
++ Masukkan sos tomato dan goreng 2 minit. || Add the ketchup and fry for 2 minutes.
++ Gaul mentega dan tutup api. || Mix in the butter and turn off the heat.
+
+@ teriyaki-salmon | Salmon Teriyaki | Teriyaki Salmon | japanese | seafood | Seluruh Jepun | Nationwide | 4 | 15 | 10 | easy | fish,gluten,soy,sesame | wikibooks:Teriyaki Salmon
+> Salmon bakar dalam perapan kicap, halia dan lemon. || Grilled salmon in a soy, ginger and lemon marinade.
+- 4 keping isi salmon berkulit || 4 salmon fillets, skin on
+- 1/2 cawan kicap || 1/2 cup soy sauce
+- 1 sudu besar halia, dicincang || 1 tbsp ginger, chopped
+- 2 sudu teh bawang putih, dicincang || 2 tsp garlic, chopped
+- 2 sudu besar cuka beras || 2 tbsp rice vinegar
+- 1 1/2 sudu teh kulit lemon parut || 1 1/2 tsp grated lemon zest
+- 1 sudu besar gula perang || 1 tbsp brown sugar
+- 2 tangkai cili padi || 2 bird's eye chillies
+- 2 sudu besar minyak bijan || 2 tbsp sesame oil
++ Kisar semua bahan kecuali salmon dan minyak bijan hingga licin. || Blend everything except the salmon and sesame oil until smooth.
++ Perap salmon di dalam peti sejuk sehingga 4 jam. || Marinate the salmon in the fridge for up to 4 hours.
++ Lap kering dan sapu minyak bijan. || Pat dry and brush with the sesame oil.
++ Bakar dengan api kuat 3 hingga 5 minit setiap belah hingga mudah dicarik. || Grill over high heat for 3 to 5 minutes per side until it flakes easily.
++ Tutup dengan kerajang dan rehatkan 5 minit. || Cover with foil and rest for 5 minutes.
+
+= TH
+
+@ tub-tim-krob | Tub Tim Krob | Tub Tim Krob (Red Rubies) | thai | dessert | Thailand Tengah | Central Thailand | 3 | 20 | 8 | easy | none | wikibooks:Tub Tim Krob (Thai Water Chestnuts in Coconut)
+> Sengkuang cina merah seperti delima dalam santan sejuk. || Ruby-red water chestnuts in cold coconut milk.
+- 1/2 tin sengkuang cina || 1/2 can water chestnuts
+- 5 titik pewarna merah || 5 drops red food colouring
+- 1/2 cawan tepung ubi kayu || 1/2 cup tapioca flour
+- 1/4 cawan air || 1/4 cup water
+- 1/3 cawan santan || 1/3 cup coconut milk
+- 1 cawan ais || 1 cup ice
++ Potong sengkuang cina menjadi kiub kecil. || Cut the water chestnuts into small cubes.
++ Rendam dalam air bercampur pewarna hingga merah, dan toskan. || Soak in the water mixed with the colouring until red, and drain.
++ Gaul dengan tepung ubi kayu hingga bersalut rata. || Toss in the tapioca flour until evenly coated.
++ Rebus beberapa minit hingga timbul, dan sejukkan dalam air ais. || Boil for a few minutes until they float, and cool in iced water.
++ Hidangkan dengan santan dan ais. || Serve with the coconut milk and ice.
+
+@ pumpkin-egg | Labu Goreng Telur | Fak Thong Pad Khai (Stir-Fried Pumpkin with Egg) | thai | vegetable | Seluruh Thailand | Nationwide | 3 | 10 | 20 | easy | egg,fish,shellfish,gluten,soy | wikibooks:Fuk-Thong Pad Khai (Thai Stir-Fried Pumpkin)
+> Labu manis digoreng dengan ayam dan telur. || Sweet pumpkin stir-fried with chicken and egg.
+- 400 g labu kabocha || 400 g kabocha pumpkin
+- 2 sudu besar minyak || 2 tbsp oil
+- 2 ulas bawang putih, dicincang || 2 cloves garlic, chopped
+- 150 g ayam kisar || 150 g minced chicken
+- 2 biji telur || 2 eggs
+- 1/2 sudu teh sos ikan || 1/2 tsp fish sauce
+- 1 sudu besar sos tiram || 1 tbsp oyster sauce
+- 1/4 sudu teh gula || 1/4 tsp sugar
+- 2 sudu besar daun bawang, dihiris || 2 tbsp spring onions, sliced
++ Buang biji dan kulit labu. Potong kiub 2.5 cm dan rebus hingga lembut. || Remove the seeds and skin from the pumpkin. Cut into 2.5 cm cubes and boil until tender.
++ Tumis bawang putih dalam minyak hingga keemasan. || Fry the garlic in the oil until golden.
++ Masukkan ayam dan masak sepenuhnya. || Add the chicken and cook through.
++ Masukkan labu, kemudian pecahkan telur dan gaul apabila telur masak. || Add the pumpkin, then crack in the eggs and mix once they are cooked.
++ Perasakan dengan sos ikan, sos tiram dan gula. Tabur daun bawang. || Season with the fish sauce, oyster sauce and sugar. Scatter with the spring onions.
+
+@ khao-pad-gai | Khao Pad Gai | Khao Pad Gai (Chicken Fried Rice) | thai | rice | Thailand Tengah | Central Thailand | 3 | 15 | 10 | easy | egg,fish,gluten,soy | wikibooks:Khao Pad Gai (Thai Chicken Fried Rice)
+> Nasi goreng ayam seperti di gerai tepi jalan Thailand. || Chicken fried rice the way Thai street vendors make it.
+- 4 cawan nasi sejuk || 4 cups cold cooked rice
+- 1 keping dada ayam besar, dihiris || 1 large chicken breast, sliced
+- 2 biji telur || 2 eggs
+- 1/2 biji bawang besar, dihiris || 1/2 onion, sliced
+- 1 biji tomato, dihiris || 1 tomato, sliced
+- 2 batang daun bawang, dihiris || 2 spring onions, sliced
+- 2 ulas bawang putih, digoreng || 2 cloves garlic, fried
+- 1 1/2 sudu besar sos ikan || 1 1/2 tbsp fish sauce
+- 1 sudu besar kicap || 1 tbsp soy sauce
+- 1 sudu besar gula || 1 tbsp sugar
+- 1/2 cawan daun ketumbar, dicincang || 1/2 cup coriander leaves, chopped
+- 5 sudu besar minyak || 5 tbsp oil
+- 1 batang timun, dihiris || 1 cucumber, sliced
++ Sediakan semua bahan di tepi dapur. || Have all the ingredients ready beside the stove.
++ Panaskan minyak hingga hampir berasap dan goreng ayam hingga masak. || Heat the oil until almost smoking and fry the chicken until cooked.
++ Tolak ke tepi, pecahkan telur dan kacau, kemudian gaul dengan ayam. || Push aside, crack in the eggs and scramble, then mix with the chicken.
++ Masukkan bawang, nasi, tomato, sos ikan, kicap dan gula. Goreng 4 minit. || Add the onion, rice, tomato, fish sauce, soy sauce and sugar. Fry for 4 minutes.
++ Masukkan daun bawang, ketumbar dan bawang putih goreng. Hidangkan dengan timun. || Add the spring onions, coriander and fried garlic. Serve with cucumber.
+
+@ bua-loi | Bua Loi | Bua Loi (Rice Balls in Coconut Milk) | thai | dessert | Seluruh Thailand | Nationwide | 6 | 30 | 15 | easy | none | wikibooks:Thai Rice Balls in Coconut Milk (Bua Loi)
+> Bebola pulut pandan kecil dalam santan manis. || Tiny pandan rice balls in sweet coconut cream.
+- 3 cawan tepung pulut || 3 cups glutinous rice flour
+- 1 1/2 sudu teh esen pandan || 1 1/2 tsp pandan essence
+- 1 cawan air || 1 cup water
+- 4 cawan santan pekat || 4 cups thick coconut milk
+- 1 cawan gula || 1 cup sugar
+- 1 sudu teh garam || 1 tsp salt
++ Campur esen pandan dengan air, dan uli dengan tepung menjadi doh padat. || Mix the pandan essence with the water, and knead with the flour into a stiff dough.
++ Bentuk bebola sebesar kacang pis. || Form into pea-sized balls.
++ Rebus dalam air mendidih, dan angkat apabila timbul. || Cook in boiling water, and lift out when they float.
++ Didihkan separuh santan dengan gula dan garam sambil dikacau. Masukkan bebola. || Bring half the coconut milk to a boil with the sugar and salt, stirring. Add the balls.
++ Apabila mendidih semula, tutup api dan masukkan baki santan. || When it boils again, turn off the heat and stir in the remaining coconut milk.
+
+@ tom-yum-gai | Tom Yum Gai | Tom Yum Gai (Hot and Sour Chicken Soup) | thai | soup | Thailand Tengah | Central Thailand | 4 | 10 | 20 | easy | fish | wikibooks:Tom Yum Gai
+> Sup ayam masam pedas yang ringan. || A light hot and sour chicken soup.
+- 400 g isi ayam, dipotong || 400 g boneless chicken, diced
+- 3 cawan air rebusan ayam || 3 cups chicken stock
+- 100 g cendawan jerami, dibelah || 100 g straw mushrooms, halved
+- 6 biji tomato ceri || 6 cherry tomatoes
+- 1 batang serai, dipotong || 1 lemongrass stalk, cut up
+- 3 helai daun limau purut, dikoyak || 3 makrut lime leaves, torn
+- 3 sudu besar sos ikan || 3 tbsp fish sauce
+- 4 sudu besar perahan limau nipis || 4 tbsp lime juice
+- 1/2 sudu teh gula || 1/2 tsp sugar
+- 5 tangkai cili padi, dititik || 5 bird's eye chillies, bruised
++ Didihkan air rebusan dengan serai dan daun limau purut. || Bring the stock to a boil with the lemongrass and lime leaves.
++ Masukkan ayam, cendawan, sos ikan, limau dan gula. || Add the chicken, mushrooms, fish sauce, lime juice and sugar.
++ Masak perlahan tanpa penutup 10 minit hingga ayam masak. || Cook gently uncovered for 10 minutes until the chicken is done.
++ Masukkan tomato dan cili, dan masak 5 minit lagi. || Add the tomatoes and chillies, and cook for 5 minutes more.
++ Hidangkan dengan nasi wangi. || Serve with jasmine rice.
+
+= IN
+
+@ khichdi | Khichdi | Khichdi (Rice and Lentils) | indian | rice | Gujarat | Gujarat | 3 | 15 | 30 | easy | milk | wikibooks:Khichdi (South Asian Rice and Lentils)
+> Nasi dan dal lembut yang ringkas, sesuai ketika tidak sihat. || Simple soft rice and lentils, good when you are unwell.
+- 1 cawan beras || 1 cup rice
+- 1 cawan kacang dal || 1 cup split lentils
+- 5 cawan air || 5 cups water
+- 1 sudu teh serbuk kunyit || 1 tsp ground turmeric
+- 1 1/2 sudu teh garam || 1 1/2 tsp salt
+- 2 sudu besar minyak sapi || 2 tbsp ghee
++ Basuh beras dan dal, dan rendam 15 minit. || Wash the rice and lentils, and soak for 15 minutes.
++ Masukkan ke dalam periuk dengan air, kunyit dan garam. || Put in a pot with the water, turmeric and salt.
++ Didihkan, tutup dan reneh 25 hingga 30 minit hingga lembut. || Bring to a boil, cover and simmer for 25 to 30 minutes until soft.
++ Hidangkan dengan minyak sapi. || Serve with the ghee.
+
+@ medu-vada | Medu Vada | Medu Vada (Savoury Lentil Doughnuts) | indian | snack | India Selatan | Southern India | 5 | 20 | 20 | medium | none | wikibooks:Medu Vada (South Indian Savory Lentil Donut)
+> Donat masin rangup daripada kacang dal hitam. || Crisp savoury doughnuts made from black lentils.
+- 1 cawan kacang dal hitam tanpa kulit || 1 cup skinned black lentils (urad dal)
+- 1/4 sudu teh asafoetida || 1/4 tsp asafoetida
+- 10 helai daun kari || 10 curry leaves
+- 1 sudu teh jintan putih kisar || 1 tsp ground cumin
+- 1 sudu teh lada hitam, ditumbuk || 1 tsp black pepper, crushed
+- 1 sudu teh garam || 1 tsp salt
+- 3 cawan minyak untuk menggoreng || 3 cups oil for frying
++ Rendam dal 6 jam, toskan dan kisar menjadi pes halus. || Soak the lentils for 6 hours, drain and grind to a fine paste.
++ Gaul dengan garam, asafoetida, daun kari, jintan putih dan lada hitam. || Mix with the salt, asafoetida, curry leaves, cumin and pepper.
++ Dengan tangan basah, bentuk bebola dan buat lubang di tengah dengan ibu jari. || With wet hands, shape into balls and make a hole in the centre with your thumb.
++ Goreng dalam minyak sederhana panas hingga keemasan dan rangup. || Fry in medium-hot oil until golden and crisp.
++ Hidangkan panas dengan sambar dan chutney kelapa. || Serve hot with sambar and coconut chutney.
+
+@ lemon-rice | Nasi Lemon | South Indian Lemon Rice | indian | rice | Tamil Nadu | Tamil Nadu | 4 | 5 | 10 | easy | peanut,sesame | wikibooks:Lemon Rice
+> Nasi kuning masam dengan kacang dan daun kari. || Tangy yellow rice with peanuts and curry leaves.
+- 4 cawan nasi putih || 4 cups cooked rice
+- 3 sudu besar minyak bijan || 3 tbsp sesame oil
+- 1 sudu teh biji sawi || 1 tsp mustard seeds
+- 2 sudu besar kacang pis belah || 2 tbsp split peas
+- 2 sudu besar kacang tanah || 2 tbsp peanuts
+- 4 tangkai cili kering || 4 dried chillies
+- 5 helai daun kari || 5 curry leaves
+- 4 sudu besar perahan lemon || 4 tbsp lemon juice
+- 1 sudu teh serbuk kunyit || 1 tsp ground turmeric
+- 1 1/2 sudu teh garam || 1 1/2 tsp salt
++ Panaskan minyak dan goreng kacang tanah serta kacang pis belah hingga keemasan. || Heat the oil and fry the peanuts and split peas until golden.
++ Masukkan biji sawi, daun kari dan cili kering, dan tunggu hingga meletup. || Add the mustard seeds, curry leaves and chillies, and wait until they pop.
++ Masukkan garam, kunyit dan perahan lemon, dan didihkan sekejap. || Add the salt, turmeric and lemon juice, and boil briefly.
++ Tutup api dan gaul dengan nasi hingga rata. || Turn off the heat and mix well with the rice.
+
+@ matar-paneer | Matar Paneer | Matar Paneer (Peas and Paneer) | indian | vegetable | India Utara | Northern India | 3 | 10 | 30 | easy | milk | wikibooks:Matar Paneer
+> Paneer dan kacang pis dalam kuah tomato berempah. || Paneer and peas in a spiced tomato gravy.
+- 200 g paneer, dipotong kiub || 200 g paneer, cubed
+- 1/2 cawan kacang pis || 1/2 cup peas
+- 1 cawan bawang besar, dicincang || 1 cup onions, chopped
+- 1 cawan puri tomato || 1 cup tomato purée
+- 1 sudu teh pes halia dan bawang putih || 1 tsp ginger and garlic paste
+- 3 tangkai cili hijau || 3 green chillies
+- 1/2 sudu teh biji jintan putih || 1/2 tsp cumin seeds
+- 1/4 sudu teh serbuk kunyit || 1/4 tsp ground turmeric
+- 1/2 sudu teh serbuk cili || 1/2 tsp chilli powder
+- 1 sudu teh serbuk ketumbar || 1 tsp ground coriander
+- 1/2 sudu teh garam masala || 1/2 tsp garam masala
+- 1 sudu teh garam || 1 tsp salt
+- 200 ml air || 200 ml water
+- 6 sudu besar minyak || 6 tbsp oil
++ Goreng paneer dalam minyak hingga keemasan pada semua sisi. Toskan. || Fry the paneer in the oil until golden on all sides. Drain.
++ Tumis pes halia bawang putih dan bawang besar. Masukkan tomato dan masak hingga kering, kemudian kisar dengan cili hijau. || Fry the ginger garlic paste and onions. Add the tomato and cook until dry, then blend with the green chillies.
++ Goreng jintan putih, dan masukkan semua rempah dengan api perlahan. || Fry the cumin seeds, and add all the spices over low heat.
++ Masukkan bahan kisar, garam, kacang pis dan air. Tutup hingga kacang pis masak. || Add the blended sauce, salt, peas and water. Cover until the peas are cooked.
++ Masukkan paneer dan gaul. || Add the paneer and mix.
+
+@ gajar-halwa | Gajar Halwa | Gajar Halwa (Carrot Pudding) | indian | dessert | India Utara | Northern India | 3 | 15 | 35 | easy | nuts,milk | wikibooks:Gajjar Halwa (Carrot Pudding)
+> Puding lobak merah dengan susu, gajus dan pelaga. || Carrot pudding with milk, cashews and cardamom.
+- 3 batang lobak merah besar || 3 large carrots
+- 1/2 cawan gajus, dipecahkan || 1/2 cup cashew nuts, broken
+- 1/2 cawan kismis || 1/2 cup raisins
+- 1 cawan susu || 1 cup milk
+- 3 sudu teh gula || 3 tsp sugar
+- 4 biji buah pelaga || 4 cardamom pods
+- 1 secubit serbuk kayu manis || 1 pinch ground cinnamon
+- 1 sudu besar mentega || 1 tbsp butter
+- 1 secubit garam || 1 pinch salt
++ Kupas dan parut lobak merah ke dalam periuk. || Peel and grate the carrots into a saucepan.
++ Masukkan semua bahan lain. || Add all the other ingredients.
++ Didihkan sambil dikacau. || Bring to a boil, stirring.
++ Masak hingga sebahagian besar susu sejat, dan kacau selalu. || Cook until most of the milk has evaporated, stirring often.
++ Tabur sedikit kayu manis dan hidangkan. || Sprinkle with a little cinnamon and serve.
+
+= IT
+
+@ caponata | Caponata | Caponata | italian | vegetable | Sicily | Sicily | 6 | 30 | 45 | medium | nuts | wikibooks:Caponata (Sicilian Eggplant and Vegetables)
+> Terung manis masam Sicily dengan saderi, zaitun dan kapari. || Sweet and sour Sicilian eggplant with celery, olives and capers.
+- 1 kg terung, dipotong || 1 kg eggplant, cubed
+- 225 g zaitun hijau tanpa biji || 225 g pitted green olives
+- 100 g kapari, dibilas || 100 g capers, rinsed
+- 500 g saderi || 500 g celery
+- 300 g bawang besar, dihiris || 300 g onions, sliced
+- 300 g tomato, dicincang || 300 g tomatoes, chopped
+- 1/3 cawan cuka || 1/3 cup vinegar
+- 2 sudu besar gula || 2 tbsp sugar
+- 1/3 cawan kacang pain || 1/3 cup pine nuts
+- 1 genggam daun selasih || 1 handful basil leaves
+- 1 cawan minyak zaitun || 1 cup olive oil
+- 1 sudu teh garam || 1 tsp salt
++ Tabur garam pada terung, biarkan 1 jam, bilas dan keringkan. || Salt the eggplant, leave for 1 hour, rinse and dry.
++ Rebus saderi 5 minit, potong dan tumis sekejap. || Boil the celery for 5 minutes, cut up and fry briefly.
++ Tumis bawang hingga jernih. Masukkan kapari, kacang pain, zaitun dan tomato, dan masak 15 minit. || Fry the onions until clear. Add the capers, pine nuts, olives and tomatoes, and cook for 15 minutes.
++ Goreng terung sedikit demi sedikit dan masukkan ke dalam sos bersama saderi. || Fry the eggplant in batches and add to the sauce with the celery.
++ Masukkan cuka dan gula, dan masak 5 minit. Hidangkan sejuk dengan selasih. || Add the vinegar and sugar, and cook for 5 minutes. Serve cool with the basil.
+
+@ arancini | Arancini | Arancini (Stuffed Rice Balls) | italian | snack | Sicily | Sicily | 6 | 40 | 35 | medium | egg,milk,gluten | wikibooks:Arancini (Italian Fried Rice Balls)
+> Bebola nasi goreng berinti, versi dengan daging salai lembu. || Fried stuffed rice balls, in a version with beef rashers.
+- 450 g beras arborio || 450 g arborio rice
+- 115 g mozzarella, diparut || 115 g mozzarella, grated
+- 1/4 cawan parmesan, diparut || 1/4 cup parmesan, grated
+- 115 g daging salai lembu, dicincang || 115 g beef rashers, chopped
+- 1 sudu besar mentega || 1 tbsp butter
+- 1 1/2 cawan serbuk roti || 1 1/2 cups breadcrumbs
+- 1 cawan tepung gandum || 1 cup wheat flour
+- 2 biji telur || 2 eggs
+- 3 cawan minyak untuk menggoreng || 3 cups oil for frying
+- 2 cawan sos marinara || 2 cups marinara sauce
++ Rebus beras dalam air bergaram hingga lembut dan toskan. || Boil the rice in salted water until soft and drain.
++ Gaul dengan kedua-dua keju dan sejukkan. || Mix with both cheeses and let it cool.
++ Masak daging salai dalam mentega dan sejukkan. || Cook the rashers in the butter and let them cool.
++ Bentuk nasi sebesar lemon kecil dengan inti daging di tengah. || Shape the rice into balls the size of a small lemon with beef in the middle.
++ Salut dengan tepung, telur dan serbuk roti. || Coat in flour, egg and breadcrumbs.
++ Goreng hingga keemasan dan hidangkan dengan sos marinara. || Fry until golden and serve with the marinara sauce.
+
+@ pasta-e-fagioli | Pasta e Fagioli | Pasta e Fagioli (Pasta and Bean Stew) | italian | soup | Itali Selatan | Southern Italy | 6 | 15 | 130 | easy | gluten | wikibooks:Pasta and Bean Soup (Pasta e Fagioli)
+> Rebusan kacang putih dan pasta tanpa daging. || A meatless stew of white beans and pasta.
+- 450 g kacang putih kering, direndam semalaman || 450 g dried white beans, soaked overnight
+- 1/2 cawan minyak zaitun || 1/2 cup olive oil
+- 1 ulas bawang putih || 1 clove garlic
+- 1 helai daun bay || 1 bay leaf
+- 1 sudu teh serpihan cili || 1 tsp chilli flakes
+- 225 g makaroni kecil || 225 g small macaroni
+- 1 genggam pasli, dicincang || 1 handful parsley, chopped
+- 2 sudu teh garam || 2 tsp salt
++ Didihkan kacang dengan air baharu dan buang buih. || Boil the beans in fresh water and skim off the foam.
++ Masukkan minyak, bawang putih dan daun bay. Reneh kira-kira 2 jam hingga lembut. || Add the oil, garlic and bay leaf. Simmer for about 2 hours until tender.
++ Rebus pasta 6 minit, toskan dan simpan sedikit airnya. || Boil the pasta for 6 minutes, drain and keep some of the water.
++ Gaul pasta, garam dan cili ke dalam kacang, dan reneh hingga pasta lembut. || Stir the pasta, salt and chilli into the beans, and simmer until the pasta is done.
++ Cairkan dengan air pasta jika perlu dan tabur pasli. || Loosen with pasta water if needed and scatter with the parsley.
+
+@ biscotti | Biscotti Badam | Almond Biscotti | italian | dessert | Prato | Prato | 24 | 20 | 45 | easy | egg,nuts,milk,gluten | wikibooks:Biscotti
+> Biskut badam yang dibakar dua kali, sedap dicicah kopi. || Twice-baked almond biscuits, good dipped in coffee.
+- 115 g mentega lembut || 115 g soft butter
+- 1 1/4 cawan gula || 1 1/4 cups sugar
+- 3 biji telur || 3 eggs
+- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 2 cawan tepung gandum || 2 cups wheat flour
+- 2 sudu teh serbuk penaik || 2 tsp baking powder
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 1/2 cawan badam, dicincang || 1/2 cup almonds, chopped
+- 2 sudu teh susu || 2 tsp milk
++ Pukul mentega dengan 1 cawan gula. Masukkan telur satu demi satu dan vanila. || Cream the butter with 1 cup of the sugar. Add the eggs one at a time and the vanilla.
++ Masukkan bahan kering dan badam. || Add the dry ingredients and almonds.
++ Bentuk dua segi empat 30 x 8 cm di atas dulang. Sapu susu dan tabur baki gula. || Shape two 30 x 8 cm rectangles on a tray. Brush with milk and sprinkle with the remaining sugar.
++ Bakar pada suhu 190°C selama 15 hingga 20 minit. Sejukkan 15 minit. || Bake at 190°C for 15 to 20 minutes. Cool for 15 minutes.
++ Hiris serong 1 cm dan bakar semula pada suhu 150°C selama 10 minit setiap belah hingga kering. || Slice diagonally 1 cm thick and bake again at 150°C for 10 minutes per side until dry.
+
+= CN
+
+@ congee | Bubur Nasi Cina | Chinese Rice Congee | chinese | breakfast | Guangdong | Guangdong | 5 | 5 | 115 | easy | gluten,soy,sesame | wikibooks:Chinese Rice Porridge (Congee)
+> Bubur nasi lembut dengan halia dan daun bawang. || Soft rice porridge with ginger and spring onion.
+- 220 g beras bijirin pendek || 220 g short grain rice
+- 2.5 liter air atau air rebusan ayam || 2.5 litres water or chicken stock
+- 2 sudu besar kicap cair || 2 tbsp light soy sauce
+- 1 sudu besar minyak bijan || 1 tbsp sesame oil
+- 1/2 sudu teh lada putih || 1/2 tsp white pepper
+- 3 batang daun bawang, dihiris || 3 spring onions, sliced
+- 4 sudu besar daun ketumbar || 4 tbsp coriander leaves
+- 30 g halia, dihiris halus || 30 g ginger, shredded
++ Masukkan beras dan air ke dalam periuk, dan didihkan. || Put the rice and water in a pot, and bring to a boil.
++ Kecilkan api dan masak 1 jam 45 minit hingga hancur, kacau sekali-sekala. || Lower the heat and cook for 1 hour 45 minutes until broken down, stirring now and then.
++ Perasakan dengan kicap, minyak bijan dan lada putih. || Season with the soy sauce, sesame oil and white pepper.
++ Hias dengan daun bawang, ketumbar dan halia. || Top with the spring onions, coriander and ginger.
+
+@ soy-sauce-chicken | Ayam Kicap Cina | Chinese Soy Sauce Chicken | chinese | meat | China Utara | Northern China | 4 | 10 | 40 | easy | gluten,soy | wikibooks:Soy Sauce Chicken
+> Ayam direneh dalam kicap dan halia, versi tanpa wain. || Chicken simmered in soy sauce and ginger, made without wine.
+- 1 kg peha atau kepak ayam || 1 kg chicken legs or wings
+- 3 batang daun bawang, dipotong || 3 spring onions, cut up
+- 3 sudu besar kicap || 3 tbsp soy sauce
+- 1 sudu besar halia, dicincang || 1 tbsp ginger, chopped
+- 1 sudu besar gula || 1 tbsp sugar
+- 2 cawan air || 2 cups water
+- 2 sudu besar minyak || 2 tbsp oil
++ Perangkan ayam dalam minyak dengan daun bawang. || Brown the chicken in the oil with the spring onions.
++ Masukkan kicap, halia dan gula. || Add the soy sauce, ginger and sugar.
++ Tuang air hingga menutupi ayam. || Pour in the water to cover the chicken.
++ Reneh tanpa penutup dengan api perlahan hingga ayam masak dan kebanyakan cecair sejat. || Simmer uncovered over low heat until the chicken is cooked and most of the liquid is gone.
+
+= KR
+
+@ quail-egg-jangjorim | Jangjorim Telur Puyuh | Quail Egg Jangjorim | korean | snack | Seluruh Korea | Nationwide | 6 | 15 | 35 | easy | egg,gluten,soy | wikibooks:Quail Egg and Chili Jangjorim
+> Telur puyuh direneh dalam kicap manis, lauk sampingan Korea. || Quail eggs simmered in sweet soy sauce, a Korean side dish.
+- 30 biji telur puyuh || 30 quail eggs
+- 3 cawan air || 3 cups water
+- 1 cawan kicap || 1 cup soy sauce
+- 1/2 cawan gula || 1/2 cup sugar
+- 6 ulas bawang putih || 6 cloves garlic
+- 3 hiris halia || 3 slices ginger
+- 3 tangkai cili merah kering || 3 dried red chillies
++ Rebus telur kira-kira 10 minit, sejukkan dalam air dan kupas. || Boil the eggs for about 10 minutes, cool in water and peel.
++ Didihkan air, kicap, gula, bawang putih dan halia. || Boil the water, soy sauce, sugar, garlic and ginger.
++ Masukkan telur dan reneh hingga cecair tinggal separuh. || Add the eggs and simmer until the liquid is reduced by half.
++ Masukkan cili dan masak 1 hingga 2 minit sahaja. || Add the chillies and cook for only 1 to 2 minutes.
+
+@ la-galbi | Galbi Bakar Perlahan | Slow-Grilled Korean Short Ribs | korean | meat | Seluruh Korea | Nationwide | 6 | 15 | 300 | easy | gluten,soy,sesame | wikibooks:Korean Shortribs
+> Rusuk lembu berperap kicap dan halia, dibakar perlahan hingga sangat empuk. || Beef ribs in a soy and ginger marinade, slow-cooked until very tender.
+- 12 batang rusuk pendek lembu || 12 beef short ribs
+- 1/3 cawan kicap || 1/3 cup soy sauce
+- 4 batang daun bawang, dicincang || 4 spring onions, chopped
+- 6 ulas bawang putih || 6 cloves garlic
+- 1 1/2 sudu besar minyak bijan || 1 1/2 tbsp sesame oil
+- 2 sudu besar halia, dicincang || 2 tbsp ginger, chopped
+- 1/4 cawan minyak || 1/4 cup oil
+- 4 tangkai cili padi || 4 bird's eye chillies
++ Kisar semua bahan kecuali rusuk hingga licin. || Blend everything except the ribs until smooth.
++ Perap rusuk semalaman di dalam peti sejuk. || Marinate the ribs overnight in the fridge.
++ Panaskan gril bertutup atau ketuhar pada suhu 130°C. || Heat a covered grill or oven to 130°C.
++ Masak kira-kira 5 jam hingga daging tanggal dari tulang. || Cook for about 5 hours until the meat falls off the bone.
+
+@ dalgona-coffee | Kopi Dalgona | Dalgona Coffee | korean | dessert | Seluruh Korea | Nationwide | 2 | 10 | 0 | easy | milk | wikibooks:Dalgona Coffee
+> Minuman susu sejuk dengan krim kopi putar. || A cold milk drink topped with whipped coffee cream.
+- 2 sudu besar kopi segera || 2 tbsp instant coffee
+- 2 sudu besar gula || 2 tbsp sugar
+- 2 sudu besar air suam || 2 tbsp warm water
+- 2 cawan susu || 2 cups milk
+- 1 cawan ais || 1 cup ice
++ Masukkan kopi segera dan gula ke dalam mangkuk. || Put the instant coffee and sugar in a bowl.
++ Masukkan air suam sedikit demi sedikit sambil dipukul hingga pekat dan gebu. || Add the warm water gradually while whisking until thick and fluffy.
++ Tuang susu ke dalam gelas berisi ais. || Pour the milk into glasses of ice.
++ Letak krim kopi di atasnya. || Spoon the coffee cream on top.

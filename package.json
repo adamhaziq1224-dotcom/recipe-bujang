@@ -15,7 +15,9 @@
     "recipes": "node scripts/build-recipes.mjs",
     "recipes:check": "node scripts/build-recipes.mjs --check",
     "predev": "node scripts/build-recipes.mjs",
-    "prebuild": "node scripts/build-recipes.mjs"
+    "prebuild": "node scripts/build-recipes.mjs",
+    "test": "node scripts/check-all.mjs",
+    "datasets": "node scripts/build-datasets.mjs"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^9.0.0",
