@@ -18,7 +18,7 @@ export interface Country {
 /** Ingredients are written once as "Malay=English", or once when both are the same. */
 function country(id: string, ms: string, en: string, flag: string, region: Region, pantry: string): Country {
   const pairs = pantry.split(', ').map((p) => p.split('='));
-  const popular = ['MY', 'US', 'JP', 'KR', 'CN', 'TH', 'IN', 'IT'].indexOf(id);
+  const popular = ['MY', 'US', 'JP', 'KR', 'CN', 'TH', 'IN', 'IT', 'ID'].indexOf(id);
   return {
     id, flag, region,
     name: { ms, en },

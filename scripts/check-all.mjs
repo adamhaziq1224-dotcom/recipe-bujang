@@ -16,7 +16,7 @@ checkSet(builtIn);
 checkSet(extra, builtIn);
 
 // 2. Every listed country has enough recipes, and every recipe belongs to a listed country.
-const TARGETS = { MY: 50, US: 20, JP: 20, KR: 20, CN: 15, TH: 15, IN: 15, IT: 15 };
+const TARGETS = { MY: 50, US: 20, JP: 20, KR: 20, CN: 15, TH: 15, IN: 15, IT: 15, ID: 20 };
 const listed = [...fs.readFileSync(path.join(ROOT, 'src/data/countries.ts'), 'utf8').matchAll(/^  country\('([A-Z]+)'/gm)].map((m) => m[1]);
 for (const id of listed) {
   const have = builtIn.get(id)?.length ?? 0;

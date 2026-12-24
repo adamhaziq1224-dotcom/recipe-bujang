@@ -1,30 +1,30 @@
 {
   "MY/recipes_001.json": {
-    "version": 1,
-    "sha256": "28df01e2024f7246695d355bfd6ad12c67085f1355ce8e6437b8aa0487af9a7a"
+    "version": 2,
+    "sha256": "91394b6b18db810a55d8bd2faae6f22236417e4bc47649a71eefc0dae1724b47"
   },
   "JP/recipes_001.json": {
-    "version": 1,
-    "sha256": "36be80e71903f7bae4b943069d729bb46429265547f7a3e8f97644b5d5125064"
+    "version": 2,
+    "sha256": "ba308d1a26144f87442e3eb1020e632967bb44bc3b4c4169142aa0c997aefac2"
   },
   "TH/recipes_001.json": {
     "version": 1,
     "sha256": "2c1f73359b5773fa75aa4b61c0ab5ef7d6c2d13abb2d90535664b63d4e2ad2db"
   },
   "IN/recipes_001.json": {
-    "version": 1,
-    "sha256": "395ce6f65f7f8611143ada553dade401134a97e52c93554a17ba94d6e8e57e77"
+    "version": 2,
+    "sha256": "0ddc4fcc3ffbfd380ce6f44ab372acfbc0fcc6f0c4846f7803d47c724a507bb8"
   },
   "IT/recipes_001.json": {
-    "version": 1,
-    "sha256": "450a3b5bacfd6a9f7a1b063e796ab777bfba2ce65a3849e978c00b72b8871f53"
+    "version": 2,
+    "sha256": "6761fa01912f678a6f22d8ba7428fd4bc893d7e152cf802a98a6da7586f0c7d9"
   },
   "CN/recipes_001.json": {
     "version": 1,
     "sha256": "5cb586c30de9f260ec8b892b8cc253d408eb1d75a764ef14af873396232fbf42"
   },
   "KR/recipes_001.json": {
-    "version": 1,
-    "sha256": "a854c58374474aa29020e059ee14046f8cd565080b7afd8d944ff8628c62ecde"
+    "version": 2,
+    "sha256": "84b9da41cc5692a476a2d7be1f16827ccaabd46720fbfb7b9e034e63e4b92da1"
   }
 }

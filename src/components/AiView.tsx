@@ -39,7 +39,8 @@ async function generateRecipe(ingredientsText: string, countryName: string, lang
   }
 }
 
-export function AiView({ country: first }: { country?: string }) {
+/** `main` is the page in the bottom menu. Without it, the page is opened from a country and has a back button. */
+export function AiView({ country: first, main }: { country?: string; main?: boolean }) {
   const { t, lang, pantry, saveText, showToast } = useApp();
   const [countryId, setCountryId] = useState(first ?? 'MY');
   const country = getCountry(countryId) ?? COUNTRIES[0];
@@ -89,8 +90,8 @@ export function AiView({ country: first }: { country?: string }) {
   };
 
   return (
-    <Page title={t.pantryTitle} narrow>
-      <PageTitle title={t.askAi} sub={t.pantrySubtitle} />
+    <Page title={main ? undefined : t.tabAi} narrow>
+      <PageTitle title={main ? t.tabAi : t.askAi} sub={t.pantrySubtitle} />
       <form className="flex gap-2 mt-4" onSubmit={(e) => { e.preventDefault(); add(); }}>
         <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder={t.inputPlaceholder} aria-label={t.pantrySubtitle} className="flex-1 min-w-0 h-12 bg-surface border border-line rounded-[14px] px-4 text-base placeholder:text-muted" />
         <button type="submit" className={btnSoft}>{t.addBtn}</button>

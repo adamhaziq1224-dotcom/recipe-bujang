@@ -30,13 +30,19 @@
 }
 
 @layer base {
-  html { -webkit-tap-highlight-color: transparent; }
+  /* Shows the whole app a little smaller. 1 is the original size. */
+  :root { --app-size: 0.9; }
+  html { zoom: var(--app-size); -webkit-tap-highlight-color: transparent; }
   body { background: #fff; color: var(--color-ink); }
   button:not(:disabled), select, summary, label { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
   .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; outline-offset: -4px; }
   input[type="search"]::-webkit-search-cancel-button { display: none; }
 }
+
+/* Screen height, corrected for --app-size. */
+@utility h-app { height: calc(100dvh / var(--app-size)); }
+@utility min-h-app { min-height: calc(100dvh / var(--app-size)); }
 
 @utility no-scrollbar {
   scrollbar-width: none;

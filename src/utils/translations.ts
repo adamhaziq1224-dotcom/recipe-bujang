@@ -12,6 +12,7 @@ const ms = {
   // Navigation
   tabExplore: 'Terokai',
   tabPantry: 'Pantri',
+  tabAi: 'Resepi Pintar',
   tabSaved: 'Disimpan',
   settings: 'Tetapan',
   logout: 'Log keluar',
@@ -99,7 +100,6 @@ const ms = {
   noSteps: 'Tiada langkah penyediaan.',
 
   // AI page
-  pantryTitle: 'Resipi AI',
   pantrySubtitle: 'Masukkan bahan-bahan yang anda ada di dapur:',
   inputPlaceholder: 'Contoh: telur, bawang putih, roti...',
   addBtn: 'Tambah',
@@ -353,6 +353,7 @@ const en: Translation = {
 
   tabExplore: 'Explore',
   tabPantry: 'Pantry',
+  tabAi: 'AI Pantry',
   tabSaved: 'Saved',
   settings: 'Settings',
   logout: 'Log out',
@@ -434,7 +435,6 @@ const en: Translation = {
   noIngredients: 'No ingredient list.',
   noSteps: 'No cooking steps.',
 
-  pantryTitle: 'AI recipe',
   pantrySubtitle: 'Enter the ingredients you have in your kitchen:',
   inputPlaceholder: 'e.g. eggs, garlic, bread...',
   addBtn: 'Add',

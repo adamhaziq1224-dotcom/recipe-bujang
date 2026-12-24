@@ -1,0 +1,33 @@
+{
+  "manifestId": "16w5izko_BHBE49bmnLDinO4sXh3lr9kg",
+  "files": {
+    "MY/recipes_001.json": {
+      "id": "1pzzYCz9-f3y4eMEkQAdVd3dRG-yhERwm",
+      "sha256": "91394b6b18db810a55d8bd2faae6f22236417e4bc47649a71eefc0dae1724b47"
+    },
+    "JP/recipes_001.json": {
+      "id": "1xobMEhnohvW9VrBEhYZ5sMdawHzf3nIx",
+      "sha256": "ba308d1a26144f87442e3eb1020e632967bb44bc3b4c4169142aa0c997aefac2"
+    },
+    "TH/recipes_001.json": {
+      "id": "1-Bh-ofj-0IUPICjPh9RkGSXW9nLJ3AVV",
+      "sha256": "2c1f73359b5773fa75aa4b61c0ab5ef7d6c2d13abb2d90535664b63d4e2ad2db"
+    },
+    "IN/recipes_001.json": {
+      "id": "1d2I_hRSfy2JG_ADnJOA8TXnKSafzXjLG",
+      "sha256": "0ddc4fcc3ffbfd380ce6f44ab372acfbc0fcc6f0c4846f7803d47c724a507bb8"
+    },
+    "IT/recipes_001.json": {
+      "id": "1t-1lA_Z1CeL8IEuTu0tebuJDGQS7lDE7",
+      "sha256": "6761fa01912f678a6f22d8ba7428fd4bc893d7e152cf802a98a6da7586f0c7d9"
+    },
+    "CN/recipes_001.json": {
+      "id": "1Uh7ILlmrsfSZejaEyaoeBuobLv5rUSrL",
+      "sha256": "5cb586c30de9f260ec8b892b8cc253d408eb1d75a764ef14af873396232fbf42"
+    },
+    "KR/recipes_001.json": {
+      "id": "1idQT534aCYX3vS01U1wemyr1kM8_hMMl",
+      "sha256": "84b9da41cc5692a476a2d7be1f16827ccaabd46720fbfb7b9e034e63e4b92da1"
+    }
+  }
+}

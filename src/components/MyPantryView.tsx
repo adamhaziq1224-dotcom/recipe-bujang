@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Archive, ChevronRight, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { useApp } from '../appContext';
 import { plain } from '../logic/filters';
@@ -33,8 +33,10 @@ function EditItem({ item, onClose }: { item: PantryItem; onClose: () => void }) 
   );
 }
 
+const SHOWN = 5;
+
 export function MyPantryView() {
-  const { t, lang, pantry, recipes, matchOf, push } = useApp();
+  const { t, lang, pantry, recipes, matchOf, push, goTab } = useApp();
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<PantryItem | null>(null);
 
@@ -43,15 +45,20 @@ export function MyPantryView() {
     const known = getIngredient(i.id);
     return !q || plain(known ? `${known.name.ms} ${known.name.en}` : i.name ?? '').includes(q);
   });
-  const best = useMemo(() => {
+  /** Every dish that uses something from the pantry, best match first. Five are shown, and Reload shows the next five. */
+  const matching = useMemo(() => {
     if (!pantry.items.length) return [];
     return recipes
       .map((recipe) => ({ recipe, m: matchOf(recipe) }))
       .filter(({ m }) => m.have > 0)
       .sort((a, b) => b.m.have / b.m.total - a.m.have / a.m.total || b.m.have - a.m.have)
-      .slice(0, 5)
+      .slice(0, SHOWN * 6)
       .map((x) => x.recipe);
   }, [recipes, matchOf, pantry.items]);
+  const [group, setGroup] = useState(0);
+  useEffect(() => setGroup(0), [pantry.items]);
+  const groups = Math.ceil(matching.length / SHOWN);
+  const best = matching.slice(group * SHOWN, (group + 1) * SHOWN);
 
   return (
     <Page>
@@ -91,12 +98,12 @@ export function MyPantryView() {
             </section>
           </div>
           <section className="mt-6 lg:mt-4">
-            <SectionTitle title={t.canMake} sub={t.canMakeSub} onSeeAll={best.length ? () => push({ kind: 'search', filters: { sort: 'pantry' } }) : undefined} />
+            <SectionTitle title={t.canMake} sub={t.canMakeSub} onSeeAll={best.length ? () => push({ kind: 'search', filters: { sort: 'pantry' } }) : undefined} onReload={groups > 1 ? () => setGroup((group + 1) % groups) : undefined} />
             {best.length ? <div className="grid grid-cols-1 gap-3 mt-3">{best.map((r) => <RecipeRow key={r.id} recipe={r} showMatch />)}</div> : <p className="py-4 text-[15px] text-muted">{t.noMatches}</p>}
           </section>
         </div>
       )}
-      <button type="button" onClick={() => push({ kind: 'ai' })} className="mt-6 w-full text-left bg-white border border-line rounded-2xl p-4 flex items-center gap-3.5 hover:bg-surface">
+      <button type="button" onClick={() => goTab('ai')} className="mt-6 w-full text-left bg-white border border-line rounded-2xl p-4 flex items-center gap-3.5 hover:bg-surface">
         <span className="w-11 h-11 shrink-0 rounded-xl bg-sage text-brand flex items-center justify-center"><Sparkles className="w-6 h-6" aria-hidden /></span>
         <span className="flex-1 min-w-0"><span className="block text-base font-semibold">{t.askAi}</span><span className="block text-sm text-muted leading-snug">{t.askAiSub}</span></span>
         <ChevronRight className="w-5 h-5 text-muted shrink-0" aria-hidden />

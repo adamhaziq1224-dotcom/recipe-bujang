@@ -4,7 +4,7 @@
  */
 
 import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Archive, Bookmark, Home, RefreshCw, Search, WifiOff } from 'lucide-react';
+import { Archive, Bookmark, Home, RefreshCw, Search, Sparkles, WifiOff } from 'lucide-react';
 import { AppContext, AppState, Screen, Tab, ToastAction, UserProfile } from './appContext';
 import { AddIngredientsView } from './components/AddIngredientsView';
 import { AiView } from './components/AiView';
@@ -42,13 +42,13 @@ import { fill, Language, TRANSLATIONS } from './utils/translations';
 interface Toast { message: string; type: 'success' | 'error'; action?: ToastAction }
 
 const GUEST: UserProfile = { id: GUEST_UID, name: '', email: '' };
-const TABS: Tab[] = ['home', 'explore', 'pantry', 'saved'];
+const TABS: Tab[] = ['home', 'explore', 'ai', 'pantry', 'saved'];
 type Stacks = Record<Tab, Screen[]>;
-const NO_SCREENS: Stacks = { home: [], explore: [], pantry: [], saved: [] };
+const NO_SCREENS: Stacks = { home: [], explore: [], ai: [], pantry: [], saved: [] };
 
 function Splash({ lang }: { lang: Language }) {
   return (
-    <div className="h-dvh bg-brand flex flex-col items-center justify-center gap-4 text-white">
+    <div className="h-app bg-brand flex flex-col items-center justify-center gap-4 text-white">
       <Leaf className="w-16 h-16" />
       <p className="text-2xl font-bold tracking-tight">{TRANSLATIONS[lang].appTitle}</p>
       <p className="text-sm" role="status">{TRANSLATIONS[lang].loadingApp}</p>
@@ -92,7 +92,7 @@ function ScreenView({ screen }: { screen: Screen }) {
   }
 }
 
-const ROOTS: Record<Tab, () => ReactNode> = { home: () => <HomeView />, explore: () => <ExploreView />, pantry: () => <MyPantryView />, saved: () => <SavedView /> };
+const ROOTS: Record<Tab, () => ReactNode> = { home: () => <HomeView />, explore: () => <ExploreView />, ai: () => <AiView main />, pantry: () => <MyPantryView />, saved: () => <SavedView /> };
 
 export default function App() {
   const [lang, setLang] = useState<Language>(() => (localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'));
@@ -316,7 +316,7 @@ export default function App() {
 
   if (recipeState === 'error') {
     return (
-      <div className="h-dvh flex items-center justify-center" role="alert">
+      <div className="h-app flex items-center justify-center" role="alert">
         <Empty Icon={RefreshCw} title={t.recipesFailed}><button type="button" onClick={startRecipes} className={btnPrimary}>{t.retry}</button></Empty>
       </div>
     );
@@ -333,6 +333,7 @@ export default function App() {
   const nav = [
     { id: 'home', Icon: Home, label: t.tabHome },
     { id: 'explore', Icon: Search, label: t.tabExplore },
+    { id: 'ai', Icon: Sparkles, label: t.tabAi },
     { id: 'pantry', Icon: Archive, label: t.tabPantry },
     { id: 'saved', Icon: Bookmark, label: t.tabSaved },
   ] as const;
@@ -340,7 +341,7 @@ export default function App() {
 
   return (
     <AppContext.Provider value={app}>
-      <div className="h-dvh flex flex-col overflow-hidden bg-white text-ink">
+      <div className="h-app flex flex-col overflow-hidden bg-white text-ink">
         {!online && <p role="status" className="shrink-0 bg-sage text-brand-dark text-sm px-4 py-2 flex items-center justify-center gap-2"><WifiOff className="w-4 h-4 shrink-0" aria-hidden /> {t.offlineNow}</p>}
         <main ref={mainBox} className="flex-1 min-h-0 relative">
           {TABS.filter((id) => opened.has(id)).map((id) => (
@@ -356,9 +357,9 @@ export default function App() {
             <div className="max-w-2xl mx-auto h-16 flex">
               {nav.map(({ id, Icon, label }) => (
                 <button key={id} type="button" onClick={() => pressTab(id)} aria-current={tab === id ? 'page' : undefined}
-                  className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-1 text-xs ${tab === id ? 'text-brand font-semibold' : 'text-muted font-medium'}`}>
+                  className={`${id === 'ai' ? 'flex-[1.45]' : 'flex-1'} min-w-0 flex flex-col items-center justify-center gap-1 text-xs ${tab === id ? 'text-brand font-semibold' : 'text-muted font-medium'}`}>
                   <Icon className={`w-6 h-6 ${tab === id ? 'fill-sage' : ''}`} aria-hidden />
-                  <span className="truncate max-w-full px-1">{label}</span>
+                  <span className="truncate max-w-full px-0.5">{label}</span>
                 </button>
               ))}
             </div>

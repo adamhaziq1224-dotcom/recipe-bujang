@@ -52,7 +52,7 @@ localStorage, and the originals stay in place.
 | Cuisine | Built in |
 |---|---:|
 | Malaysia | 50 |
-| United States, Japan, South Korea | 20 each |
+| United States, Japan, South Korea, Indonesia | 20 each |
 | China, Thailand, India, Italy | 15 each |
 | Every other listed country | 5 each |
 

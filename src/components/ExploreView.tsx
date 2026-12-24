@@ -49,11 +49,11 @@ export function ExploreView() {
       {listed.length === 0 && <div role="status"><Empty Icon={Search} title={t.noCountryFound} sub={t.noRecipesSub} /></div>}
       {malaysia && (
         <button type="button" onClick={() => push({ kind: 'cuisine', country: malaysia.id })} className="on-dark mt-4 w-full text-left bg-brand text-white rounded-2xl overflow-hidden flex min-h-32">
-          <span className="flex-1 min-w-0 p-5 flex flex-col justify-center gap-2.5">
-            <span className="flex items-center gap-3"><Flag country={malaysia} className="w-11 h-8" /><span className="text-2xl font-bold tracking-tight">{malaysia.name[lang]}</span></span>
+          <span className="flex-1 min-w-0 py-5 pl-5 pr-3 flex flex-col justify-center gap-2.5">
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-2"><Flag country={malaysia} className="w-11 h-8 shrink-0" /><span className="text-2xl font-bold tracking-tight min-w-0 break-words">{malaysia.name[lang]}</span></span>
             <span className="self-start bg-sage text-brand-dark rounded-lg px-3 py-1 text-sm font-medium">{count(malaysia)}</span>
           </span>
-          <RecipeImage src={photoOf(malaysia)} alt="" className="w-[42%] shrink-0" />
+          <RecipeImage src={photoOf(malaysia)} alt="" className="w-2/5 shrink-0" />
         </button>
       )}
       {popular.length > 0 && <section className="mt-6"><SectionTitle title={t.popularCuisines} /><div className="grid grid-cols-1 md:grid-cols-2 gap-3">{popular.map(row)}</div></section>}

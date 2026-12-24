@@ -5,7 +5,7 @@ import type { Filters } from './logic/filters';
 import type { Match, Pantry } from './logic/pantry';
 import type { Language, Translation } from './utils/translations';
 
-export type Tab = 'home' | 'explore' | 'pantry' | 'saved';
+export type Tab = 'home' | 'explore' | 'ai' | 'pantry' | 'saved';
 
 /** A page opened on top of a tab. Each tab keeps its own pile of open pages. */
 export type Screen =

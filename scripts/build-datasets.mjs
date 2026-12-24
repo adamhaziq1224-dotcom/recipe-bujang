@@ -11,7 +11,7 @@ import { checkSet, loadSet } from './build-recipes.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'drive-upload', 'PantryPintar');
 const PER_FILE = 20;
-const FOLDER = { MY: 'malaysia', US: 'united_states', JP: 'japan', KR: 'south_korea', CN: 'china', TH: 'thailand', IN: 'india', IT: 'italy' };
+const FOLDER = { MY: 'malaysia', US: 'united_states', JP: 'japan', KR: 'south_korea', CN: 'china', TH: 'thailand', IN: 'india', IT: 'italy', ID: 'indonesia' };
 
 const read = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
 const config = read(path.join(ROOT, 'recipes', 'drive.json'), { manifestId: '', files: {} });

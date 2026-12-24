@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useId, useRef } from 'react';
-import { ArrowLeft, LucideIcon, Search, Settings, X } from 'lucide-react';
+import { ArrowLeft, LucideIcon, Search, Settings, X, RefreshCw } from 'lucide-react';
 import { useApp } from '../appContext';
 import type { Country } from '../data/countries';
 import { Language, TRANSLATIONS } from '../utils/translations';
@@ -105,13 +105,18 @@ export function PageTitle({ title, sub }: { title: string; sub?: string }) {
   );
 }
 
-export function SectionTitle({ title, sub, onSeeAll }: { title: string; sub?: string; onSeeAll?: () => void }) {
+export function SectionTitle({ title, sub, onSeeAll, onReload }: { title: string; sub?: string; onSeeAll?: () => void; onReload?: () => void }) {
   const { t } = useApp();
   return (
     <div className="mb-2">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-        {onSeeAll && <button type="button" onClick={onSeeAll} aria-label={`${t.seeAll}: ${title}`} className="min-h-12 px-1 text-sm font-medium text-brand shrink-0">{t.seeAll}</button>}
+        {(onSeeAll || onReload) && (
+          <div className="flex flex-col items-end shrink-0">
+            {onReload && <button type="button" onClick={onReload} aria-label={`${t.refresh}: ${title}`} className="min-h-12 px-1 text-sm font-medium text-brand flex items-center gap-1.5"><RefreshCw className="w-4 h-4" aria-hidden /> {t.refresh}</button>}
+            {onSeeAll && <button type="button" onClick={onSeeAll} aria-label={`${t.seeAll}: ${title}`} className="min-h-12 px-1 text-sm font-medium text-brand">{t.seeAll}</button>}
+          </div>
+        )}
       </div>
       {sub && <p className="text-sm text-muted leading-relaxed">{sub}</p>}
     </div>

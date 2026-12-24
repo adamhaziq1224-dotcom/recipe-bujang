@@ -23,7 +23,7 @@ export function LoginView({ lang, setLang, onGuest }: { lang: Language; setLang:
   };
 
   return (
-    <div className="min-h-dvh bg-white flex flex-col">
+    <div className="min-h-app bg-white flex flex-col">
       <header className="h-16 flex items-center px-4 border-b border-line justify-between gap-2 shrink-0">
         <Brand lang={lang} />
         <LanguageSwitch lang={lang} setLang={setLang} />
