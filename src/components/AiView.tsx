@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronRight, CircleAlert, CookingPot, Plus, RefreshCw, Sparkles, X } from 'lucide-react';
+import { ChevronRight, CircleAlert, Plus, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useApp } from '../appContext';
 import { COUNTRIES } from '../data/countries';
 import { AI_CATEGORY, generateRecipe, requestText, TIME_CHOICES } from '../logic/aiRecipe';
@@ -30,7 +30,6 @@ function Waiting({ since, country, onCancel }: { since: number; country: string;
       <div aria-hidden className="relative w-36 h-36 mx-auto">
         <span className="absolute inset-0 rounded-full border-4 border-sage border-t-brand animate-spin" />
         <span className="absolute inset-3 rounded-full bg-sage" />
-        <span className="absolute inset-0 animate-orbit"><CookingPot className="absolute left-1/2 -ml-3 top-5 w-6 h-6 text-brand/60" /></span>
         <Sparkles className="absolute inset-0 m-auto w-14 h-14 text-brand animate-breathe" strokeWidth={1.5} />
       </div>
       <h2 className="mt-7 text-2xl font-extrabold tracking-[-0.03em]">{fill(t.aiCreating, { country })}</h2>
@@ -130,9 +129,9 @@ export function AiView({ country: first, main }: { country?: string; main?: bool
   return (
     <Page {...page} narrow>
       <PageTitle title={t.whatCanICook} sub={t.aiIntro} />
-      <div className="mt-3 bg-brand text-white rounded-3xl p-3.5 pl-5 flex items-center gap-3">
+      <div className="mt-3 bg-brand text-white rounded-3xl p-3.5 pl-5 flex flex-wrap items-center gap-x-3 gap-y-2">
         <span className="text-4xl font-extrabold tracking-tight tabular-nums">{pantry.items.length}</span>
-        <span className="flex-1 min-w-0 text-sm leading-tight">{t.inYourPantry}</span>
+        <span className="flex-1 min-w-24 text-sm leading-tight">{t.inYourPantry}</span>
         {home.length > 0 && <button type="button" onClick={() => add(home)} className={`${btnSoft} px-4! text-sm! shrink-0`}>{t.usePantry}</button>}
         {!pantry.items.length && <button type="button" onClick={() => push({ kind: 'add', to: 'pantry' })} className={`${btnSoft} px-4! text-sm! shrink-0`}>{t.addIngredients}</button>}
       </div>

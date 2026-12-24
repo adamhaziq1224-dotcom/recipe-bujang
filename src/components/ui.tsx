@@ -186,7 +186,7 @@ export function Page({ title, heading, onBack, actions, footer, banner, immersiv
       )}
 
       {footer && (
-        <div className="absolute bottom-0 inset-x-0 z-10 pointer-events-none bg-linear-to-t from-paper via-paper/85 to-transparent pt-8" style={{ paddingBottom: 'var(--dock)' }}>
+        <div className="absolute bottom-0 inset-x-0 z-10 pointer-events-none bg-linear-to-t from-paper from-55% to-transparent pt-10" style={{ paddingBottom: 'var(--dock)' }}>
           <div className={`${width} mx-auto px-4 pointer-events-auto`}>{footer}</div>
         </div>
       )}

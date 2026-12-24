@@ -36,11 +36,14 @@ const KEY = 'pantryItems';
 
 export const pantryName = (item: Named, lang: Language) => getIngredient(item.id)?.name[lang] ?? item.names?.[lang] ?? item.name ?? '';
 
+/** Short Malay words people type, for ingredients whose listed name is longer. */
+const SHORT: Record<string, string> = { cili: 'chilli', cilimerah: 'chilli', cilipadi: 'chilli', minyak: 'oil', bawang: 'onion', tepung: 'flour', keju: 'cheese', mi: 'noodles', mee: 'noodles', limau: 'lime', stok: 'chicken-stock' };
+
 /** "Telur", "eggs" and "Egg" all give the listed ingredient, so it cannot be added twice under different names. */
 export function itemIdFor(typed: string): string {
   const key = nameKey(typed);
   const known = INGREDIENTS.find((i) => nameKey(i.name.ms) === key || i.words.some((w) => nameKey(w) === key));
-  return known?.id ?? `own:${key}`;
+  return known?.id ?? (getIngredient(SHORT[key] ?? '') ? SHORT[key] : `own:${key}`);
 }
 
 /** Reads "egg, tofu" typed by the user. Known ingredients get their listed id. */
