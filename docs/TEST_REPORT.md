@@ -10,6 +10,8 @@
 | Other countries | Pass: 5 each, 51 countries in total |
 | Photos show the right dish | 431 of 439 recipes have a photo that was looked at one by one. No photo is used twice. The other 8 show a neutral placeholder. |
 | Load More downloads only the chosen country | Pass, with the packaged files on a test server |
+| Load More from Google Drive through the live server, new design on the emulator | Pass for Malaysia: 57 to 65 recipes, still 65 in airplane mode after a restart |
+| A real Gemini recipe in the new design | Pass on the emulator, in Malay |
 | No duplicates after repeated downloads | Pass |
 | Downloaded recipes work offline | Pass on Android in airplane mode |
 | Damaged file, lost connection, retry | Pass. Nothing is saved from a damaged file. |
@@ -29,8 +31,6 @@
 
 ## Not tested, or limited
 
-- **Load More on the live server.** The Drive folder is shared by link, and this project's server reads all files from it
-  correctly on a PC. The live server on Render must still be updated to the new version.
 - **Real Google login**, and a real phone with this version.
 - **The recipes have not been cooked.** They were written with AI assistance. Test them, and have a fluent speaker read
   the Malay, before a public release.
