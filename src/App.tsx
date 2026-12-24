@@ -128,10 +128,18 @@ export default function App() {
     setStacks((all) => ({ ...all, [tab]: [], home: [] }));
     goTab('home');
   };
-  /** Tapping the tab you are on goes back to its first page. */
+  const mainBox = useRef<HTMLElement>(null);
+  /** Tapping the tab you are on scrolls up. If the page is already at the top, it goes back to the tab's first page. */
   const pressTab = (next: Tab) => {
-    if (next === tab) setStacks((all) => ({ ...all, [next]: [] }));
-    goTab(next);
+    if (next !== tab) return goTab(next);
+    const page = [...(mainBox.current?.querySelectorAll<HTMLElement>('[data-scroll]') ?? [])].find((p) => !p.closest('[inert]'));
+    if (page && page.scrollTop > 4) {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      page.scrollTop = Math.min(page.scrollTop, 800); // From far down, only the last part is animated.
+      page.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    } else {
+      setStacks((all) => ({ ...all, [next]: [] }));
+    }
   };
   const depth = stacks[tab].length;
   useAndroidBack(!!user && (depth > 0 || tab !== 'home'), () => (depth ? pop() : goTab('home')));
@@ -334,7 +342,7 @@ export default function App() {
     <AppContext.Provider value={app}>
       <div className="h-dvh flex flex-col overflow-hidden bg-white text-ink">
         {!online && <p role="status" className="shrink-0 bg-sage text-brand-dark text-sm px-4 py-2 flex items-center justify-center gap-2"><WifiOff className="w-4 h-4 shrink-0" aria-hidden /> {t.offlineNow}</p>}
-        <main className="flex-1 min-h-0 relative">
+        <main ref={mainBox} className="flex-1 min-h-0 relative">
           {TABS.filter((id) => opened.has(id)).map((id) => (
             <Layer key={id} active={id === tab}>
               <Layer active={id === tab && !stacks[id].length}>{ROOTS[id]()}</Layer>
