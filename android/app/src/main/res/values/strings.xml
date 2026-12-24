@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!-- Default language: English. Malay is in values-ms. Screen text is in src/utils/translations.ts. -->
 <resources>
-    <string name="app_name">Pantry Pintar</string>
-    <string name="title_activity_main">Pantry Pintar</string>
+    <string name="app_name">RASA</string>
+    <string name="title_activity_main">RASA</string>
     <string name="package_name" translatable="false">com.pantrypintar.app</string>
     <string name="custom_url_scheme" translatable="false">com.pantrypintar.app</string>
 </resources>

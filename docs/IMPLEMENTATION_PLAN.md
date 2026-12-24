@@ -1,4 +1,4 @@
-# Pantry Pintar upgrade: implementation plan
+# RASA upgrade: implementation plan
 
 Branch: `recipe-upgrade`, cut from `android-app` at `00fee08`. The live server deploys from `android-app`,
 so nothing here reaches users until the branch is merged.

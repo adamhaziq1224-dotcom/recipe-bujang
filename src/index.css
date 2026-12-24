@@ -19,6 +19,9 @@
   --font-sans: "Inter", Roboto, system-ui, sans-serif;
   --color-brand: #005c32;
   --color-brand-dark: #004522;
+  /* The green letter in the RASA name, on white and on the dark green opening screen. */
+  --color-logo: #16a34a;
+  --color-logo-light: #86d957;
   --color-sage: #e6eddb;
   --color-surface: #f7f8f5;
   --color-ink: #171717;

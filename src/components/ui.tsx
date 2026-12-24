@@ -28,11 +28,16 @@ export function Leaf({ className = 'w-7 h-7' }: { className?: string }) {
   );
 }
 
-export function Brand({ lang }: { lang: Language }) {
+/** The app name: RASA, with its first A in green. */
+export function AppName({ onGreen }: { onGreen?: boolean }) {
+  return <>R<span className={onGreen ? 'text-logo-light' : 'text-logo'}>A</span>SA</>;
+}
+
+export function Brand() {
   return (
     <span className="flex items-center gap-2 min-w-0 text-brand">
       <Leaf />
-      <span className="text-[17px] sm:text-xl font-bold tracking-tight truncate">{TRANSLATIONS[lang].appTitle}</span>
+      <span className="text-xl font-extrabold tracking-wide text-ink"><AppName /></span>
     </span>
   );
 }
@@ -78,7 +83,7 @@ export function Page({ title, onBack, actions, footer, banner, narrow, children 
       <header className="shrink-0 border-b border-line">
         <div className={`${width} mx-auto h-16 flex items-center gap-1 ${sub ? 'pl-1 pr-2' : 'px-4 pr-2'}`}>
           {sub && <IconButton Icon={ArrowLeft} label={t.backBtn} onClick={onBack ?? pop} />}
-          <div className="flex-1 min-w-0">{sub ? <p className="text-lg font-semibold truncate">{title}</p> : <Brand lang={lang} />}</div>
+          <div className="flex-1 min-w-0">{sub ? <p className="text-lg font-semibold truncate">{title}</p> : <Brand />}</div>
           {actions ?? (!sub && (
             <>
               <LanguageSwitch lang={lang} setLang={setLang} />

@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.pantrypintar.app',
-  appName: 'Pantry Pintar',
+  appName: 'RASA',
   webDir: 'dist',
   backgroundColor: '#ffffff',
   plugins: {

@@ -6,8 +6,8 @@ import type { IngredientGroup, Unit } from '../logic/ingredients';
 export type Language = 'ms' | 'en';
 
 const ms = {
-  appTitle: 'Pantry Pintar',
-  loadingApp: 'Memuatkan Pantry Pintar...',
+  appTitle: 'RASA',
+  loadingApp: 'Memuatkan RASA...',
 
   // Navigation
   tabExplore: 'Terokai',
@@ -88,7 +88,7 @@ const ms = {
   photoBy: 'Gambar: {author}, {licence}',
   photoMissing: 'Gambar belum tersedia',
   sourceHeading: 'Sumber',
-  sourceOriginal: 'Ditulis untuk Pantry Pintar dengan bantuan AI. Belum diuji di dapur.',
+  sourceOriginal: 'Ditulis untuk RASA dengan bantuan AI. Belum diuji di dapur.',
   sourceWikibooks: 'Diadaptasi dan diterjemah dari Wikibooks Cookbook, {licence}.',
   sourceReference: 'Baca tentang hidangan ini',
   yourRating: 'Penilaian anda',
@@ -303,7 +303,7 @@ const ms = {
   notificationsSub: 'Amaran apabila pemasa memasak tamat.',
   timerSound: 'Bunyi pemasa',
   timerVibrate: 'Getaran pemasa',
-  aboutApp: 'Tentang Pantry Pintar',
+  aboutApp: 'Tentang RASA',
   appVersion: 'Versi {version}',
   webVersion: 'Versi laman web',
   aboutAppText: 'Resipi Malaysia dan dunia dalam Bahasa Melayu dan Inggeris, dengan pantri untuk mencari apa yang boleh dimasak hari ini.',
@@ -352,8 +352,8 @@ export type Translation = typeof ms;
 
 // Typed as Translation: leaving out any text here stops the build.
 const en: Translation = {
-  appTitle: 'Pantry Pintar',
-  loadingApp: 'Loading Pantry Pintar...',
+  appTitle: 'RASA',
+  loadingApp: 'Loading RASA...',
 
   tabExplore: 'Explore',
   tabPantry: 'Pantry',
@@ -428,7 +428,7 @@ const en: Translation = {
   photoBy: 'Photo: {author}, {licence}',
   photoMissing: 'Photo not available yet',
   sourceHeading: 'Source',
-  sourceOriginal: 'Written for Pantry Pintar with AI assistance. Not yet kitchen-tested.',
+  sourceOriginal: 'Written for RASA with AI assistance. Not yet kitchen-tested.',
   sourceWikibooks: 'Adapted and translated from the Wikibooks Cookbook, {licence}.',
   sourceReference: 'Read about this dish',
   yourRating: 'Your rating',
@@ -581,7 +581,7 @@ const en: Translation = {
   removeFromPantry: 'Remove from pantry',
   itemRemoved: '{name} removed from your pantry.',
   itemsRemoved: '{count} ingredients removed from your pantry.',
-  removeItems: 'Remove ingredients',
+  removeItems: 'Remove items',
   removePicked: 'Remove ({count})',
   pickToRemove: 'Tap the ingredients you want to remove.',
   undo: 'Undo',
@@ -639,7 +639,7 @@ const en: Translation = {
   notificationsSub: 'Alerts when a cooking timer ends.',
   timerSound: 'Timer sound',
   timerVibrate: 'Timer vibration',
-  aboutApp: 'About Pantry Pintar',
+  aboutApp: 'About RASA',
   appVersion: 'Version {version}',
   webVersion: 'Website version',
   aboutAppText: 'Malaysian and world recipes in Malay and English, with a pantry that finds what you can cook today.',

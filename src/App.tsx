@@ -19,7 +19,7 @@ import { RecipeDetail } from './components/RecipeDetail';
 import { SavedView } from './components/SavedView';
 import { SearchView } from './components/SearchView';
 import { SettingsView } from './components/SettingsView';
-import { btnPrimary, Empty, Leaf } from './components/ui';
+import { AppName, btnPrimary, Empty, Leaf } from './components/ui';
 import { getCountry } from './data/countries';
 import { getAllRecipes, seedBuiltInRecipes } from './data/db';
 import type { StoredRecipe } from './data/types';
@@ -50,7 +50,7 @@ function Splash({ lang }: { lang: Language }) {
   return (
     <div className="h-app bg-brand flex flex-col items-center justify-center gap-4 text-white">
       <Leaf className="w-16 h-16" />
-      <p className="text-2xl font-bold tracking-tight">{TRANSLATIONS[lang].appTitle}</p>
+      <p className="text-4xl font-extrabold tracking-wide"><AppName onGreen /></p>
       <p className="text-sm" role="status">{TRANSLATIONS[lang].loadingApp}</p>
     </div>
   );

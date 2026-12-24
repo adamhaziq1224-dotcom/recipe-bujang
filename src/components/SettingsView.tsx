@@ -131,7 +131,7 @@ export function SettingsView() {
           <ul className="list-disc pl-5 space-y-3 text-[15px] leading-relaxed">{[t.privacy1, t.privacy2, t.privacy3, t.privacy4].map((line) => <li key={line}>{line}</li>)}</ul>
         </Dialog>
       )}
-      {open === 'about' && <Dialog title={t.aboutApp} closeLabel={t.close} onClose={close}><div className="space-y-3"><Brand lang={lang} /><Text>{t.aboutAppText}</Text><p className="text-sm text-muted">{versionText}</p></div></Dialog>}
+      {open === 'about' && <Dialog title={t.aboutApp} closeLabel={t.close} onClose={close}><div className="space-y-3"><Brand /><Text>{t.aboutAppText}</Text><p className="text-sm text-muted">{versionText}</p></div></Dialog>}
     </Page>
   );
 }

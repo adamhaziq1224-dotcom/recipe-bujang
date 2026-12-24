@@ -1,9 +1,9 @@
-# Pantry Pintar on Android
+# RASA on Android
 
 The Android app is the same React app, packed inside an Android "box" by [Capacitor](https://capacitorjs.com).
 Change the interface in `src/` as usual, then rebuild. There is no second copy of the screens.
 
-App id: `com.pantrypintar.app` (final: changing it later would make it a different app to Android and Firebase).
+App id: `com.pantrypintar.app` (from the first name of the app, and final: changing it later would make it a different app to Android and Firebase).
 
 ## Build the APK
 

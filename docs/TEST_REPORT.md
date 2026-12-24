@@ -4,7 +4,7 @@
 
 | Requirement | Result |
 |---|---|
-| English shows no Malay, Malay shows no English | Pass. Every line of every recipe and the main screens were scanned in both languages. Dish names and "Pantry Pintar" stay as they are. |
+| English shows no Malay, Malay shows no English | Pass. Every line of every recipe and the main screens were scanned in both languages. Dish names and "RASA" stay as they are. |
 | Malaysia has 50 or more complete recipes without Load More | Pass: 57 |
 | Popular cuisines | Pass: US, Japan, South Korea and Indonesia 20 each; China, Thailand, India and Italy 15 each |
 | Other countries | Pass: 5 each, 51 countries in total |
