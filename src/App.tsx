@@ -3,13 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ChefHat, Compass, Globe, LogOut, Plus, Settings, Sparkles } from 'lucide-react';
-import { CountryView, ExploreView } from './components/BrowseViews';
-import { Brand, LanguageSwitch, LoginView } from './components/LoginView';
-import { PantryView } from './components/PantryView';
+import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Archive, Bookmark, Home, RefreshCw, Search, WifiOff } from 'lucide-react';
+import { AppContext, AppState, Screen, Tab, ToastAction, UserProfile } from './appContext';
+import { AddIngredientsView } from './components/AddIngredientsView';
+import { AiView } from './components/AiView';
+import { CookingComplete, CookingMode } from './components/CookingMode';
+import { CuisineView } from './components/CuisineView';
+import { DownloadsView } from './components/DownloadsView';
+import { ExploreView } from './components/ExploreView';
+import { HomeView } from './components/HomeView';
+import { LoginView } from './components/LoginView';
+import { MyPantryView } from './components/MyPantryView';
+import { RecipeDetail } from './components/RecipeDetail';
 import { SavedView } from './components/SavedView';
-import { SettingsDialog } from './components/SettingsDialog';
+import { SearchView } from './components/SearchView';
+import { SettingsView } from './components/SettingsView';
+import { btnPrimary, Empty, Leaf } from './components/ui';
 import { getCountry } from './data/countries';
 import { getAllRecipes, seedBuiltInRecipes } from './data/db';
 import type { StoredRecipe } from './data/types';
@@ -24,27 +34,24 @@ import {
   syncUserProfile,
 } from './firebase';
 import { GUEST_UID, isGuestSession, setGuestSession } from './guest';
+import { Match, matchRecipe, usePantry } from './logic/pantry';
 import { wakeServer } from './native/api';
 import { useAndroidBack } from './native/backButton';
 import { fill, Language, TRANSLATIONS } from './utils/translations';
 
-interface UserProfile {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-}
-
-type Tab = 'explore' | 'country' | 'pantry' | 'list';
-interface Toast { message: string; type: 'success' | 'error'; action?: { label: string; run: () => void } }
+interface Toast { message: string; type: 'success' | 'error'; action?: ToastAction }
 
 const GUEST: UserProfile = { id: GUEST_UID, name: '', email: '' };
+const TABS: Tab[] = ['home', 'explore', 'pantry', 'saved'];
+type Stacks = Record<Tab, Screen[]>;
+const NO_SCREENS: Stacks = { home: [], explore: [], pantry: [], saved: [] };
 
 function Splash({ lang }: { lang: Language }) {
   return (
-    <div className="min-h-screen bg-[#f5f5f0] flex flex-col items-center justify-center gap-4 text-[#5a5a40]">
-      <div className="w-12 h-12 bg-[#5a5a40] rounded-2xl flex items-center justify-center text-white animate-pulse"><ChefHat className="w-6 h-6" aria-hidden /></div>
-      <p className="text-sm font-medium" role="status">{TRANSLATIONS[lang].loadingApp}</p>
+    <div className="h-dvh bg-brand flex flex-col items-center justify-center gap-4 text-white">
+      <Leaf className="w-16 h-16" />
+      <p className="text-2xl font-bold tracking-tight">{TRANSLATIONS[lang].appTitle}</p>
+      <p className="text-sm" role="status">{TRANSLATIONS[lang].loadingApp}</p>
     </div>
   );
 }
@@ -55,27 +62,81 @@ function inOrder(recipes: StoredRecipe[]): StoredRecipe[] {
   return [...recipes].sort((a, b) => rank(a) - rank(b) || a.country.localeCompare(b.country) || a.order - b.order);
 }
 
+/** Keeps a page alive while it is behind another one, so its scroll position, search and tabs are still there on return. */
+function Layer({ active, children }: { active: boolean; children: ReactNode }) {
+  const lastFocus = useRef<HTMLElement | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const wasActive = useRef(active);
+  useEffect(() => {
+    if (active && !wasActive.current && lastFocus.current?.isConnected && document.activeElement === document.body) lastFocus.current.focus({ preventScroll: true });
+    wasActive.current = active;
+  }, [active]);
+  return (
+    <div ref={box} inert={!active} onFocus={(e) => { lastFocus.current = e.target; }} className={`absolute inset-0 ${active ? '' : 'invisible'}`}>
+      {children}
+    </div>
+  );
+}
+
+function ScreenView({ screen }: { screen: Screen }) {
+  switch (screen.kind) {
+    case 'cuisine': return <CuisineView countryId={screen.country} />;
+    case 'search': return <SearchView start={screen.filters} />;
+    case 'recipe': return <RecipeDetail id={screen.id} />;
+    case 'cook': return <CookingMode id={screen.id} servings={screen.servings} />;
+    case 'done': return <CookingComplete id={screen.id} />;
+    case 'add': return <AddIngredientsView />;
+    case 'ai': return <AiView country={screen.country} />;
+    case 'settings': return <SettingsView />;
+    case 'downloads': return <DownloadsView />;
+  }
+}
+
+const ROOTS: Record<Tab, () => ReactNode> = { home: () => <HomeView />, explore: () => <ExploreView />, pantry: () => <MyPantryView />, saved: () => <SavedView /> };
+
 export default function App() {
   const [lang, setLang] = useState<Language>(() => (localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'));
-  const [tab, setTab] = useState<Tab>('explore');
+  const [tab, setTab] = useState<Tab>('home');
+  /** Tabs are drawn the first time they are opened. */
+  const [opened, setOpened] = useState<Set<Tab>>(new Set(['home']));
+  const [stacks, setStacks] = useState<Stacks>(NO_SCREENS);
   const [user, setUser] = useState<UserProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [recipes, setRecipes] = useState<StoredRecipe[]>([]);
   const [recipeState, setRecipeState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [saved, setSaved] = useState<SavedRecipe[]>([]);
   const [savedState, setSavedState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [offlineCopy, setOfflineCopy] = useState(false);
-  const [aiCountry, setAiCountry] = useState('MY');
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [savedOffline, setSavedOffline] = useState(false);
+  const [online, setOnline] = useState(navigator.onLine);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastBox = useRef<HTMLDivElement>(null);
   const toastTimer = useRef(0);
 
   const t = TRANSLATIONS[lang];
   const isGuest = user?.id === GUEST_UID;
-  useAndroidBack(!!user && tab !== 'explore', () => setTab('explore'));
 
-  const showToast = useCallback((message: string, type: Toast['type'] = 'success', action?: Toast['action']) => {
+  // ------------------------------------------------------------ navigation
+  const change = useCallback((edit: (stack: Screen[]) => Screen[]) => setStacks((all) => ({ ...all, [tab]: edit(all[tab]) })), [tab]);
+  const push = useCallback((screen: Screen) => change((s) => [...s, screen]), [change]);
+  const replace = useCallback((screen: Screen) => change((s) => [...s.slice(0, -1), screen]), [change]);
+  const pop = useCallback(() => change((s) => s.slice(0, -1)), [change]);
+  const goTab = useCallback((next: Tab) => {
+    setOpened((o) => new Set(o).add(next));
+    setTab(next);
+  }, []);
+  const goHome = () => {
+    setStacks((all) => ({ ...all, [tab]: [], home: [] }));
+    goTab('home');
+  };
+  /** Tapping the tab you are on goes back to its first page. */
+  const pressTab = (next: Tab) => {
+    if (next === tab) setStacks((all) => ({ ...all, [next]: [] }));
+    goTab(next);
+  };
+  const depth = stacks[tab].length;
+  useAndroidBack(!!user && (depth > 0 || tab !== 'home'), () => (depth ? pop() : goTab('home')));
+
+  const showToast = useCallback((message: string, type: Toast['type'] = 'success', action?: ToastAction) => {
     window.clearTimeout(toastTimer.current);
     setToast({ message, type, action });
     toastTimer.current = window.setTimeout(() => setToast(null), 5000);
@@ -92,8 +153,20 @@ export default function App() {
     localStorage.setItem('pantry_lang', lang);
     document.documentElement.lang = lang;
     document.title = TRANSLATIONS[lang].appTitle;
+    setToast(null); // It is still in the other language.
   }, [lang]);
 
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+
+  // --------------------------------------------------------------- recipes
   const reloadRecipes = useCallback(async () => setRecipes(inOrder(await getAllRecipes())), []);
   const startRecipes = useCallback(async () => {
     setRecipeState('loading');
@@ -127,39 +200,44 @@ export default function App() {
     });
   }, []);
 
+  // ----------------------------------------------------------------- saved
   const userId = user?.id;
-  const loadSaved = useCallback(async () => {
+  const readSaved = useCallback(async () => {
     if (!userId) return setSaved([]);
+    const list = await fetchUserSavedRecipes(userId);
+    setSaved(list.items);
+    setSavedOffline(list.offline);
+    setSavedState('ready');
+  }, [userId]);
+  const reloadSaved = useCallback(async () => {
     setSavedState('loading');
     try {
-      const list = await fetchUserSavedRecipes(userId);
-      setSaved(list.items);
-      setOfflineCopy(list.offline);
-      setSavedState('ready');
+      await readSaved();
     } catch (error) {
       console.error('Saved recipes could not be loaded:', error);
       setSavedState('error');
     }
-  }, [userId]);
-  useEffect(() => { void loadSaved(); }, [loadSaved]);
+  }, [readSaved]);
+  useEffect(() => { void reloadSaved(); }, [reloadSaved]);
 
   const savedIds = useMemo(() => new Set(saved.map((s) => s.id)), [saved]);
+  const byId = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
 
-  const save = async (input: SavedRecipeInput, id?: string) => {
+  const store = async (input: SavedRecipeInput, id?: string, quiet = false) => {
     if (!userId) return showToast(t.signInFirst, 'error');
     try {
       await saveUserRecipe(userId, input, id);
-      await loadSaved();
-      showToast(fill(t.savedToast, { title: input.title }), 'success', { label: t.viewSaved, run: () => setTab('list') });
+      await readSaved();
+      if (!quiet) showToast(fill(t.savedToast, { title: input.title }), 'success', { label: t.viewSaved, run: () => { setStacks((all) => ({ ...all, saved: [] })); goTab('saved'); } });
     } catch (error) {
       console.error('Recipe not saved:', error);
       showToast(t.saveFailed, 'error');
     }
   };
 
-  const saveAppRecipe = (r: StoredRecipe) => {
+  const saveRecipe = async (r: StoredRecipe) => {
     if (savedIds.has(r.id)) return;
-    return save({
+    await store({
       title: r.name[lang],
       description: r.about[lang],
       cuisineType: r.cuisine,
@@ -172,33 +250,47 @@ export default function App() {
     }, r.id);
   };
 
-  const remove = async (id: string) => {
-    if (!userId) return false;
+  const unsave = async (id: string) => {
+    const old = saved.find((s) => s.id === id);
+    if (!userId || !old) return;
     try {
       await deleteUserRecipe(userId, id);
-      await loadSaved();
-      showToast(t.deletedToast);
-      return true;
+      await readSaved();
+      const { id: _, ...input } = old;
+      showToast(t.deletedToast, 'success', { label: t.undo, run: () => void store(input, id, true) });
     } catch (error) {
-      console.error('Recipe not deleted:', error);
+      console.error('Recipe not removed:', error);
       showToast(t.deleteFailed, 'error');
-      return false;
     }
   };
+
+  // ---------------------------------------------------------------- pantry
+  const pantryError = useCallback(() => showToast(TRANSLATIONS[localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'].pantryFailed, 'error'), [showToast]);
+  const pantry = usePantry(pantryError);
+  const matchOf = useMemo(() => {
+    const known = new Map<StoredRecipe, Match>();
+    return (r: StoredRecipe) => {
+      let match = known.get(r);
+      if (!match) known.set(r, (match = matchRecipe(r, pantry.items)));
+      return match;
+    };
+  }, [pantry.items]);
 
   const logout = async () => {
     setGuestSession(false);
     await signOutFirebase();
     setUser(null);
-    setTab('explore');
+    setStacks(NO_SCREENS);
+    setTab('home');
+    setOpened(new Set(['home']));
     showToast(t.loggedOut);
   };
 
   const toastView = (
-    <div ref={toastBox} popover="manual" role="status" className={`fixed inset-auto bottom-20 left-1/2 -translate-x-1/2 m-0 w-max max-w-[calc(100%-2rem)] px-5 py-3.5 rounded-2xl shadow-2xl items-center gap-4 text-white font-medium text-sm border-0 ${toast ? 'flex' : 'hidden'} ${toast?.type === 'error' ? 'bg-red-700' : 'bg-[#2d2d2a]'}`}>
-      <span>{toast?.message}</span>
+    <div ref={toastBox} popover="manual" role="status" className={`fixed inset-auto bottom-24 left-1/2 -translate-x-1/2 m-0 w-max max-w-[calc(100%-2rem)] pl-4 pr-2 py-1 min-h-12 rounded-xl shadow-lg items-center gap-3 text-white text-sm border-0 ${toast ? 'flex' : 'hidden'} ${toast?.type === 'error' ? 'bg-danger' : 'bg-ink'}`}>
+      <span className="py-2 pr-2">{toast?.message}</span>
       {toast?.action && (
-        <button type="button" onClick={() => { toast.action!.run(); setToast(null); }} className="font-bold text-amber-300 py-1 shrink-0 cursor-pointer">{toast.action.label}</button>
+        <button type="button" onClick={() => { toast.action!.run(); setToast(null); }} className="font-semibold text-sage min-h-12 px-3 shrink-0">{toast.action.label}</button>
       )}
     </div>
   );
@@ -214,66 +306,58 @@ export default function App() {
     );
   }
 
-  const browse = { recipes, lang, savedIds, onSave: saveAppRecipe, showToast };
-  const tabs = [
-    { id: 'explore', Icon: Compass, short: t.tabExplore, long: t.tabExplore },
-    { id: 'country', Icon: Globe, short: t.tabCountry, long: t.tabCountry },
-    { id: 'pantry', Icon: Sparkles, short: t.tabPantryShort, long: t.tabPantry },
-    { id: 'list', Icon: BookOpen, short: t.tabSavedShort, long: t.tabSaved },
+  if (recipeState === 'error') {
+    return (
+      <div className="h-dvh flex items-center justify-center" role="alert">
+        <Empty Icon={RefreshCw} title={t.recipesFailed}><button type="button" onClick={startRecipes} className={btnPrimary}>{t.retry}</button></Empty>
+      </div>
+    );
+  }
+
+  const app: AppState = {
+    lang, setLang, t, user, isGuest, logout,
+    recipes, byId, reloadRecipes,
+    saved, savedState, savedOffline, savedIds, reloadSaved, saveRecipe, saveText: (input) => store(input), unsave,
+    pantry, matchOf,
+    push, replace, pop, goTab, goHome, showToast,
+  };
+
+  const nav = [
+    { id: 'home', Icon: Home, label: t.tabHome },
+    { id: 'explore', Icon: Search, label: t.tabExplore },
+    { id: 'pantry', Icon: Archive, label: t.tabPantry },
+    { id: 'saved', Icon: Bookmark, label: t.tabSaved },
   ] as const;
+  const top = stacks[tab][depth - 1]?.kind;
 
   return (
-    <div className="h-screen bg-[#f5f5f0] flex flex-col overflow-hidden text-[#2d2d2a]">
-      <header className="h-18 md:h-20 flex items-center px-4 md:px-10 border-b border-[#e5e5df] justify-between gap-2 bg-white shrink-0">
-        <Brand lang={lang} />
-        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
-          <LanguageSwitch lang={lang} setLang={setLang} />
-          <div className="hidden md:flex items-center gap-3 bg-[#f8f8f5] px-4 py-1.5 rounded-full border border-[#e5e5df]">
-            {user.avatar ? <img src={user.avatar} alt="" className="w-7 h-7 rounded-full object-cover" /> : <div className="w-7 h-7 rounded-full bg-[#5a5a40] text-white flex items-center justify-center font-bold text-xs" aria-hidden>{(isGuest ? t.guestName : user.name).charAt(0).toUpperCase()}</div>}
-            <div>
-              <p className="text-xs font-bold leading-none">{isGuest ? t.guestName : user.name}</p>
-              <p className="text-[11px] text-[#6e6e62] mt-0.5">{isGuest ? t.guestStatus : user.email}</p>
+    <AppContext.Provider value={app}>
+      <div className="h-dvh flex flex-col overflow-hidden bg-white text-ink">
+        {!online && <p role="status" className="shrink-0 bg-sage text-brand-dark text-sm px-4 py-2 flex items-center justify-center gap-2"><WifiOff className="w-4 h-4 shrink-0" aria-hidden /> {t.offlineNow}</p>}
+        <main className="flex-1 min-h-0 relative">
+          {TABS.filter((id) => opened.has(id)).map((id) => (
+            <Layer key={id} active={id === tab}>
+              <Layer active={id === tab && !stacks[id].length}>{ROOTS[id]()}</Layer>
+              {stacks[id].map((screen, i) => <Layer key={`${i}-${screen.kind}`} active={id === tab && i === stacks[id].length - 1}><ScreenView screen={screen} /></Layer>)}
+            </Layer>
+          ))}
+        </main>
+
+        {top !== 'cook' && (
+          <nav aria-label={t.mainMenu} className="shrink-0 border-t border-line bg-white">
+            <div className="max-w-2xl mx-auto h-16 flex">
+              {nav.map(({ id, Icon, label }) => (
+                <button key={id} type="button" onClick={() => pressTab(id)} aria-current={tab === id ? 'page' : undefined}
+                  className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-1 text-xs ${tab === id ? 'text-brand font-semibold' : 'text-muted font-medium'}`}>
+                  <Icon className={`w-6 h-6 ${tab === id ? 'fill-sage' : ''}`} aria-hidden />
+                  <span className="truncate max-w-full px-1">{label}</span>
+                </button>
+              ))}
             </div>
-          </div>
-          <button type="button" onClick={() => setSettingsOpen(true)} aria-label={t.settings} title={t.settings} className="p-2.5 text-[#5c5c4e] cursor-pointer"><Settings className="w-5 h-5" aria-hidden /></button>
-          <button type="button" onClick={logout} aria-label={t.logout} title={t.logout} className="p-2.5 text-[#5c5c4e] hover:text-red-700 cursor-pointer"><LogOut className="w-5 h-5" aria-hidden /></button>
-          <button type="button" onClick={() => setTab('pantry')} className="bg-[#5a5a40] text-white px-5 py-2.5 rounded-full font-bold text-sm hidden lg:flex items-center gap-1.5 cursor-pointer"><Plus className="w-4 h-4" aria-hidden /> {t.generateRecipeBtn}</button>
-        </div>
-      </header>
-
-      <main className="flex-1 overflow-hidden relative">
-        {recipeState === 'error' && tab !== 'pantry' && tab !== 'list' ? (
-          <div className="h-full flex flex-col items-center justify-center gap-4 p-8 text-center" role="alert">
-            <p className="font-bold">{t.recipesFailed}</p>
-            <button type="button" onClick={startRecipes} className="bg-[#5a5a40] text-white px-6 py-3 rounded-full font-bold cursor-pointer">{t.retry}</button>
-          </div>
-        ) : tab === 'explore' ? (
-          <ExploreView {...browse} />
-        ) : tab === 'country' ? (
-          <CountryView {...browse} onRecipesChanged={reloadRecipes} onOpenAIGenerator={(id) => { setAiCountry(id); setTab('pantry'); }} />
-        ) : tab === 'pantry' ? (
-          <PantryView lang={lang} countryId={aiCountry} onCountryChange={setAiCountry} onSave={(r) => save(r)} showToast={showToast} />
-        ) : (
-          <SavedView saved={saved} status={savedState} offline={offlineCopy} recipes={recipes} lang={lang} onRefresh={loadSaved} onDelete={remove} showToast={showToast} />
+          </nav>
         )}
-      </main>
-
-      <nav className="h-16 bg-white border-t border-[#e5e5df] flex justify-around md:justify-center md:gap-8 shrink-0 px-2">
-        {tabs.map(({ id, Icon, short, long }) => (
-          <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
-            className={`flex flex-1 md:flex-none flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 font-bold text-[11px] sm:text-sm px-1 sm:px-3 border-b-2 cursor-pointer ${tab === id ? 'text-[#5a5a40] border-[#5a5a40]' : 'text-[#6e6e62] border-transparent'}`}>
-            <span className="relative">
-              <Icon className={`h-5 w-5 ${id === 'pantry' ? 'text-amber-600' : ''}`} aria-hidden />
-              {id === 'list' && saved.length > 0 && <span className="absolute -top-1.5 -right-3 bg-amber-700 text-white text-[10px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center">{saved.length}</span>}
-            </span>
-            <span className="sm:hidden">{short}</span>
-            <span className="hidden sm:inline">{long}</span>
-          </button>
-        ))}
-      </nav>
-
-      {settingsOpen && <SettingsDialog lang={lang} setLang={setLang} recipes={recipes} onRecipesChanged={reloadRecipes} onClose={() => setSettingsOpen(false)} showToast={showToast} />}
+      </div>
       {toastView}
-    </div>
+    </AppContext.Provider>
   );
 }

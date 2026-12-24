@@ -1,6 +1,6 @@
 import React from 'react';
 import { TRANSLATIONS } from '../utils/translations';
-import { ChefHat } from 'lucide-react';
+import { TriangleAlert } from 'lucide-react';
 
 interface State {
   hasError: boolean;
@@ -30,24 +30,11 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     if (this.state.hasError) {
       const t = TRANSLATIONS[localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'];
       return (
-        <div className="min-h-screen w-full bg-[#f5f5f0] flex items-center justify-center p-6 font-sans text-[#2d2d2a]">
-          <div className="bg-white rounded-[32px] p-8 max-w-md w-full border border-[#e5e5df] shadow-xl text-center space-y-4">
-            <div className="w-14 h-14 bg-[#5a5a40] rounded-2xl flex items-center justify-center text-white mx-auto">
-              <ChefHat className="w-7 h-7" />
-            </div>
-            <h2 className="text-xl font-serif font-bold italic text-[#3a3a2a]">
-              {t.crashTitle}
-            </h2>
-            <p className="text-xs text-[#8e8e8e] break-words">
-              {t.crashText}
-            </p>
-            <button
-              onClick={() => window.location.reload()}
-              className="w-full bg-[#5a5a40] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#4a4a35] transition-colors cursor-pointer"
-            >
-              {t.reload}
-            </button>
-          </div>
+        <div className="min-h-dvh bg-white text-ink flex flex-col items-center justify-center p-6 text-center" role="alert">
+          <span className="w-20 h-20 rounded-full bg-sage text-brand flex items-center justify-center"><TriangleAlert className="w-9 h-9" aria-hidden /></span>
+          <h1 className="mt-4 text-xl font-semibold">{t.crashTitle}</h1>
+          <p className="mt-1 text-[15px] text-muted">{t.crashText}</p>
+          <button type="button" onClick={() => window.location.reload()} className="mt-6 min-h-12 px-6 rounded-xl bg-brand text-white font-medium">{t.reload}</button>
         </div>
       );
     }

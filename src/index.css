@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@theme {
+  --font-sans: "Inter", Roboto, system-ui, sans-serif;
+  --color-brand: #005c32;
+  --color-brand-dark: #004522;
+  --color-sage: #e6eddb;
+  --color-surface: #f7f8f5;
+  --color-ink: #171717;
+  --color-muted: #6b7280;
+  --color-line: #e2e5e0;
+  --color-danger: #dc2626;
+  --color-youtube: #cc0000;
+  --color-youtube-dark: #a30000;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { background: #fff; color: var(--color-ink); }
+  button:not(:disabled), select, summary, label { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

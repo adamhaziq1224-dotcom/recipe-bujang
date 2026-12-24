@@ -1,33 +1,8 @@
 import { useState } from 'react';
-import { ChefHat, User as UserIcon } from 'lucide-react';
+import { User as UserIcon } from 'lucide-react';
 import { signInWithGooglePopup } from '../firebase';
 import { Language, TRANSLATIONS } from '../utils/translations';
-
-export function LanguageSwitch({ lang, setLang }: { lang: Language; setLang: (l: Language) => void }) {
-  return (
-    <div className="flex items-center shrink-0 bg-[#f0f0e8] p-1 rounded-full border border-[#e5e5df] text-xs font-bold" role="group" aria-label={TRANSLATIONS[lang].language}>
-      {(['ms', 'en'] as const).map((l) => (
-        <button key={l} type="button" lang={l} onClick={() => setLang(l)} aria-pressed={lang === l} aria-label={l === 'ms' ? 'Bahasa Melayu' : 'English'}
-          className={`px-3 py-2 rounded-full cursor-pointer ${lang === l ? 'bg-[#5a5a40] text-white' : 'text-[#5c5c4e]'}`}>
-          {l === 'ms' ? 'BM' : 'EN'}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export function Brand({ lang }: { lang: Language }) {
-  const t = TRANSLATIONS[lang];
-  return (
-    <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-      <div className="w-10 h-10 shrink-0 bg-[#5a5a40] rounded-xl flex items-center justify-center text-white"><ChefHat className="w-6 h-6" aria-hidden /></div>
-      <div className="min-w-0">
-        <h1 className="text-lg sm:text-xl md:text-2xl font-serif font-bold italic text-[#3a3a2a] leading-none">{t.appTitle}</h1>
-        <p className="text-[11px] text-[#6e6e62] mt-0.5 hidden sm:block">{t.appSubtitle}</p>
-      </div>
-    </div>
-  );
-}
+import { Brand, btnOutline, btnPrimary, LanguageSwitch, Leaf } from './ui';
 
 export function LoginView({ lang, setLang, onGuest }: { lang: Language; setLang: (l: Language) => void; onGuest: () => void }) {
   const t = TRANSLATIONS[lang];
@@ -48,18 +23,18 @@ export function LoginView({ lang, setLang, onGuest }: { lang: Language; setLang:
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f5f0] flex flex-col text-[#2d2d2a]">
-      <header className="h-20 flex items-center px-5 md:px-12 border-b border-[#e5e5df] justify-between bg-white shrink-0">
+    <div className="min-h-dvh bg-white flex flex-col">
+      <header className="h-16 flex items-center px-4 border-b border-line justify-between gap-2 shrink-0">
         <Brand lang={lang} />
         <LanguageSwitch lang={lang} setLang={setLang} />
       </header>
-      <main className="flex-1 flex items-center justify-center p-5">
-        <div className="bg-white rounded-[32px] p-8 md:p-12 border border-[#e5e5df] shadow-lg w-full max-w-lg text-center">
-          <div className="w-20 h-20 bg-[#5a5a40] rounded-3xl flex items-center justify-center text-white mx-auto"><ChefHat className="w-10 h-10" aria-hidden /></div>
-          <h2 className="text-3xl font-serif font-bold italic text-[#3a3a2a] mt-7">{t.loginTitle}</h2>
-          <p className="text-[#5c5c4e] leading-relaxed mt-3">{t.loginIntro}</p>
-          <div className="mt-8 space-y-4">
-            <button type="button" onClick={google} disabled={busy} className="w-full bg-[#5a5a40] text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60">
+      <main className="flex-1 flex items-center justify-center px-4 py-8">
+        <div className="w-full max-w-sm text-center">
+          <span className="w-24 h-24 rounded-full bg-sage text-brand flex items-center justify-center mx-auto"><Leaf className="w-13 h-13" /></span>
+          <h1 className="text-[1.75rem] font-bold tracking-tight mt-6">{t.loginTitle}</h1>
+          <p className="text-[15px] text-muted leading-relaxed mt-2">{t.loginIntro}</p>
+          <div className="mt-8 space-y-3">
+            <button type="button" onClick={google} disabled={busy} className={`${btnPrimary} w-full`}>
               <svg className="w-6 h-6 bg-white rounded-full p-0.5" viewBox="0 0 24 24" aria-hidden>
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -68,12 +43,12 @@ export function LoginView({ lang, setLang, onGuest }: { lang: Language; setLang:
               </svg>
               {busy ? t.signingIn : t.loginGoogle}
             </button>
-            {error && <p role="alert" className="text-sm text-red-800 bg-red-50 border border-red-200 rounded-2xl p-3.5">{t[error]}</p>}
-            <p className="text-sm text-[#6e6e62]">{t.or}</p>
-            <button type="button" onClick={onGuest} disabled={busy} className="w-full bg-white border border-[#5a5a40] text-[#5a5a40] py-4 rounded-2xl font-bold flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60">
+            {error && <p role="alert" className="text-sm text-danger border border-danger rounded-xl p-3.5">{t[error]}</p>}
+            <p className="text-sm text-muted">{t.or}</p>
+            <button type="button" onClick={onGuest} disabled={busy} className={`${btnOutline} w-full`}>
               <UserIcon className="w-5 h-5" aria-hidden /> {t.loginGuest}
             </button>
-            <p className="text-sm text-[#6e6e62]">{t.loginGuestNote}</p>
+            <p className="text-sm text-muted">{t.loginGuestNote}</p>
           </div>
         </div>
       </main>
