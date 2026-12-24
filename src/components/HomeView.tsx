@@ -18,7 +18,7 @@ function Featured({ recipes }: { recipes: StoredRecipe[] }) {
   const [at, setAt] = useState(0);
   return (
     <section aria-label={t.featured}>
-      <div onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar overscroll-x-contain pb-6 -mb-6">
+      <div onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar overscroll-x-contain pb-12 -mb-12">
         {recipes.map((r, i) => (
           <button key={r.id} type="button" onClick={(e) => openRecipe(r.id, e.currentTarget.querySelector('[data-photo]'))} className="still group w-full shrink-0 snap-start text-left px-4">
             <span data-photo={r.id} className="block rounded-[1.75rem] overflow-hidden"><RecipeImage src={r.image?.src} alt="" category={r.category} eager={i === 0} className="w-full h-64 md:h-96" /></span>
@@ -75,7 +75,7 @@ export function HomeView() {
           {POPULAR.map((id) => {
             const country = countryOf(id);
             return (
-              <button key={id} type="button" onClick={() => push({ kind: 'cuisine', country: id })} className="w-19 text-center text-[13px] font-semibold leading-tight">
+              <button key={id} type="button" onClick={() => push({ kind: 'cuisine', country: id })} className="w-19 flex flex-col items-center text-center text-[13px] font-semibold leading-tight">
                 <span className="relative block w-17 h-17 mx-auto mb-2">
                   <RecipeImage src={photoOf(id)} alt="" small className="w-full h-full rounded-full ring-3 ring-white shadow-soft" />
                   <Flag country={country} className="absolute -right-1 bottom-0 w-7 h-[21px] border-2! border-white!" />
@@ -84,7 +84,7 @@ export function HomeView() {
               </button>
             );
           })}
-          <button type="button" onClick={() => goTab('explore')} className="w-19 text-center text-[13px] font-semibold leading-tight">
+          <button type="button" onClick={() => goTab('explore')} className="w-19 flex flex-col items-center text-center text-[13px] font-semibold leading-tight">
             <span className="w-17 h-17 mx-auto mb-2 rounded-full bg-sage text-brand flex items-center justify-center"><Globe className="w-7 h-7" aria-hidden /></span>
             {t.otherCountries}
           </button>

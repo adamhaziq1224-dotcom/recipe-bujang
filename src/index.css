@@ -73,6 +73,9 @@
 @layer base {
   html { zoom: var(--app-size); -webkit-tap-highlight-color: transparent; }
   body { background: var(--color-paper); color: var(--color-ink); overscroll-behavior: none; }
+  /* Holding a finger on a page opens menus. Only recipe text and typed text can be selected and copied. */
+  body { user-select: none; }
+  input, textarea, [role="tabpanel"] p, [role="tabpanel"] li span { user-select: text; }
   h1, h2, h3 { text-wrap: balance; }
   button:not(:disabled), select, summary, label { cursor: pointer; }
   /* Every button gives a little under the finger and springs back. */

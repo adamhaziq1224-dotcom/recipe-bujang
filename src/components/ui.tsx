@@ -102,6 +102,7 @@ interface PageProps {
 }
 
 const PULL = 72;
+const SHORT_NAME: Record<Language, string> = { en: 'EN', ms: 'BM' };
 
 export function Page({ title, heading, onBack, actions, footer, banner, immersive, compact, narrow, noDock, onRefresh, children }: PageProps) {
   const { lang, setLang, t, pop, openDashboard } = useApp();
@@ -179,7 +180,7 @@ export function Page({ title, heading, onBack, actions, footer, banner, immersiv
               </button>
               <div className="flex-1 min-w-0">{small && (compact ?? <p className="text-lg font-bold tracking-tight truncate animate-rise">{heading}</p>)}</div>
               {typeof actions === 'function' ? actions(false) : actions}
-              <button type="button" onClick={() => { haptic('tick'); setLang(lang === 'en' ? 'ms' : 'en'); }} aria-label={t.switchLanguage} className="w-12 h-12 shrink-0 text-base font-bold">{lang === 'en' ? 'EN' : 'BM'}</button>
+              <button type="button" onClick={() => { haptic('tick'); setLang(lang === 'en' ? 'ms' : 'en'); }} aria-label={t.switchLanguage} className="w-12 h-12 shrink-0 text-base font-bold">{SHORT_NAME[lang]}</button>
             </div>
           </header>
         </>
