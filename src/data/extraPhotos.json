@@ -62,6 +62,42 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Acar_mentimun.jpg"
  },
+ "my-acar-rampai": {
+  "src": "/photos/my-acar-rampai.webp",
+  "author": "Ethanf711",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Acar_(Nonya_pickled_vegetables).jpg"
+ },
+ "my-air-asam": {
+  "src": "/photos/my-air-asam.webp",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Phrik_nam_pla_(cropped).jpg",
+  "like": {
+   "ms": "sos cicah Thai (phrik nam pla)",
+   "en": "Thai chilli dip (phrik nam pla)"
+  }
+ },
+ "my-air-katira": {
+  "src": "/photos/my-air-katira.webp",
+  "author": "Jacklee.",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Katira_drink,_Singapore_-_20160919-02.jpg"
+ },
+ "my-air-mata-kucing": {
+  "src": "/photos/my-air-mata-kucing.webp",
+  "author": "Fumikas Sagisavas",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Winter_melon_punch_(traditional_wax_gourd_drink).jpg",
+  "like": {
+   "ms": "minuman kundur",
+   "en": "winter melon drink"
+  }
+ },
  "my-ais-kacang": {
   "src": "/photos/my-ais-kacang.webp",
   "author": "Andrew Bogott",
@@ -83,6 +119,28 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Syrup_Bandung_with_Cincau.jpg"
  },
+ "my-barli-limau": {
+  "src": "/photos/my-barli-limau.webp",
+  "author": "Michael Fludkov",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Limeade.jpg",
+  "like": {
+   "ms": "air limau nipis",
+   "en": "limeade"
+  }
+ },
+ "my-bayam-masak-air": {
+  "src": "/photos/my-bayam-masak-air.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sayur_bening_bayam_jagung.JPG",
+  "like": {
+   "ms": "sayur bening bayam dan jagung",
+   "en": "clear spinach and corn soup"
+  }
+ },
  "my-begedil": {
   "src": "/photos/my-begedil.webp",
   "author": "Sakurai Midori",
@@ -96,6 +154,20 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Cassava_cake_(Philippines)_-_Bibingkang_kamoteng_kahoy_01.jpg"
+ },
+ "my-bubur-lambuk": {
+  "src": "/photos/my-bubur-lambuk.webp",
+  "author": "Fifi Perelis",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buburlambuk.jpg"
+ },
+ "my-cekodok-pisang": {
+  "src": "/photos/my-cekodok-pisang.webp",
+  "author": "Syafls",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CokodokPisang.jpg"
  },
  "my-cucur-udang": {
   "src": "/photos/my-cucur-udang.webp",
@@ -133,12 +205,52 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Philippine_Chicken_curry.jpg"
  },
+ "my-kaya": {
+  "src": "/photos/my-kaya.webp",
+  "author": "Daniel.",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaya_Toast_with_Coffee_(cropped).jpg",
+  "like": {
+   "ms": "roti bakar kaya",
+   "en": "kaya toast"
+  }
+ },
  "my-kek-batik": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Malaysian_batik_cake.jpg/500px-Malaysian_batik_cake.jpg",
   "author": "Night Lantern",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Malaysian_batik_cake.jpg"
+ },
+ "my-kelapa-shake": {
+  "src": "/photos/my-kelapa-shake.webp",
+  "author": "Yuvaqueen",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COCONUT_MILKSHAKE.jpg",
+  "like": {
+   "ms": "susu kocak kelapa",
+   "en": "coconut milkshake"
+  }
+ },
+ "my-kerabu-mangga": {
+  "src": "/photos/my-kerabu-mangga.webp",
+  "author": "Williamnyk",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerabu_Mangga_2.jpg"
+ },
+ "my-kerabu-taugeh": {
+  "src": "/photos/my-kerabu-taugeh.webp",
+  "author": "Anarohana70",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerabu_pucuk_paku_dan_taugeh.jpg",
+  "like": {
+   "ms": "kerabu pucuk paku dan taugeh",
+   "en": "fern and bean sprout kerabu"
+  }
  },
  "my-keropok-lekor": {
   "src": "/photos/my-keropok-lekor.webp",
@@ -176,6 +288,17 @@
    "en": "vegetables with peanut sauce"
   }
  },
+ "my-kubis-goreng-kunyit": {
+  "src": "/photos/my-kubis-goreng-kunyit.webp",
+  "author": "Nithyascorner",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cabbagethoran.JPG",
+  "like": {
+   "ms": "thoran kubis India",
+   "en": "Indian cabbage thoran"
+  }
+ },
  "my-kuih-bahulu": {
   "src": "/photos/my-kuih-bahulu.webp",
   "author": "amrufm",
@@ -189,6 +312,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:4_mini_Nian_Gao_on_the_table.jpg"
+ },
+ "my-kuih-keria": {
+  "src": "/photos/my-kuih-keria.webp",
+  "author": "Dr.Francostein1975",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuih_Keria.jpg"
  },
  "my-kuih-makmur": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Makmur.png/500px-Makmur.png",
@@ -275,6 +405,28 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lontong.jpg"
  },
+ "my-nasi-tomato": {
+  "src": "/photos/my-nasi-tomato.webp",
+  "author": "Upendra Kanda",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tomato_Rice_up-close_(1862224148).jpg",
+  "like": {
+   "ms": "nasi tomato India",
+   "en": "Indian tomato rice"
+  }
+ },
+ "my-pajeri-nenas": {
+  "src": "/photos/my-pajeri-nenas.webp",
+  "author": "Shijan Kaakkara",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pineapple_Curry_-_%E0%B4%AA%E0%B5%88%E0%B4%A8%E0%B4%BE%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%BF%E0%B5%BE_%E0%B4%95%E0%B4%B1%E0%B4%BF.jpg",
+  "like": {
+   "ms": "kari nanas India",
+   "en": "Indian pineapple curry"
+  }
+ },
  "my-pisang-goreng": {
   "src": "/photos/my-pisang-goreng.webp",
   "author": "Midori",
@@ -321,6 +473,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Street_stall_roti_john.jpg"
  },
+ "my-sagu-gula-melaka": {
+  "src": "/photos/my-sagu-gula-melaka.webp",
+  "author": "Chensiyuan at English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Ivinsf.JPG"
+ },
  "my-sambal-belacan": {
   "src": "/photos/my-sambal-belacan.webp",
   "author": "Mdsheth1986",
@@ -353,6 +512,13 @@
    "en": "potato sambal goreng"
   }
  },
+ "my-sambal-hitam": {
+  "src": "/photos/my-sambal-hitam.webp",
+  "author": "Mdsheth1986",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambal_Hitam_Pahang.jpg"
+ },
  "my-sambal-ikan-bilis": {
   "src": "/photos/my-sambal-ikan-bilis.webp",
   "author": "Sakurai Midori",
@@ -362,6 +528,17 @@
   "like": {
    "ms": "sambal goreng ikan bilis dan tempe",
    "en": "fried anchovies and tempeh in sambal"
+  }
+ },
+ "my-sambal-kicap": {
+  "src": "/photos/my-sambal-kicap.webp",
+  "author": "Windi Utari",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SAMBAL_KECAP.jpg",
+  "like": {
+   "ms": "sambal kecap Indonesia",
+   "en": "Indonesian sambal kecap"
   }
  },
  "my-sambal-tumis": {
@@ -395,6 +572,13 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Abon_sapi.JPG"
+ },
+ "my-singgang-ikan": {
+  "src": "/photos/my-singgang-ikan.webp",
+  "author": "Miss Izzah",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Singgang_Ikan.jpg"
  },
  "my-sirap-bandung": {
   "src": "/photos/my-sirap-bandung.webp",
@@ -446,12 +630,34 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sup_Buntut_-_Nelayan_Indonesian_Restaurant.jpg"
  },
+ "my-sup-gearbox": {
+  "src": "/photos/my-sup-gearbox.webp",
+  "author": "Kamarool Rushdan",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SUP_TULANG.jpg",
+  "like": {
+   "ms": "sup tulang daging",
+   "en": "beef bone soup"
+  }
+ },
  "my-sup-kambing": {
   "src": "/photos/my-sup-kambing.webp",
   "author": "Edwin Maolana from Depok | Jakarta | Batam, Indonesia",
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sup_kepala_kambing.jpg"
+ },
+ "my-taugeh-ikan-masin": {
+  "src": "/photos/my-taugeh-ikan-masin.webp",
+  "author": "brown_colour",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bean_sprouts_in_Ipoh.jpg",
+  "like": {
+   "ms": "taugeh Ipoh",
+   "en": "Ipoh bean sprouts"
+  }
  },
  "my-tauhu-sumbat": {
   "src": "/photos/my-tauhu-sumbat.webp",
@@ -471,6 +677,17 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Teh_C_Peng.jpg"
  },
+ "my-teh-halia": {
+  "src": "/photos/my-teh-halia.webp",
+  "author": "Omniscia6",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teh_tarik_3.jpg",
+  "like": {
+   "ms": "teh tarik",
+   "en": "teh tarik"
+  }
+ },
  "my-teh-o-ais-limau": {
   "src": "/photos/my-teh-o-ais-limau.webp",
   "author": "Melissa Doroquez",
@@ -488,6 +705,42 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Teh_Tarik.jpg"
+ },
+ "my-telur-sambal": {
+  "src": "/photos/my-telur-sambal.webp",
+  "author": "Mdsheth1986",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambal_Tumis_Telur.jpg"
+ },
+ "my-tembikai-laici": {
+  "src": "/photos/my-tembikai-laici.webp",
+  "author": "Gaurav Dhwaj Khadka",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Watermelon_Juice_1.jpg",
+  "like": {
+   "ms": "jus tembikai",
+   "en": "watermelon juice"
+  }
+ },
+ "my-tepung-pelita": {
+  "src": "/photos/my-tepung-pelita.webp",
+  "author": "Mdsheth1986",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tepung_Pelita.jpg"
+ },
+ "my-terung-berlada": {
+  "src": "/photos/my-terung-berlada.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Terong_Balado_1.jpg",
+  "like": {
+   "ms": "terong balado Indonesia",
+   "en": "Indonesian eggplant balado"
+  }
  },
  "th-bua-loi": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bualoi_Boiled_flour_balls_with_coconut_milk.jpg/500px-Bualoi_Boiled_flour_balls_with_coconut_milk.jpg",
