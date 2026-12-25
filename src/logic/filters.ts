@@ -1,6 +1,7 @@
 import { getCountry } from '../data/countries';
-import type { Allergen, Category, Difficulty, StoredRecipe } from '../data/types';
+import type { Allergen, Category, Course, Difficulty, StoredRecipe } from '../data/types';
 import { TRANSLATIONS } from '../utils/translations';
+import { courseOf } from './courses';
 import type { Match } from './pantry';
 
 export type Group = 'main' | 'breakfast' | 'snack' | 'dessert' | 'drink';
@@ -15,6 +16,7 @@ export interface Filters {
   country?: string;
   cuisine?: string;
   category?: Category;
+  course?: Course;
   maxMinutes?: number;
   difficulty?: Difficulty;
   /** Recipes that contain any of these are hidden. */
@@ -27,7 +29,7 @@ export const NO_FILTERS: Filters = { without: [], sort: 'standard' };
 
 /** Everything except the sort order. */
 export const countFilters = (f: Filters) =>
-  [f.country, f.cuisine, f.category, f.maxMinutes, f.difficulty, f.pantry].filter(Boolean).length + f.without.length;
+  [f.country, f.cuisine, f.category, f.course, f.maxMinutes, f.difficulty, f.pantry].filter(Boolean).length + f.without.length;
 
 export const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 export const minutesOf = (r: StoredRecipe) => r.prepMin + r.cookMin;
@@ -41,7 +43,7 @@ function textOf(r: StoredRecipe) {
   if (!text) {
     const country = getCountry(r.country);
     const title = asWords(`${r.name.ms} ${r.name.en}`);
-    const labels = (['ms', 'en'] as const).flatMap((l) => [country?.name[l], TRANSLATIONS[l].cuisine[r.cuisine], TRANSLATIONS[l].category[r.category], TRANSLATIONS[l].group[groupOf(r.category)]]);
+    const labels = (['ms', 'en'] as const).flatMap((l) => [country?.name[l], TRANSLATIONS[l].cuisine[r.cuisine], TRANSLATIONS[l].category[r.category], TRANSLATIONS[l].group[groupOf(r.category)], TRANSLATIONS[l].course[courseOf(r)], ...(r.tags ?? []).map((x) => TRANSLATIONS[l].tag[x]), r.collections?.viral && TRANSLATIONS[l].viralFood]);
     TEXTS.set(r, (text = { title, all: asWords([title, ...labels, ...r.ingredients.ms, ...r.ingredients.en].join(' ')) }));
   }
   return text;
@@ -56,6 +58,7 @@ export function findRecipes(recipes: StoredRecipe[], query: string, f: Filters, 
     if (f.country && r.country !== f.country) return false;
     if (f.cuisine && r.cuisine !== f.cuisine) return false;
     if (f.category && r.category !== f.category) return false;
+    if (f.course && courseOf(r) !== f.course) return false;
     if (f.maxMinutes && minutesOf(r) > f.maxMinutes) return false;
     if (f.difficulty && r.difficulty !== f.difficulty) return false;
     if (f.without.some((a) => r.contains.includes(a))) return false;

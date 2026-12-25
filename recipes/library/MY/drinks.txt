@@ -1,0 +1,195 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/MY/<name>.json.
+
+@ teh-tarik | Teh Tarik | Teh Tarik (Pulled Milk Tea) | street-food | drink | Kedai mamak seluruh Malaysia | Mamak stalls nationwide | 2 | 2 | 8 | easy | milk | Teh tarik
+> Teh susu pekat yang ditarik tinggi hingga berbuih tebal. || Strong milk tea poured from a height until thick and frothy.
+- 4 sudu besar serbuk teh hitam || 4 tbsp black tea dust
+- 500 ml air || 500 ml water
+- 5 sudu besar susu pekat manis || 5 tbsp sweetened condensed milk
+- 2 sudu besar susu sejat || 2 tbsp evaporated milk
++ Didihkan air, masukkan serbuk teh dan reneh 4 minit. || Bring the water to a boil, add the tea and simmer for 4 minutes.
++ Tapis teh ke dalam jag dengan kain penapis. || Strain the tea into a jug through a cloth filter.
++ Kacau masuk susu pekat dan susu sejat. || Stir in the condensed and evaporated milk.
++ Tarik dari satu jag ke jag lain 5 hingga 6 kali hingga berbuih. Berhati-hati kerana panas. || Pour from one jug to another 5 to 6 times until frothy. Take care, it is hot.
+
+@ kopi-tarik | Kopi Tarik | Kopi Tarik (Pulled Milk Coffee) | street-food | drink | Kedai mamak seluruh Malaysia | Mamak stalls nationwide | 2 | 2 | 6 | easy | milk | Kopi tarik
+> Kopi tempatan yang pekat dengan susu, ditarik hingga berbuih. || Strong local coffee with milk, pulled until frothy.
+- 4 sudu besar serbuk kopi tempatan || 4 tbsp local ground coffee
+- 500 ml air mendidih || 500 ml boiling water
+- 4 sudu besar susu pekat manis || 4 tbsp sweetened condensed milk
+- 2 sudu besar susu sejat || 2 tbsp evaporated milk
++ Letak serbuk kopi dalam kain penapis dan tuang air mendidih di atasnya. || Put the coffee in a cloth filter and pour over the boiling water.
++ Rendam 4 minit dan angkat penapis. || Steep for 4 minutes and lift out the filter.
++ Kacau masuk kedua-dua susu. || Stir in both milks.
++ Tarik antara dua jag hingga buih tebal terbentuk. || Pour between two jugs until a thick foam forms.
+
+@ kopi-cham | Cham | Cham (Coffee and Tea Mix) | malaysian-chinese | drink | Kopitiam Ipoh dan seluruh Malaysia | Ipoh kopitiams and nationwide | 2 | 3 | 8 | easy | milk | Yuenyeung
+> Gabungan kopi dan teh susu dalam satu cawan. || Coffee and milk tea together in one cup.
+- 2 sudu besar serbuk kopi || 2 tbsp ground coffee
+- 2 sudu besar daun teh hitam || 2 tbsp black tea leaves
+- 500 ml air || 500 ml water
+- 4 sudu besar susu pekat manis || 4 tbsp sweetened condensed milk
++ Didihkan separuh air dengan teh 4 minit dan tapis. || Boil half the water with the tea for 4 minutes and strain.
++ Bancuh kopi dengan baki air mendidih, biarkan 4 minit dan tapis. || Brew the coffee with the remaining boiling water, leave for 4 minutes and strain.
++ Campurkan teh, kopi dan susu pekat. || Mix the tea, coffee and condensed milk.
++ Minum panas, atau tuang ke atas ais. || Drink hot, or pour over ice.
+
+@ teh-c-peng-special | Teh C Peng Special | Three-Layer Iced Tea | sarawak | drink | Kuching, Sarawak | Kuching, Sarawak | 2 | 5 | 10 | easy | milk | Teh C Peng
+> Teh ais tiga lapis dengan gula apong dan susu sejat. || Iced tea in three layers, with nipa palm sugar and evaporated milk.
+- 4 sudu besar gula apong atau gula melaka || 4 tbsp nipa palm sugar or palm sugar
+- 350 ml air || 350 ml water
+- 2 sudu besar daun teh hitam || 2 tbsp black tea leaves
+- 150 ml susu sejat || 150 ml evaporated milk
+- 3 cawan ais || 3 cups ice
++ Larutkan gula dengan 50 ml air di atas api hingga menjadi sirap. Sejukkan. || Melt the sugar with 50 ml of the water over heat into a syrup. Leave to cool.
++ Rebus teh dalam baki air 4 minit, tapis dan sejukkan. || Boil the tea in the remaining water for 4 minutes, strain and cool.
++ Tuang sirap ke dasar dua gelas dan isi penuh dengan ais. || Pour the syrup into two glasses and fill with ice.
++ Tuang susu perlahan-lahan, kemudian teh di atas belakang sudu supaya kekal berlapis. || Slowly pour in the milk, then the tea over the back of a spoon so the layers stay apart.
+
+@ teh-o-ais-limau | Teh O Ais Limau | Iced Lime Tea | street-food | drink | Gerai seluruh Malaysia | Stalls nationwide | 2 | 5 | 5 | easy | none | Iced tea
+> Teh tanpa susu yang segar dengan limau kasturi dan ais. || Refreshing tea without milk, with calamansi lime and ice.
+- 2 sudu besar daun teh hitam || 2 tbsp black tea leaves
+- 400 ml air || 400 ml water
+- 3 sudu besar gula || 3 tbsp sugar
+- 6 biji limau kasturi || 6 calamansi limes
+- 3 cawan ais || 3 cups ice
++ Didihkan air dengan teh 3 minit dan tapis. || Boil the water with the tea for 3 minutes and strain.
++ Larutkan gula semasa teh masih panas. || Dissolve the sugar while the tea is hot.
++ Perah limau ke dalam teh yang sudah suam. || Squeeze the limes into the tea once it is lukewarm.
++ Tuang ke atas ais dan masukkan kulit limau. || Pour over ice and drop in the lime skins.
+
+@ teh-halia | Teh Halia | Teh Halia (Ginger Milk Tea) | street-food | drink | Kedai mamak seluruh Malaysia | Mamak stalls nationwide | 2 | 5 | 10 | easy | milk | Ginger tea
+> Teh susu dengan halia segar yang menghangatkan badan. || Milk tea with fresh ginger, warming and lightly spicy.
+- 5 cm halia, dititik || 5 cm ginger, bruised
+- 500 ml air || 500 ml water
+- 3 sudu besar daun teh hitam || 3 tbsp black tea leaves
+- 4 sudu besar susu pekat manis || 4 tbsp sweetened condensed milk
++ Rebus halia dalam air 6 minit. || Boil the ginger in the water for 6 minutes.
++ Masukkan teh dan reneh 3 minit. || Add the tea and simmer for 3 minutes.
++ Tapis dan kacau masuk susu pekat. || Strain and stir in the condensed milk.
++ Tarik beberapa kali hingga berbuih dan minum panas. || Pour between jugs a few times until frothy and drink hot.
+
+@ sirap-bandung | Sirap Bandung | Sirap Bandung (Rose Milk) | malay | drink | Seluruh Malaysia | Nationwide | 4 | 5 | 8 | easy | milk | Bandung (drink)
+> Minuman ros berwarna merah jambu dengan susu, popular di kenduri. || A pink rose drink with milk, popular at feasts.
+- 1 cawan gula || 1 cup sugar
+- 1 cawan air || 1 cup water
+- 1 helai daun pandan, disimpul || 1 pandan leaf, knotted
+- 1 sudu teh perisa ros || 1 tsp rose flavouring
+- 1/4 sudu teh pewarna merah || 1/4 tsp red food colouring
+- 200 ml susu sejat || 200 ml evaporated milk
+- 800 ml air sejuk || 800 ml cold water
+- 4 cawan ais || 4 cups ice
++ Reneh gula, 1 cawan air dan pandan 5 minit hingga pekat sedikit. || Simmer the sugar, 1 cup of water and the pandan for 5 minutes until slightly thick.
++ Masukkan perisa ros dan pewarna, dan sejukkan sirap. || Add the rose flavouring and colouring, and cool the syrup.
++ Campurkan sirap, air sejuk dan susu sejat dalam jag. || Mix the syrup, cold water and evaporated milk in a jug.
++ Rasa, tambah sirap jika perlu dan hidangkan dengan ais. || Taste, add more syrup if needed and serve over ice.
+
+@ bandung-cincau | Bandung Cincau | Bandung with Grass Jelly | street-food | drink | Bazar Ramadan seluruh Malaysia | Ramadan bazaars nationwide | 3 | 10 | 0 | easy | milk | Grass jelly
+> Sirap bandung sejuk dengan hirisan cincau hitam yang kenyal. || Cold rose milk with strips of springy black grass jelly.
+- 6 sudu besar sirap ros || 6 tbsp rose syrup
+- 150 ml susu sejat || 150 ml evaporated milk
+- 500 ml air sejuk || 500 ml cold water
+- 200 g cincau hitam || 200 g black grass jelly
+- 3 cawan ais || 3 cups ice
++ Toskan cincau dan hiris halus atau parut kasar. || Drain the grass jelly and cut into thin strips or grate coarsely.
++ Kacau sirap ros, susu sejat dan air sejuk. || Stir the rose syrup, evaporated milk and cold water.
++ Bahagikan cincau dan ais ke dalam gelas. || Divide the grass jelly and ice between glasses.
++ Tuang bandung di atas dan hidangkan dengan straw besar. || Pour over the rose milk and serve with a wide straw.
+
+@ malt-dinosaur | Coklat Malt Dinosaur | Malt Chocolate Dinosaur | street-food | drink | Kedai mamak seluruh Malaysia | Mamak stalls nationwide | 2 | 5 | 0 | easy | milk,gluten | Milo dinosaur
+> Minuman coklat malt ais dengan timbunan serbuk coklat di atas. || Iced malt chocolate with a heap of undissolved powder on top.
+- 8 sudu besar serbuk minuman coklat malt (barli, susu) || 8 tbsp malt chocolate drink powder (barley, milk)
+- 200 ml air panas || 200 ml hot water
+- 3 sudu besar susu pekat manis || 3 tbsp sweetened condensed milk
+- 200 ml susu segar sejuk || 200 ml cold fresh milk
+- 3 cawan ais || 3 cups ice
++ Larutkan 5 sudu besar serbuk malt dalam air panas. || Dissolve 5 tablespoons of the malt powder in the hot water.
++ Kacau masuk susu pekat dan susu segar. || Stir in the condensed and fresh milk.
++ Tuang ke dalam gelas yang penuh dengan ais. || Pour into glasses full of ice.
++ Timbunkan baki serbuk malt di atas dan hidangkan segera. || Heap the remaining powder on top and serve at once.
+
+@ barli-limau | Air Barli Limau | Lime Barley Water | malaysian-chinese | drink | Seluruh Malaysia | Nationwide | 5 | 5 | 40 | easy | gluten | Barley water
+> Air barli yang direneh lembut, disejukkan dan diperah limau. || Gently simmered barley water, chilled with a squeeze of lime.
+- 150 g barli mutiara || 150 g pearl barley
+- 1.5 liter air || 1.5 litres water
+- 2 helai daun pandan, disimpul || 2 pandan leaves, knotted
+- 80 g gula batu || 80 g rock sugar
+- 5 biji limau kasturi || 5 calamansi limes
++ Basuh barli hingga airnya jernih. || Rinse the barley until the water runs clear.
++ Reneh barli dengan air dan pandan 35 minit hingga lembut. || Simmer the barley with the water and pandan for 35 minutes until soft.
++ Masukkan gula batu dan kacau hingga larut. || Add the rock sugar and stir until dissolved.
++ Sejukkan, tuang ke dalam gelas dengan sedikit barli dan perah limau. || Cool, pour into glasses with some of the barley and squeeze in the lime.
+
+@ limau-asam-boi | Limau Asam Boi | Lime and Sour Plum Drink | street-food | drink | Seluruh Malaysia | Nationwide | 2 | 10 | 0 | easy | none | Calamansi
+> Jus limau kasturi yang masam manis dengan asam boi masin. || Sweet and sour calamansi juice with a salty preserved plum.
+- 12 biji limau kasturi || 12 calamansi limes
+- 3 biji asam boi || 3 dried sour plums
+- 4 sudu besar gula || 4 tbsp sugar
+- 100 ml air panas || 100 ml hot water
+- 400 ml air sejuk || 400 ml cold water
+- 2 cawan ais || 2 cups ice
++ Rendam asam boi dan gula dalam air panas 5 minit. || Soak the plums and sugar in the hot water for 5 minutes.
++ Perah limau dan tapis bijinya. || Squeeze the limes and strain out the seeds.
++ Campurkan jus, air gula, asam boi dan air sejuk. || Mix the juice, sweet plum water, plums and cold water.
++ Hidangkan dengan ais dan sebiji asam boi dalam setiap gelas. || Serve over ice with a plum in each glass.
+
+@ air-katira | Air Katira | Katira Milk Drink | malay | drink | Johor, popular pada bulan Ramadan | Johor, popular in Ramadan | 5 | 20 | 5 | easy | milk | Tragacanth
+> Minuman susu Ramadan dengan getah katira, biji selasih dan kembang semangkuk. || A Ramadan milk drink with katira gum, basil seeds and malva nuts.
+- 1 sudu besar getah katira, direndam semalaman || 1 tbsp katira gum, soaked overnight
+- 1 sudu besar biji selasih || 1 tbsp basil seeds
+- 4 biji kembang semangkuk || 4 malva nut seeds
+- 1/2 cawan kismis || 1/2 cup raisins
+- 1 liter air || 1 litre water
+- 250 ml susu sejat || 250 ml evaporated milk
+- 5 sudu besar susu pekat manis || 5 tbsp sweetened condensed milk
+- 2 helai daun pandan || 2 pandan leaves
++ Rendam biji selasih dan kembang semangkuk secara berasingan 15 minit. Buang kulit dan biji kembang semangkuk. || Soak the basil seeds and malva nuts separately for 15 minutes. Remove the skins and stones of the malva nuts.
++ Didihkan air dengan pandan 5 minit dan sejukkan. || Boil the water with the pandan for 5 minutes and cool.
++ Kacau masuk kedua-dua susu. || Stir in both milks.
++ Masukkan katira yang ditoskan, selasih, kembang semangkuk dan kismis. Sejukkan sebelum dihidangkan. || Add the drained katira, basil seeds, malva nuts and raisins. Chill before serving.
+
+@ soya-cincau | Air Soya Cincau | Soy Milk with Grass Jelly | street-food | drink | Pasar malam seluruh Malaysia | Night markets nationwide | 3 | 10 | 0 | easy | soy | Soy milk
+> Air soya sejuk yang putih dengan cincau hitam. || Cold white soy milk with black grass jelly.
+- 700 ml air soya tanpa gula || 700 ml unsweetened soy milk
+- 4 sudu besar sirap gula melaka || 4 tbsp palm sugar syrup
+- 200 g cincau hitam || 200 g black grass jelly
+- 2 cawan ais || 2 cups ice
++ Toskan cincau dan hiris panjang halus. || Drain the grass jelly and cut into long thin strips.
++ Kacau air soya dengan sirap gula melaka. || Stir the soy milk with the palm sugar syrup.
++ Letak cincau dan ais dalam gelas. || Put the grass jelly and ice in glasses.
++ Tuang air soya di atas dan hidangkan sejuk. || Pour over the soy milk and serve cold.
+
+@ air-mata-kucing | Air Mata Kucing | Longan and Monk Fruit Drink | malaysian-chinese | drink | Petaling Street, Kuala Lumpur | Petaling Street, Kuala Lumpur | 6 | 10 | 45 | easy | none | Longan
+> Minuman herba sejuk daripada longan kering, buah luo han dan tembikai musim sejuk. || A cooling herbal drink of dried longan, monk fruit and winter melon.
+- 80 g longan kering || 80 g dried longan
+- 1 biji buah luo han || 1 monk fruit
+- 150 g gula tembikai musim sejuk || 150 g winter melon sugar
+- 2 liter air || 2 litres water
+- 6 cawan ais || 6 cups ice
++ Basuh longan dan pecahkan buah luo han. || Rinse the longan and crack open the monk fruit.
++ Didihkan air dengan buah luo han dan gula tembikai 30 minit. || Boil the water with the monk fruit and winter melon sugar for 30 minutes.
++ Tapis, masukkan longan dan reneh 15 minit. || Strain, add the longan and simmer for 15 minutes.
++ Sejukkan dan hidangkan dengan banyak ais. || Cool and serve over plenty of ice.
+
+@ tembikai-laici | Jus Tembikai Laici | Watermelon Lychee Juice | street-food | drink | Bazar Ramadan seluruh Malaysia | Ramadan bazaars nationwide | 4 | 10 | 0 | easy | none | Watermelon
+> Jus tembikai segar dengan laici dan biji selasih. || Fresh watermelon juice with lychees and basil seeds.
+- 800 g tembikai tanpa biji || 800 g seedless watermelon
+- 1 tin laici dalam sirap, 565 g || 1 can lychees in syrup, 565 g
+- 1 sudu besar biji selasih || 1 tbsp basil seeds
+- 1 sudu besar jus limau nipis || 1 tbsp lime juice
+- 2 cawan ais || 2 cups ice
++ Rendam biji selasih dalam setengah cawan air 10 minit hingga kembang. || Soak the basil seeds in half a cup of water for 10 minutes until swollen.
++ Kisar 600 g tembikai dengan separuh sirap laici. || Blend 600 g of the watermelon with half the lychee syrup.
++ Potong dadu baki tembikai. || Dice the remaining watermelon.
++ Campurkan jus, laici, tembikai, selasih dan jus limau. Hidangkan dengan ais. || Mix the juice, lychees, watermelon, basil seeds and lime juice. Serve over ice.
+
+@ kelapa-shake | Coconut Shake Klebang | Klebang Coconut Shake | street-food | drink | Klebang, Melaka | Klebang, Melaka | 3 | 10 | 0 | easy | milk | Coconut
+> Kelapa muda dikisar dengan aiskrim vanila, terkenal di Klebang. || Young coconut blended with vanilla ice cream, famous in Klebang.
+- 1 biji kelapa muda, air dan isinya || 1 young coconut, water and flesh
+- 4 sudu aiskrim vanila || 4 scoops vanilla ice cream
+- 100 ml susu segar || 100 ml fresh milk
+- 2 sudu besar gula || 2 tbsp sugar
+- 2 cawan ais || 2 cups ice
++ Asingkan air kelapa dan kerok isinya. || Separate the coconut water and scrape out the flesh.
++ Kisar air kelapa, isi, 2 sudu aiskrim, susu, gula dan ais hingga licin. || Blend the coconut water, flesh, 2 scoops of ice cream, milk, sugar and ice until smooth.
++ Tuang ke dalam tiga gelas. || Pour into three glasses.
++ Letak baki aiskrim di atas dan hidangkan segera. || Top with the remaining ice cream and serve at once.

@@ -5,7 +5,12 @@ export type Bilingual<T = string> = Record<Language, T>;
 
 export type Category =
   | 'rice' | 'noodles' | 'meat' | 'seafood' | 'vegetable'
-  | 'soup' | 'bread' | 'snack' | 'dessert' | 'breakfast' | 'drink';
+  | 'soup' | 'bread' | 'snack' | 'dessert' | 'breakfast' | 'drink' | 'sauce';
+
+/** Type of food. Every recipe has exactly one. "Popular" is a tag, because a popular dish is also a main dish or a drink. */
+export const COURSES = ['main', 'side', 'dessert', 'drink', 'snack', 'soup', 'sauce'] as const;
+export type Course = (typeof COURSES)[number];
+export type Tag = 'popular' | 'street' | 'cafe' | 'festive' | 'traditional';
 
 /** Groups inside the Viral Food collection. One recipe can be in several. */
 export const VIRAL_GROUPS = ['main', 'street', 'snack', 'dessert', 'pastry', 'drink'] as const;
@@ -56,6 +61,8 @@ export interface Recipe {
   source: RecipeSource;
   image: RecipeImage | null;
   collections?: Collections;
+  course?: Course;
+  tags?: Tag[];
 }
 
 /** A recipe as kept in the local database. */

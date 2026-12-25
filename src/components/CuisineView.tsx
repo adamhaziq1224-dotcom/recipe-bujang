@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react';
 import { Search, Sparkles } from 'lucide-react';
 import { useApp } from '../appContext';
 import { getCountry } from '../data/countries';
-import { loadMoreRecipes } from '../data/downloads';
-import { Filters, findRecipes, Group, groupOf, GROUPS, NO_FILTERS } from '../logic/filters';
+import { loadMoreOfCountry } from '../data/downloads';
+import { Course, COURSES } from '../data/types';
+import { courseOf, isPopular } from '../logic/courses';
+import { Filters, findRecipes, NO_FILTERS } from '../logic/filters';
 import { fill } from '../utils/translations';
 import { FilterDialog } from './FilterDialog';
 import { LoadMore } from './LoadMore';
@@ -16,15 +18,20 @@ export function CuisineView({ countryId }: { countryId: string }) {
   const { t, lang, recipes, matchOf, push, reloadRecipes } = useApp();
   const country = getCountry(countryId)!;
   const name = country.name[lang];
-  const [group, setGroup] = useState<Group | 'all'>('all');
+  const [course, setCourse] = useState<Course | 'popular' | 'all'>('all');
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [choosing, setChoosing] = useState(false);
 
-  const own = useMemo(() => recipes.filter((r) => r.country === countryId), [recipes, countryId]);
-  const groups = GROUPS.filter((g) => own.some((r) => groupOf(r.category) === g));
+  // Popular dishes first. Inside both parts the order of the recipe files stays.
+  const own = useMemo(() => recipes.filter((r) => r.country === countryId).sort((a, b) => Number(isPopular(b)) - Number(isPopular(a))), [recipes, countryId]);
+  const counts = useMemo(() => {
+    const n = new Map<string, number>([['all', own.length], ['popular', own.filter(isPopular).length]]);
+    own.forEach((r) => n.set(courseOf(r), (n.get(courseOf(r)) ?? 0) + 1));
+    return n;
+  }, [own]);
   const found = useMemo(
-    () => findRecipes(own, '', filters, matchOf, lang).filter((r) => group === 'all' || groupOf(r.category) === group),
-    [own, filters, matchOf, lang, group]
+    () => findRecipes(own, '', filters, matchOf, lang).filter((r) => course === 'all' || (course === 'popular' ? isPopular(r) : courseOf(r) === course)),
+    [own, filters, matchOf, lang, course]
   );
   const title = fill(t.cuisineOf, { country: name });
 
@@ -43,18 +50,20 @@ export function CuisineView({ countryId }: { countryId: string }) {
       }>
       <div className="flex items-center gap-2">
         <div className="flex-1 min-w-0 overflow-hidden -ml-4 pl-4">
-          <Chips<Group | 'all'> label={t.categoryLabel} value={group} onChange={setGroup} options={[{ id: 'all', label: t.all }, ...groups.map((g) => ({ id: g, label: t.group[g] }))]} />
+          <Chips<typeof course> label={t.courseLabel} value={course} onChange={setCourse} options={([['all', t.allRecipesChip], ['popular', t.popularDishes], ...COURSES.map((c) => [c, t.course[c]])] as [typeof course, string][])
+            .filter(([id]) => counts.get(id)).map(([id, label]) => ({ id, label: <>{label} <span className="opacity-70 tabular-nums">{counts.get(id)}</span></> }))} />
         </div>
         <FilterButton filters={filters} onClick={() => setChoosing(true)} />
       </div>
       <ActiveFilters filters={filters} onChange={setFilters} />
       <p role="status" className="text-sm text-muted my-2.5">{fill(t.showingRecipes, { count: found.length })}</p>
-      {found.length ? <RecipeList recipes={found} /> : (
+      {course === 'popular' && <p className="text-[13px] text-muted -mt-1.5 mb-2.5">{t.popularNote}</p>}
+      {found.length ? <div key={`list-${course}`} className="animate-rise"><RecipeList recipes={found} /></div> : (
         <Empty Icon={Search} title={t.noRecipesFound} sub={t.noRecipesSub}>
-          <button type="button" onClick={() => { setFilters(NO_FILTERS); setGroup('all'); }} className={btnSoft}>{t.clearAll}</button>
+          <button type="button" onClick={() => { setFilters(NO_FILTERS); setCourse('all'); }} className={btnSoft}>{t.clearAll}</button>
         </Empty>
       )}
-      <LoadMore name={name} load={(report) => loadMoreRecipes(countryId, report)} lang={lang} onAdded={reloadRecipes} />
+      <LoadMore name={name} key={`more-${course}`} load={(report) => loadMoreOfCountry(countryId, course === 'popular' ? 'all' : course, report)} lang={lang} onAdded={reloadRecipes} />
       <button type="button" onClick={() => push({ kind: 'ai', country: countryId })} className={`${btnOutline} w-full mt-6`}>
         <Sparkles className="w-5 h-5" aria-hidden /> {fill(t.generateAIForCountry, { country: name })}
       </button>

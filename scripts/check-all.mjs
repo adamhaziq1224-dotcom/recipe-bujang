@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkSet, loadSet, together } from './build-recipes.mjs';
+import { checkSet, libraryByCountry, loadPacked, loadSet, together } from './build-recipes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -28,7 +28,19 @@ for (const id of listed) {
 for (const id of [...builtIn.keys(), ...extra.keys(), ...viral.keys()]) if (!listed.includes(id)) errors.push(`${id} has recipes but is not in countries.ts`);
 
 // 3. Photos: credited, present, and never shared by two dishes.
-const all = [...builtIn.values(), ...extra.values(), ...viral.values()].flat();
+const library = libraryByCountry();
+checkSet(library, together(builtIn, extra, viral));
+const all = [...builtIn.values(), ...extra.values(), ...viral.values(), ...library.values()].flat();
+// Types of food: Malaysia has its targets, and every pairing and tag points to a recipe that exists.
+const everyId = new Set(all.map((r) => r.id));
+const typed = new Map([...loadPacked().values()].flat().concat([...library.values()].flat()).map((r) => [r.id, r]));
+const malaysia = {};
+for (const r of typed.values()) if (r.country === 'MY') malaysia[r.course] = (malaysia[r.course] ?? 0) + 1;
+for (const [course, need] of Object.entries({ main: 50, side: 25, dessert: 20, drink: 20, snack: 15, soup: 10, sauce: 10 })) if ((malaysia[course] ?? 0) < need) errors.push(`Malaysia has ${malaysia[course] ?? 0} in "${course}", needs ${need}`);
+notes.push(`Malaysia: ${JSON.stringify(malaysia)}`);
+for (const [id, list] of Object.entries(read('src/data/pairings.json'))) for (const x of [id, ...list]) if (!everyId.has(x)) errors.push(`pairing with unknown recipe ${x}`);
+for (const [tag, list] of Object.entries(read('recipes/tags.json'))) for (const x of list) if (!everyId.has(x)) errors.push(`tag ${tag} on unknown recipe ${x}`);
+for (const x of Object.keys(read('recipes/courses.json'))) if (!everyId.has(x)) errors.push(`course for unknown recipe ${x}`);
 const images = fs.existsSync(path.join(ROOT, 'recipes/images.json')) ? read('recipes/images.json') : {};
 const used = new Map();
 for (const [id, image] of Object.entries(images)) {

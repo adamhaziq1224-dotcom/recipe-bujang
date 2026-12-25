@@ -3,6 +3,7 @@ import { ChevronRight, CircleAlert, Plus, RefreshCw, Sparkles, X } from 'lucide-
 import { useApp } from '../appContext';
 import { COUNTRIES } from '../data/countries';
 import { AI_CATEGORY, generateRecipe, requestText, TIME_CHOICES } from '../logic/aiRecipe';
+import { Course, COURSES } from '../data/types';
 import { useStable } from '../logic/gestures';
 import { INGREDIENTS } from '../logic/ingredients';
 import { Named, pantryName } from '../logic/pantry';
@@ -10,7 +11,7 @@ import { haptic } from '../native/haptics';
 import { fill } from '../utils/translations';
 import { CountryCard, CountryPicker, countryOf, OtherCard, POPULAR } from './CountryParts';
 import { IngredientBar } from './IngredientBar';
-import { btnOutline, btnPrimary, btnSoft, card, Chip, Page, PageTitle, SectionTitle, Stepper } from './ui';
+import { btnOutline, btnPrimary, btnSoft, card, Chip, Chips, Page, PageTitle, SectionTitle, Stepper } from './ui';
 
 type State = { kind: 'form' } | { kind: 'busy'; since: number } | { kind: 'error'; message: string };
 
@@ -47,6 +48,7 @@ export function AiView({ country: first, main }: { country?: string; main?: bool
   const [countryId, setCountryId] = useState(first ?? 'MY');
   const [servings, setServings] = useState(2);
   const [minutes, setMinutes] = useState<(typeof TIME_CHOICES)[number]>(30);
+  const [course, setCourse] = useState<Course | 'any'>('any');
   const [state, setState] = useState<State>({ kind: 'form' });
   const [choosing, setChoosing] = useState(false);
   const cancel = useRef<AbortController | null>(null);
@@ -67,7 +69,7 @@ export function AiView({ country: first, main }: { country?: string; main?: bool
     const known = INGREDIENTS.find((i) => i.words.includes(en.toLowerCase()));
     return known ? { id: known.id } : { id: `own:${en.toLowerCase().replace(/[^a-z0-9]/g, '')}`, names: { ms: country.pantry.ms[n], en } };
   }).filter((i, n, all) => all.findIndex((x) => x.id === i.id) === n), [country]);
-  const { text, left } = requestText(names, servings, minutes, lang);
+  const { text, left } = requestText(names, servings, minutes, lang, course === 'any' ? undefined : course);
   const last = [...drafts.values()].pop();
 
   const generate = useStable(async () => {
@@ -172,6 +174,11 @@ export function AiView({ country: first, main }: { country?: string; main?: bool
         <div className="flex flex-wrap gap-2">
           {quick.filter((i) => !has(i.id)).slice(0, 8).map((i) => <button key={i.id} type="button" onClick={() => add([i])} className="animate-chip min-h-11 text-sm font-semibold px-3.5 rounded-2xl border border-line bg-white inline-flex items-center gap-1.5"><Plus className="w-4 h-4 text-brand" aria-hidden /> {pantryName(i, lang)}</button>)}
         </div>
+      </section>
+
+      <section className="mt-5">
+        <h2 className="text-base font-bold mb-1">{t.courseLabel}</h2>
+        <Chips<Course | 'any'> label={t.courseLabel} value={course} onChange={setCourse} options={[{ id: 'any', label: t.anyOption }, ...COURSES.map((c) => ({ id: c, label: t.course[c] }))]} />
       </section>
 
       <div className="mt-5"><Stepper label={t.portions} value={servings} min={1} max={12} onChange={setServings} /></div>

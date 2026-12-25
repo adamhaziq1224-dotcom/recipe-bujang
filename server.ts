@@ -102,8 +102,10 @@ interface ViralManifest {
   files: (DriveFile & { groups: string[]; ids: string[] })[];
 }
 
-function manifestDriveId(name: 'manifestId' | 'viralManifestId'): string {
-  const own = name === 'manifestId' ? process.env.DRIVE_MANIFEST_ID : process.env.DRIVE_VIRAL_MANIFEST_ID;
+type ManifestName = 'manifestId' | 'viralManifestId' | 'libraryManifestId';
+
+function manifestDriveId(name: ManifestName): string {
+  const own = { manifestId: process.env.DRIVE_MANIFEST_ID, viralManifestId: process.env.DRIVE_VIRAL_MANIFEST_ID, libraryManifestId: process.env.DRIVE_LIBRARY_MANIFEST_ID }[name];
   if (own) return own;
   try {
     return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'recipes/drive.json'), 'utf8'))[name] || '';
@@ -138,7 +140,7 @@ function readLocalDataset(sha256: string): Buffer {
 const datasetCopies = new Map<string, Buffer>();
 
 /** Reads a manifest and keeps it for ten minutes. When Drive does not answer, the last good copy is used. */
-function manifestReader<T extends { format: number }>(name: 'manifestId' | 'viralManifestId', local: string, looksRight: (data: T) => boolean): () => Promise<T> {
+function manifestReader<T extends { format: number }>(name: ManifestName, local: string, looksRight: (data: T) => boolean): () => Promise<T> {
   let copy: { data: T; readAt: number } | null = null;
   return async () => {
     if (copy && Date.now() - copy.readAt < MANIFEST_MS) return copy.data;
@@ -154,6 +156,13 @@ function manifestReader<T extends { format: number }>(name: 'manifestId' | 'vira
     }
   };
 }
+/** Recipes by country and type of food. */
+interface LibraryManifest {
+  format: number;
+  version: string;
+  countries: Record<string, (DriveFile & { course: string })[]>;
+}
+const readLibrary = manifestReader<LibraryManifest>('libraryManifestId', 'countries/manifest.json', (m) => !!m.countries);
 const readManifest = manifestReader<DriveManifest>('manifestId', 'manifest.json', (m) => !!m.countries);
 const readViral = manifestReader<ViralManifest>('viralManifestId', 'viral_food/manifest.json', (m) => Array.isArray(m.files) && Array.isArray(m.featured));
 
@@ -198,6 +207,27 @@ function addDatasetRoutes(app: express.Express) {
       await sendDataset(files.find((f) => f.file === file), res);
     } catch (error) {
       console.error('Recipe dataset:', error);
+      res.status(503).json({ error: 'datasets-unavailable' });
+    }
+  });
+
+  app.get('/api/library/manifest', async (_req, res) => {
+    try {
+      const { countries, ...rest } = await readLibrary();
+      res.json({ ...rest, countries: Object.fromEntries(Object.entries(countries).map(([id, files]) => [id, files.map(withoutDriveId)])) });
+    } catch (error) {
+      console.error('Recipe library:', error);
+      res.status(503).json({ error: 'datasets-unavailable' });
+    }
+  });
+
+  app.get('/api/library/:country/:file', async (req, res) => {
+    try {
+      const { countries } = await readLibrary();
+      const files = Object.hasOwn(countries, req.params.country) ? countries[req.params.country] : [];
+      await sendDataset(files.find((f) => f.file === req.params.file), res);
+    } catch (error) {
+      console.error('Recipe library file:', error);
       res.status(503).json({ error: 'datasets-unavailable' });
     }
   });

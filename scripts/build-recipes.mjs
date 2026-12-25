@@ -17,7 +17,12 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const checkOnly = process.argv.includes('--check');
 
-const CATEGORIES = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast', 'drink'];
+const CATEGORIES = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast', 'drink', 'sauce'];
+/** Type of food on a country's page. The same list is in src/data/types.ts. */
+export const COURSES = ['main', 'side', 'dessert', 'drink', 'snack', 'soup', 'sauce'];
+const COURSE_OF = { vegetable: 'side', dessert: 'dessert', drink: 'drink', snack: 'snack', soup: 'soup', sauce: 'sauce' };
+/** File names of the recipes that are downloaded from Google Drive, one file for each type of food. */
+export const COURSE_FILES = { main_dishes: 'main', side_dishes: 'side', desserts: 'dessert', drinks: 'drink', snacks: 'snack', soups: 'soup', sauces: 'sauce' };
 /** Collections and their groups. The same list is in src/data/types.ts. */
 const COLLECTIONS = { viral: ['main', 'street', 'snack', 'dessert', 'pastry', 'drink'] };
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
@@ -198,11 +203,41 @@ export function checkSet(set, others = new Map()) {
 /** Recipes from recipes/extra that are also in the Viral Food collection. They keep their id, so nothing is stored twice. */
 export const ALSO_VIRAL = { drinks: { 'kr-dalgona-coffee': ['drink'] } };
 
-/** Everything that exists. All of it is packed in the app, so no recipe has to wait for the server. */
+const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, 'recipes', file), 'utf8'));
+const courses = readJson('courses.json');
+const tagLists = readJson('tags.json');
+
+/** Adds the type of food and the tags (popular, festive, cafe, traditional). Both are chosen by hand in recipes/. */
+export function withMeta(r, course) {
+  const tags = Object.keys(tagLists).filter((t) => tagLists[t].includes(r.id));
+  if (r.collections?.viral?.includes('street') || r.cuisine === 'street-food') tags.push('street');
+  return { ...r, course: courses[r.id] ?? course ?? COURSE_OF[r.category] ?? 'main', ...(tags.length ? { tags } : {}) };
+}
+
+/** Recipes for Google Drive, by country and file: { MY: { drinks: [...] } }. */
+export function loadLibrary() {
+  const dir = path.join(ROOT, 'recipes', 'library');
+  const all = {};
+  for (const country of fs.readdirSync(dir).sort()) {
+    all[country] = {};
+    for (const file of Object.keys(COURSE_FILES)) {
+      const full = path.join(dir, country, `${file}.txt`);
+      if (fs.existsSync(full)) all[country][file] = parseFile(full, country).map((r) => withMeta(r, COURSE_FILES[file]));
+    }
+  }
+  return all;
+}
+export const libraryByCountry = () => new Map(Object.entries(loadLibrary()).map(([c, files]) => [c, Object.values(files).flat()]));
+
+/** What is packed in the app: everything except the less known recipes of the library. */
 export function loadPacked() {
   const tags = Object.assign({}, ...Object.values(ALSO_VIRAL));
   const extra = new Map([...loadSet('extra')].map(([c, list]) => [c, list.map((r) => (tags[r.id] ? { ...r, collections: { viral: tags[r.id] } } : r))]));
-  return together(loadSet('built-in'), extra, loadSet('viral'));
+  const base = together(loadSet('built-in'), extra, loadSet('viral'));
+  for (const [c, list] of base) base.set(c, list.map((r) => withMeta(r)));
+  // The popular recipes of the library are in the app as well, so every type of food has something without internet.
+  const popular = new Map([...libraryByCountry()].map(([c, list]) => [c, list.filter((r) => r.tags?.includes('popular'))]));
+  return together(base, popular);
 }
 
 function main() {
@@ -220,7 +255,7 @@ function main() {
   const photo = (id) => images[id] ? { ...images[id], src: fs.existsSync(path.join(ROOT, 'public', 'photos', `${id}.webp`)) ? `/photos/${id}.webp` : images[id].src } : null;
   // Drive files that are already in the app, so "Load More" only downloads newer ones.
   const versionsFile = path.join(ROOT, 'recipes', 'dataset-versions.json');
-  const packed = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(versionsFile, 'utf8'))).map(([key, v]) => [key, v.version]));
+  const packed = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(versionsFile, 'utf8'))).filter(([key]) => !key.startsWith('lib/')).map(([key, v]) => [key, v.version]));
   for (const [country, recipes] of builtIn) {
     const withImages = recipes.map((r) => ({ ...r, image: photo(r.id) }));
     const text = JSON.stringify(withImages);

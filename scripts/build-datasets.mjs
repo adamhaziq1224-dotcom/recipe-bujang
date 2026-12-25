@@ -6,7 +6,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ALSO_VIRAL, checkSet, loadFiles, loadSet, together } from './build-recipes.mjs';
+import { ALSO_VIRAL, checkSet, COURSE_FILES, libraryByCountry, loadFiles, loadLibrary, loadSet, together } from './build-recipes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'drive-upload', 'PantryPintar');
@@ -72,6 +72,17 @@ const viralManifest = {
   files: viralFiles,
 };
 fs.writeFileSync(path.join(OUT, 'viral_food', 'manifest.json'), JSON.stringify(viralManifest, null, 2));
+
+// The library: one file for each country and type of food, so a phone only downloads what was asked for.
+checkSet(libraryByCountry(), together(loadSet('built-in'), extra, viral));
+const library = {};
+for (const [country, files] of Object.entries(loadLibrary())) {
+  library[country] = Object.entries(files).map(([name, recipes]) => ({
+    ...pack(path.join(OUT, 'countries', country), `${name}.json`, `lib/${country}/${name}.json`, recipes), course: COURSE_FILES[name],
+  }));
+  fs.writeFileSync(path.join(OUT, 'countries', country, 'manifest.json'), JSON.stringify({ format: 1, country, files: library[country] }, null, 2));
+}
+fs.writeFileSync(path.join(OUT, 'countries', 'manifest.json'), JSON.stringify({ format: 1, version: new Date().toISOString().slice(0, 10), countries: library }, null, 2));
 
 fs.writeFileSync(versionsFile, JSON.stringify(versions, null, 2) + '\n');
 const manifest = { format: 1, version: new Date().toISOString().slice(0, 10), countries };

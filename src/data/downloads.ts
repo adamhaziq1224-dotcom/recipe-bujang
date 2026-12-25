@@ -1,6 +1,6 @@
 import { apiUrl } from '../native/api';
 import { addDownloadedRecipes, getAllRecipes, getDownloads, setPreference } from './db';
-import { Allergen, Category, Recipe, VIRAL_GROUPS, ViralGroup } from './types';
+import { Allergen, Category, Course, COURSES, Recipe, VIRAL_GROUPS, ViralGroup } from './types';
 
 /**
  * "Load More Recipes". The app asks our server, and the server reads the files from Google Drive,
@@ -33,7 +33,7 @@ export type DownloadStage = { stage: 'checking' } | { stage: 'downloading'; perc
 const SUPPORTED_FORMAT = 1;
 const TIMEOUT_MS = 90_000; // The free server may need a minute to wake up.
 
-const CATEGORIES: Category[] = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast', 'drink'];
+const CATEGORIES: Category[] = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast', 'drink', 'sauce'];
 const ALLERGENS: Allergen[] = ['egg', 'fish', 'shellfish', 'peanut', 'nuts', 'milk', 'gluten', 'soy', 'sesame'];
 
 const isOffline = (): boolean => navigator.onLine === false;
@@ -67,7 +67,7 @@ export function isValidRecipe(r: any, country = r?.country): r is Recipe {
         isTextList(r.ingredients?.[l], 2) && isTextList(r.steps?.[l], 2)
     ) &&
     r.ingredients.ms.length === r.ingredients.en.length && r.steps.ms.length === r.steps.en.length &&
-    isText(r.source?.type) && isPhoto(r.image) &&
+    isText(r.source?.type) && isPhoto(r.image) && (r.course === undefined || COURSES.includes(r.course)) &&
     (r.collections?.viral === undefined || (Array.isArray(r.collections.viral) && r.collections.viral.every((g: any) => VIRAL_GROUPS.includes(g))))
   );
 }
@@ -121,7 +121,7 @@ export async function loadMoreRecipes(country: string, report: (stage: DownloadS
 }
 
 /** Downloads one file, checks it and stores it. Nothing is kept when anything is wrong. */
-async function download(next: DatasetFile, owner: string, path: string, isValid: (r: unknown) => boolean, report: (stage: DownloadStage) => void): Promise<number> {
+async function download(next: DatasetFile, owner: string, path: string, isValid: (r: unknown) => boolean, report: (stage: DownloadStage) => void, key = `${owner}/${next.file}`): Promise<number> {
   report({ stage: 'downloading', percent: 0 });
   const res = await request(path);
   let data: Uint8Array;
@@ -141,7 +141,7 @@ async function download(next: DatasetFile, owner: string, path: string, isValid:
   }
   if (!Array.isArray(recipes) || !recipes.every(isValid)) throw new DownloadError('invalid', 'recipe');
 
-  return addDownloadedRecipes(recipes, { key: `${owner}/${next.file}`, country: owner, file: next.file, version: next.version });
+  return addDownloadedRecipes(recipes, { key, country: owner, file: next.file, version: next.version });
 }
 
 // ------------------------------------------------------------- Viral Food
@@ -195,4 +195,25 @@ export async function refreshViral(known: number): Promise<ViralChoice | null> {
   const choice = { version, featured };
   await setPreference(VIRAL_CHOICE, choice);
   return choice;
+}
+
+// ------------------------------------------------- one country, one type of food
+
+interface LibraryManifest {
+  format: number;
+  countries: Record<string, (DatasetFile & { course: Course })[]>;
+}
+
+/**
+ * The next file of a country for one type of food. With "all", the files come one after the other.
+ * Only that file is downloaded. Returns the same as loadMoreRecipes.
+ */
+export async function loadMoreOfCountry(country: string, course: Course | 'all', report: (stage: DownloadStage) => void): Promise<number | null> {
+  report({ stage: 'checking' });
+  const manifest: LibraryManifest | null = await (await request('/api/library/manifest')).json().catch(() => null);
+  if (!manifest?.countries || manifest.format !== SUPPORTED_FORMAT) throw new DownloadError('invalid', 'library');
+  const have = await haveVersions();
+  const next = (manifest.countries[country] ?? []).find((f) => (course === 'all' || f.course === course) && have(`lib/${country}/${f.file}`) < f.version);
+  if (next) return download(next, country, `/api/library/${country}/${next.file}`, (r) => isValidRecipe(r, country), report, `lib/${country}/${next.file}`);
+  return course === 'all' ? loadMoreRecipes(country, report) : null;
 }

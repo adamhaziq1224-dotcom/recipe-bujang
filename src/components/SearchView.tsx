@@ -15,6 +15,7 @@ export function ActiveFilters({ filters, onChange }: { filters: Filters; onChang
   const add = (label: string, off: Partial<Filters>) => chips.push({ label, off });
   if (filters.country) add(getCountry(filters.country)!.name[lang], { country: undefined, cuisine: undefined });
   if (filters.cuisine) add(t.cuisine[filters.cuisine] ?? filters.cuisine, { cuisine: undefined });
+  if (filters.course) add(t.course[filters.course], { course: undefined });
   if (filters.category) add(t.category[filters.category], { category: undefined });
   if (filters.maxMinutes) add(fill(t.underMinutes, { time: formatMinutes(filters.maxMinutes, t) }), { maxMinutes: undefined });
   if (filters.difficulty) add(t.difficulty[filters.difficulty], { difficulty: undefined });

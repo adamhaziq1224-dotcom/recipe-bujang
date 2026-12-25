@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { CakeSlice, Cookie, CookingPot, Croissant, CupSoda, Drumstick, EggFried, Fish, LucideIcon, RefreshCw, Salad, Soup, Utensils } from 'lucide-react';
+import { CakeSlice, Cookie, CookingPot, Croissant, CupSoda, Droplets, Drumstick, EggFried, Fish, LucideIcon, RefreshCw, Salad, Soup, Utensils } from 'lucide-react';
 import { useApp } from '../appContext';
 import { resolveImage } from '../data/imageCache';
 import type { Category } from '../data/types';
 
 export const CATEGORY_ICONS: Record<Category, LucideIcon> = {
   rice: CookingPot, noodles: Utensils, meat: Drumstick, seafood: Fish, vegetable: Salad,
-  soup: Soup, bread: Croissant, snack: Cookie, dessert: CakeSlice, breakfast: EggFried, drink: CupSoda,
+  soup: Soup, bread: Croissant, snack: Cookie, dessert: CakeSlice, breakfast: EggFried, drink: CupSoda, sauce: Droplets,
 };
 
 /** Photos that were already shown. They appear at once the next time, without a skeleton. If the storage was emptied since, they load again. */

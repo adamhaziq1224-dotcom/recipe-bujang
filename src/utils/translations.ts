@@ -1,4 +1,4 @@
-import type { Allergen, Category, Difficulty, ViralGroup } from '../data/types';
+import type { Allergen, Category, Course, Difficulty, Tag, ViralGroup } from '../data/types';
 import type { Region } from '../data/countries';
 import type { Group, Sort } from '../logic/filters';
 import type { IngredientGroup, Unit } from '../logic/ingredients';
@@ -139,6 +139,17 @@ const ms = {
   downloadsCleared: 'Resipi dimuat turun telah dibuang.',
   imagesCleared: 'Gambar yang disimpan telah dikosongkan.',
   aboutHeading: 'Sumber resipi dan kredit gambar',
+  // Types of food
+  courseLabel: 'Jenis makanan',
+  course: { main: 'Hidangan Utama', side: 'Hidangan Sampingan', dessert: 'Pencuci Mulut', drink: 'Minuman', snack: 'Snek', soup: 'Sup', sauce: 'Sos dan Perasa' } satisfies Record<Course, string>,
+  tag: { popular: 'Popular', street: 'Makanan jalanan', cafe: 'Gaya kafe', festive: 'Makanan perayaan', traditional: 'Tradisional' } satisfies Record<Tag, string>,
+  allRecipesChip: 'Semua Resipi',
+  popularDishes: 'Hidangan Popular',
+  popularNote: 'Dipilih sendiri oleh RASA, bukan kedudukan rasmi.',
+  completeMeal: 'Lengkapkan hidangan anda',
+  completeMealSub: 'Padanan daripada masakan yang sama.',
+  promptCourse: { main: 'Hidangan utama.', side: 'Hidangan sampingan.', dessert: 'Pencuci mulut.', drink: 'Minuman sahaja.', snack: 'Snek.', soup: 'Sup.', sauce: 'Sos atau sambal.' } satisfies Record<Course, string>,
+
   halalNote: 'Semua resipi RASA ditulis tanpa khinzir dan alkohol. Pilih daging, sosej, sos, keju dan gelatin yang mempunyai pengesahan halal.',
   aboutText: 'Resipi asas ditulis untuk aplikasi ini dengan bantuan AI dan belum diuji di dapur. Gambar datang dari Wikimedia Commons dan Openverse, dan nama jurugambar serta lesen dipaparkan pada setiap resipi.',
 
@@ -442,7 +453,7 @@ const ms = {
 
   category: {
     rice: 'Nasi', noodles: 'Mi', meat: 'Daging dan ayam', seafood: 'Makanan laut', vegetable: 'Sayur',
-    soup: 'Sup', bread: 'Roti', snack: 'Snek', dessert: 'Pencuci mulut', breakfast: 'Sarapan', drink: 'Minuman',
+    soup: 'Sup', bread: 'Roti', snack: 'Snek', dessert: 'Pencuci mulut', breakfast: 'Sarapan', drink: 'Minuman', sauce: 'Sos dan perasa',
   } satisfies Record<Category, string>,
 
   difficulty: { easy: 'Mudah', medium: 'Sederhana', hard: 'Sukar' } satisfies Record<Difficulty, string>,
@@ -592,6 +603,16 @@ const en: Translation = {
   downloadsCleared: 'Downloaded recipes removed.',
   imagesCleared: 'Cached images cleared.',
   aboutHeading: 'Recipe sources and image credits',
+  courseLabel: 'Type of food',
+  course: { main: 'Main Dishes', side: 'Side Dishes', dessert: 'Desserts', drink: 'Drinks', snack: 'Snacks', soup: 'Soups', sauce: 'Sauces & Condiments' },
+  tag: { popular: 'Popular', street: 'Street food', cafe: 'Café style', festive: 'Festive food', traditional: 'Traditional' },
+  allRecipesChip: 'All Recipes',
+  popularDishes: 'Popular Dishes',
+  popularNote: 'Picked by RASA, not an official ranking.',
+  completeMeal: 'Complete your meal',
+  completeMealSub: 'Dishes that go together, from the same cuisine.',
+  promptCourse: { main: 'A main dish.', side: 'A side dish.', dessert: 'A dessert.', drink: 'A drink only.', snack: 'A snack.', soup: 'A soup.', sauce: 'A sauce or dip.' },
+
   halalNote: 'Every RASA recipe is written without pork and alcohol. Choose meat, sausages, sauces, cheese and gelatin that are certified halal.',
   aboutText: 'The built-in recipes were written for this app with AI assistance and have not been kitchen-tested. Photos come from Wikimedia Commons and Openverse, and the photographer and licence are shown on each recipe.',
 
@@ -891,7 +912,7 @@ const en: Translation = {
 
   category: {
     rice: 'Rice', noodles: 'Noodles', meat: 'Meat and poultry', seafood: 'Seafood', vegetable: 'Vegetables',
-    soup: 'Soup', bread: 'Bread', snack: 'Snacks', dessert: 'Desserts', breakfast: 'Breakfast', drink: 'Drinks',
+    soup: 'Soup', bread: 'Bread', snack: 'Snacks', dessert: 'Desserts', breakfast: 'Breakfast', drink: 'Drinks', sauce: 'Sauces and condiments',
   },
 
   difficulty: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },

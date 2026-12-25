@@ -1,0 +1,181 @@
+{
+ "my-nasi-lemak": [
+  "my-sambal-ikan-bilis",
+  "my-teh-tarik",
+  "my-kuih-seri-muka"
+ ],
+ "my-rendang-daging": [
+  "my-lemang",
+  "my-nasi-impit",
+  "my-serunding-daging",
+  "my-sirap-bandung"
+ ],
+ "my-satay-ayam": [
+  "my-nasi-impit",
+  "my-kuah-kacang",
+  "my-acar-jelatah",
+  "my-sirap-bandung"
+ ],
+ "my-roti-canai": [
+  "my-dal-kari",
+  "my-kari-ayam",
+  "my-teh-tarik"
+ ],
+ "my-nasi-kerabu": [
+  "my-sambal-budu",
+  "my-keropok-lekor",
+  "my-teh-o-ais-limau"
+ ],
+ "my-nasi-tomato": [
+  "my-ayam-masak-merah",
+  "my-acar-jelatah",
+  "my-sirap-bandung"
+ ],
+ "my-ayam-masak-merah": [
+  "my-nasi-tomato",
+  "my-acar-jelatah",
+  "my-sirap-bandung"
+ ],
+ "my-ikan-bakar": [
+  "my-air-asam",
+  "my-sambal-belacan",
+  "my-kangkung-belacan",
+  "my-teh-o-ais-limau"
+ ],
+ "my-char-kuey-teow": [
+  "my-barli-limau",
+  "my-cendol",
+  "my-popia-basah"
+ ],
+ "my-nasi-ayam-hainan": [
+  "my-taugeh-ikan-masin",
+  "my-sup-bebola-ikan",
+  "my-barli-limau"
+ ],
+ "my-nasi-briyani-ayam": [
+  "my-acar-jelatah",
+  "my-rasam",
+  "my-teh-halia"
+ ],
+ "my-asam-laksa": [
+  "my-cendol",
+  "my-limau-asam-boi"
+ ],
+ "my-laksa-nyonya": [
+  "my-otak-otak",
+  "my-sagu-gula-melaka",
+  "my-barli-limau"
+ ],
+ "my-kari-ayam": [
+  "my-roti-jala",
+  "my-acar-jelatah",
+  "my-teh-tarik"
+ ],
+ "my-murtabak": [
+  "my-kari-ayam",
+  "my-teh-tarik"
+ ],
+ "my-lontong": [
+  "my-serunding-daging",
+  "my-kuih-talam",
+  "my-teh-tarik"
+ ],
+ "my-nasi-goreng-kampung": [
+  "my-kangkung-belacan",
+  "my-telur-dadar-ikan-bilis",
+  "my-teh-o-ais-limau"
+ ],
+ "my-soto-ayam-johor": [
+  "my-begedil",
+  "my-sambal-kicap",
+  "my-sirap-bandung"
+ ],
+ "my-roti-john": [
+  "my-sirap-bandung",
+  "my-tembikai-laici"
+ ],
+ "jp-chicken-teriyaki": [
+  "jp-gyoza",
+  "jp-miso-soup",
+  "jp-iced-matcha-latte",
+  "jp-matcha-mochi"
+ ],
+ "jp-shoyu-ramen": [
+  "jp-gyoza",
+  "jp-tamagoyaki",
+  "jp-dorayaki"
+ ],
+ "jp-maki-sushi": [
+  "jp-miso-soup",
+  "jp-tempura",
+  "jp-matcha-mochi"
+ ],
+ "kr-bulgogi": [
+  "kr-kimchi",
+  "kr-doenjang-jjigae",
+  "kr-patbingsu"
+ ],
+ "kr-bibimbap": [
+  "kr-kimchi",
+  "kr-kongnamul-guk",
+  "kr-hotteok"
+ ],
+ "th-green-curry": [
+  "th-som-tam",
+  "th-thai-milk-tea",
+  "th-mango-sticky-rice"
+ ],
+ "th-pad-thai": [
+  "th-som-tam",
+  "th-tom-yum-goong",
+  "th-thai-milk-tea",
+  "th-mango-sticky-rice"
+ ],
+ "in-butter-chicken": [
+  "in-naan",
+  "in-aloo-gobi",
+  "in-gulab-jamun"
+ ],
+ "in-hyderabadi-biryani": [
+  "in-aloo-gobi",
+  "in-gulab-jamun"
+ ],
+ "it-pizza-margherita": [
+  "it-caprese-salad",
+  "it-tiramisu"
+ ],
+ "it-lasagne": [
+  "it-focaccia",
+  "it-caprese-salad",
+  "it-panna-cotta"
+ ],
+ "it-carbonara": [
+  "it-bruschetta",
+  "it-caprese-salad",
+  "it-tiramisu"
+ ],
+ "us-hamburger": [
+  "us-loaded-fries",
+  "us-chocolate-frappe",
+  "us-apple-pie"
+ ],
+ "us-bbq-beef-ribs": [
+  "us-cornbread",
+  "us-mac-and-cheese",
+  "us-apple-pie"
+ ],
+ "id-nasi-goreng-jawa": [
+  "id-tempe-mendoan",
+  "id-pisang-goreng"
+ ],
+ "cn-kung-pao-chicken": [
+  "cn-yangzhou-fried-rice",
+  "cn-hot-sour-soup",
+  "cn-egg-tarts"
+ ],
+ "cn-peking-style-duck": [
+  "cn-scallion-pancakes",
+  "cn-hot-sour-soup",
+  "cn-egg-tarts"
+ ]
+}

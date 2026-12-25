@@ -6,6 +6,7 @@ import { getPreference, setPreference } from '../data/db';
 import { auth, saveUserRating } from '../firebase';
 import { minutesOf } from '../logic/filters';
 import { AI_CATEGORY, similarDish } from '../logic/aiRecipe';
+import { completeMeal, courseOf } from '../logic/courses';
 import { photoArrives } from '../logic/motion';
 import { lineStatuses } from '../logic/pantry';
 import { useRecipe } from '../logic/useRecipe';
@@ -13,7 +14,7 @@ import { haptic } from '../native/haptics';
 import { fill, formatMinutes } from '../utils/translations';
 import { BookmarkFace } from './RecipeCard';
 import { RecipeImage } from './RecipeImage';
-import { btnOutline, btnPrimary, btnSoft, Empty, Flag, Page, Stepper } from './ui';
+import { btnOutline, btnPrimary, btnSoft, Empty, Flag, Page, SectionTitle, Stepper } from './ui';
 
 const MAX_SERVINGS = 50;
 
@@ -80,7 +81,7 @@ function Fact({ Icon, label, children }: { Icon: LucideIcon; label: string; chil
 
 /** One page for recipes in the app, saved AI recipes and an AI recipe that was just made. */
 export function RecipeDetail({ id }: { id: string }) {
-  const { t, lang, recipes, byId, savedIds, drafts, saveRecipe, saveText, unsave, shareRecipe, pantry, push, pop } = useApp();
+  const { t, lang, recipes, byId, byCountry, openRecipe, savedIds, drafts, saveRecipe, saveText, unsave, shareRecipe, pantry, push, pop } = useApp();
   const base = byId.get(id)?.servings ?? 0;
   const [servings, setServings] = useState(base);
   const [tab, setTab] = useState<'ingredients' | 'steps'>('ingredients');
@@ -92,6 +93,7 @@ export function RecipeDetail({ id }: { id: string }) {
   const plain = recipe?.plain;
   const isAi = plain?.category === AI_CATEGORY;
   const like = useMemo(() => (isAi ? similarDish(plain!.title, recipes) : undefined), [isAi, plain, recipes]);
+  const meal = useMemo(() => { const r = byId.get(id); return r ? completeMeal(r, byId, byCountry.get(r.country) ?? []) : []; }, [id, byId, byCountry]);
   if (!recipe) return <Page title={t.backBtn}><Empty Icon={UtensilsCrossed} title={t.noRecipesFound}><button type="button" onClick={pop} className={btnPrimary}>{t.backBtn}</button></Empty></Page>;
 
   const { app, title, about, ingredients, steps } = recipe;
@@ -238,6 +240,21 @@ export function RecipeDetail({ id }: { id: string }) {
             )}
           </div>
         </div>
+
+        {meal.length > 0 && (
+          <section className="mt-6">
+            <SectionTitle title={t.completeMeal} sub={t.completeMealSub} />
+            <div className="rail gap-3 pb-1 mt-2">
+              {meal.map((r) => (
+                <button key={r.id} type="button" onClick={(e) => openRecipe(r.id, e.currentTarget.querySelector('[data-photo]'))} className="w-32 text-left">
+                  <span data-photo={r.id} className="block w-32 h-28 rounded-3xl overflow-hidden shadow-soft"><RecipeImage src={r.image?.src} alt="" small category={r.category} className="w-full h-full" /></span>
+                  <span className="block mt-2 px-1 text-[13px] text-brand font-semibold">{t.course[courseOf(r)]}</span>
+                  <span className="block px-1 text-sm font-semibold leading-tight line-clamp-2">{r.name[lang].replace(/\s*\(.*?\)/g, '')}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
         {(app || image) && (
           <section className="mt-5 pt-4 border-t border-line text-sm text-muted space-y-1 leading-relaxed">

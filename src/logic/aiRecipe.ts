@@ -1,4 +1,4 @@
-import type { StoredRecipe } from '../data/types';
+import type { Course, StoredRecipe } from '../data/types';
 import { apiUrl, ServerNotConfiguredError } from '../native/api';
 import { fill, Language, TRANSLATIONS } from '../utils/translations';
 import { plain } from './filters';
@@ -25,9 +25,9 @@ export class ShownError extends Error {}
  * Servings and time are written in front of the ingredients, so they also reach a server that only knows
  * the ingredient text. Ingredients that do not fit are left out whole, and `left` says how many.
  */
-export function requestText(names: string[], servings: number, minutes: number, lang: Language): { text: string; left: number } {
+export function requestText(names: string[], servings: number, minutes: number, lang: Language, course?: Course): { text: string; left: number } {
   const t = TRANSLATIONS[lang];
-  const wish = [fill(t.promptServings, { count: servings }), minutes ? fill(t.promptTime, { count: minutes }) : ''].filter(Boolean).join(' ');
+  const wish = [course ? t.promptCourse[course] : '', fill(t.promptServings, { count: servings }), minutes ? fill(t.promptTime, { count: minutes }) : ''].filter(Boolean).join(' ');
   let text = `${wish} ${t.promptIngredients}`;
   let used = 0;
   for (const name of names) {

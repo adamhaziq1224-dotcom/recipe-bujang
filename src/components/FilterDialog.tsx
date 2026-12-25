@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { useApp } from '../appContext';
 import { COUNTRIES } from '../data/countries';
-import type { Allergen, Category, Difficulty } from '../data/types';
+import { Allergen, Category, COURSES, Difficulty } from '../data/types';
 import { countFilters, Filters, NO_FILTERS, Sort, TIMES } from '../logic/filters';
 import { fill, formatMinutes } from '../utils/translations';
 import { Dialog } from './Dialog';
@@ -48,6 +48,7 @@ export function FilterDialog({ filters, onChange, onClose, count, country }: Pro
           </label>
         )}
         {cuisines.length > 1 && <Part title={t.cuisineLabel}>{cuisines.map((c) => <Chip key={c} on={filters.cuisine === c} onClick={() => pick('cuisine', c)}>{t.cuisine[c] ?? c}</Chip>)}</Part>}
+        {!country && <Part title={t.courseLabel}>{COURSES.map((c) => <Chip key={c} on={filters.course === c} onClick={() => pick('course', c)}>{t.course[c]}</Chip>)}</Part>}
         <Part title={t.categoryLabel}>{(Object.keys(t.category) as Category[]).map((c) => <Chip key={c} on={filters.category === c} onClick={() => pick('category', c)}>{t.category[c]}</Chip>)}</Part>
         <Part title={t.totalTime}>{TIMES.map((m) => <Chip key={m} on={filters.maxMinutes === m} onClick={() => pick('maxMinutes', m)}>{fill(t.underMinutes, { time: formatMinutes(m, t) })}</Chip>)}</Part>
         <Part title={t.difficultyLabel}>{(Object.keys(t.difficulty) as Difficulty[]).map((d) => <Chip key={d} on={filters.difficulty === d} onClick={() => pick('difficulty', d)}>{t.difficulty[d]}</Chip>)}</Part>

@@ -42,5 +42,33 @@
   "viral/street_food.json": {
     "version": 1,
     "sha256": "b0da2d206331c8a77f7a920e9635ee607155d1b97790a603545f5aba8746af9f"
+  },
+  "lib/MY/main_dishes.json": {
+    "version": 1,
+    "sha256": "0e59dd39888f8ce68ea61d56f831e407cb660006bcf34148182997d26c464676"
+  },
+  "lib/MY/side_dishes.json": {
+    "version": 1,
+    "sha256": "b280f5b6b139c08481e57baff5f12f8c7908df3bff4377fea0891fba8aa1bf4c"
+  },
+  "lib/MY/desserts.json": {
+    "version": 1,
+    "sha256": "98ba82f797b31bb93272d64c27247bf15f859aeb5a40fc455b229989b8d86fd4"
+  },
+  "lib/MY/drinks.json": {
+    "version": 1,
+    "sha256": "ee1a61d4c1125c5a9c91f3eb9c3a83970b23a9c55b2eaa6aafe5eea5e9dc2fe2"
+  },
+  "lib/MY/snacks.json": {
+    "version": 1,
+    "sha256": "d11af2c541777a6f0e819ca99270ec5cd9a899848cb91695e532e30e148eeea8"
+  },
+  "lib/MY/soups.json": {
+    "version": 1,
+    "sha256": "d24596b9512353aee19a7882a7fc6581a36c3018564efccb5c02e738d4766c28"
+  },
+  "lib/MY/sauces.json": {
+    "version": 1,
+    "sha256": "d5419822d0c1c7a32083038f02302fb216f6b399e215257dbef7f2672309eab6"
   }
 }
