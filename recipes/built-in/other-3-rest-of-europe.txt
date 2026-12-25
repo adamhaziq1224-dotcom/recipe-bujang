@@ -166,7 +166,7 @@
 - 2 biji telur || 2 eggs
 - 180 g mentega lembut || 180 g soft butter
 - 1/2 sudu teh garam || 1/2 tsp salt
-- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 1 sudu teh esen vanila halal || 1 tsp halal vanilla essence
 - 1 cawan gula mutiara || 1 cup pearl sugar
 + Uli tepung, yis, susu, telur, garam dan vanila 6 minit. || Knead the flour, yeast, milk, eggs, salt and vanilla for 6 minutes.
 + Masukkan mentega sedikit demi sedikit hingga licin. Peram 1 jam. || Work in the butter a little at a time until smooth. Leave to rise for 1 hour.
@@ -473,20 +473,22 @@
 + Tuang krim, tabur serbuk roti dan letak baki mentega. || Pour over the cream, scatter with the breadcrumbs and dot with the remaining butter.
 + Bakar pada suhu 200°C selama 55 minit hingga lembut dan keemasan. || Bake at 200°C for 55 minutes until soft and golden.
 
-@ artsoppa | Ärtsoppa | Ärtsoppa (Yellow Pea Soup) | swedish | soup | Seluruh Sweden | Nationwide | 6 | 10 | 90 | easy | none | Pea soup
-> Sup kacang pis kuning yang dimakan setiap Khamis. || Yellow pea soup, traditionally eaten on Thursdays.
-- 500 g kacang pis kuning, direndam semalaman || 500 g dried yellow peas, soaked overnight
-- 2 liter air || 2 litres water
-- 300 g daging lembu salai, dipotong || 300 g smoked beef, cut up
-- 2 biji bawang besar, dicincang || 2 large onions, chopped
-- 1 sudu teh taim || 1 tsp thyme
-- 1 sudu teh marjoram || 1 tsp marjoram
-- 1 1/2 sudu teh garam || 1 1/2 tsp salt
-- 3 sudu besar mustard || 3 tbsp mustard
-+ Toskan kacang dan didihkan dalam air baharu. Buang buih. || Drain the peas and bring to a boil in the fresh water. Skim off the foam.
-+ Masukkan daging, bawang, taim dan marjoram. || Add the beef, onions, thyme and marjoram.
-+ Reneh 80 minit hingga kacang hancur. || Simmer for 80 minutes until the peas break down.
-+ Perasakan dengan garam dan hidangkan dengan mustard. || Season with the salt and serve with mustard.
+@ kladdkaka | Kladdkaka | Kladdkaka (Swedish Sticky Chocolate Cake) | swedish | dessert | Seluruh Sweden | Nationwide | 8 | 10 | 20 | easy | egg,milk,gluten | Kladdkaka
+> Kek coklat nipis yang rangup di tepi dan melekit di tengah. || A thin chocolate cake, crisp at the edge and sticky in the centre.
+- 100 g mentega || 100 g butter
+- 2 biji telur || 2 eggs
+- 250 g gula halus || 250 g caster sugar
+- 4 sudu besar serbuk koko || 4 tbsp cocoa powder
+- 120 g tepung gandum || 120 g wheat flour
+- 1/4 sudu teh garam || 1/4 tsp salt
+- 1 sudu teh esen vanila halal || 1 tsp halal vanilla essence
+- 1 sudu besar gula aising || 1 tbsp icing sugar
++ Panaskan ketuhar pada 175°C. Sapu loyang 22 cm dengan mentega dan tabur sedikit koko. || Heat the oven to 175°C. Butter a 22 cm tin and dust with a little cocoa.
++ Cairkan mentega dan sejukkan sedikit. || Melt the butter and cool slightly.
++ Kacau telur dan gula sekadar sebati. Jangan pukul hingga kembang. || Stir the eggs and sugar until just combined. Do not whisk until fluffy.
++ Gaul masuk koko, tepung, garam, vanila dan mentega cair. || Mix in the cocoa, flour, salt, vanilla and melted butter.
++ Bakar 18 hingga 20 minit hingga tepi set tetapi tengahnya masih lembut. || Bake for 18 to 20 minutes until the edge is set but the centre is still soft.
++ Sejukkan sekurang-kurangnya 1 jam dan tabur gula aising. || Cool for at least 1 hour and dust with icing sugar.
 
 = NO
 
@@ -640,7 +642,7 @@
 - 1 cawan yogurt asli || 1 cup plain yogurt
 - 2 biji kuning telur berpasteur || 2 pasteurised egg yolks
 - 1/4 cawan gula || 1/4 cup sugar
-- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 1 sudu teh esen vanila halal || 1 tsp halal vanilla essence
 - 1 biji lemon, kulit dan jusnya || 1 lemon, zest and juice
 - 20 keping biskut kecil rangup || 20 small crisp biscuits (wheat flour)
 - 1 cawan strawberi, dihiris || 1 cup strawberries, sliced
@@ -726,7 +728,7 @@
 - 1 sudu teh serbuk penaik || 1 tsp baking powder
 - 3 cawan beri biru || 3 cups blueberries
 - 1 cawan krim masam || 1 cup sour cream
-- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 1 sudu teh esen vanila halal || 1 tsp halal vanilla essence
 + Pukul mentega dan separuh gula. Masukkan sebiji telur, tepung dan serbuk penaik. || Beat the butter and half the sugar. Add one egg, the flour and baking powder.
 + Tekan doh ke dalam loyang pai 24 cm. || Press the dough into a 24 cm pie dish.
 + Tabur beri biru. || Scatter with the blueberries.

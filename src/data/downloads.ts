@@ -34,7 +34,7 @@ const SUPPORTED_FORMAT = 1;
 const TIMEOUT_MS = 90_000; // The free server may need a minute to wake up.
 
 const CATEGORIES: Category[] = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', 'bread', 'snack', 'dessert', 'breakfast', 'drink'];
-const ALLERGENS: Allergen[] = ['egg', 'fish', 'shellfish', 'peanut', 'nuts', 'milk', 'gluten', 'soy', 'sesame', 'pork', 'alcohol'];
+const ALLERGENS: Allergen[] = ['egg', 'fish', 'shellfish', 'peanut', 'nuts', 'milk', 'gluten', 'soy', 'sesame'];
 
 const isOffline = (): boolean => navigator.onLine === false;
 

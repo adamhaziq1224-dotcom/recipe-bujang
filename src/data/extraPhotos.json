@@ -41,6 +41,20 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Korean_BBQ-LA_Galbi-01.jpg"
  },
+ "kr-quail-egg-jangjorim": {
+  "src": "/photos/kr-quail-egg-jangjorim.webp",
+  "author": "stu_spivack",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%EB%8B%AC%EA%B1%80_%EC%9E%A5%EC%A1%B0%EB%A6%BC.jpg"
+ },
+ "kr-strawberry-milk": {
+  "src": "/photos/kr-strawberry-milk.webp",
+  "author": "Renee Comet (Photographer)",
+  "licence": "Public domain",
+  "licenceUrl": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake.jpg"
+ },
  "my-kek-batik": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Malaysian_batik_cake.jpg/500px-Malaysian_batik_cake.jpg",
   "author": "Night Lantern",
@@ -62,12 +76,33 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Makmur.png"
  },
+ "my-matcha-coconut": {
+  "src": "/photos/my-matcha-coconut.webp",
+  "author": "Anna Korcheva",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coconut_Milk_Matcha_Latte.jpg"
+ },
  "my-pulut-durian": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Ketan_saus_durian.jpg/500px-Ketan_saus_durian.jpg",
   "author": "Taman Renyah",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ketan_saus_durian.jpg"
+ },
+ "my-roti-john-cheese": {
+  "src": "/photos/my-roti-john-cheese.webp",
+  "author": "AyyanD",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Street_stall_roti_john.jpg"
+ },
+ "my-semur-serani": {
+  "src": "/photos/my-semur-serani.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Semur_Daging_Kentang.JPG"
  },
  "th-bua-loi": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bualoi_Boiled_flour_balls_with_coconut_milk.jpg/500px-Bualoi_Boiled_flour_balls_with_coconut_milk.jpg",

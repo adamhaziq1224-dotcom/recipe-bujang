@@ -21,7 +21,20 @@ const CATEGORIES = ['rice', 'noodles', 'meat', 'seafood', 'vegetable', 'soup', '
 /** Collections and their groups. The same list is in src/data/types.ts. */
 const COLLECTIONS = { viral: ['main', 'street', 'snack', 'dessert', 'pastry', 'drink'] };
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
-const CONTAINS = ['egg', 'fish', 'shellfish', 'peanut', 'nuts', 'milk', 'gluten', 'soy', 'sesame', 'pork', 'alcohol'];
+const CONTAINS = ['egg', 'fish', 'shellfish', 'peanut', 'nuts', 'milk', 'gluten', 'soy', 'sesame'];
+
+/**
+ * RASA only has halal recipes. A recipe with one of these words is refused, also as an option or in a step.
+ * Not a certificate: what a shop sells as sausage, cheese or sauce must still be checked by the cook.
+ */
+const NOT_HALAL = [
+  /\bpork\b|bacon|\bham\b|\blard\b|pancetta|guanciale|chorizo|prosciutto|salami|pepperoni|mortadella|\bswine\b/i,
+  /\bwine\b|\bbeer\b|\brum\b|brandy|\bsake\b|\bmirin\b|marsala|whiske?y|vodka|cognac|\bstout\b|\bgin\b|liqueur|kirsch|sherry|tequila|bourbon|shaoxing|champagne|vanilla extract/i,
+  /(?<!halal beef )gelatine? powder|\bblood sausage|\bfrog|escargot/i,
+  /\bkhinzir\b|\bbabi\b|\bwain\b|\bbir\b|\btuak\b|\btodi\b/i,
+];
+/** Phrases that say it is NOT in the recipe. */
+const WITHOUT = /made without (?:wine|alcohol)|without (?:wine|alcohol)|tanpa (?:wain|alkohol)|alcohol-free/gi;
 
 // Allergens are found in the English ingredient list, so a forgotten one is reported.
 const ALLERGEN_WORDS = {
@@ -34,8 +47,6 @@ const ALLERGEN_WORDS = {
   gluten: /(?<!rice )(?<!tapioca )(?<!corn )(?<!gram )(?<!chickpea )(?<!glutinous rice )(?<!potato )\bflour\b(?! tortillas?\b)|flour tortilla|\bbread\b|breadcrumb|panko|spaghetti|pasta|\bpenne\b|macaroni|lasagne|wheat|yellow noodles|egg noodles|ramen|udon|soy sauce|oyster sauce|hoisin|barley|semolina|couscous|filo|puff pastry|\bbuns?\b|baguette|pita|gochujang|bulgur|\bbeer\b|dumpling wrappers|wonton wrappers|worcestershire/i,
   soy: /\bsoy\b|tofu|tempeh|miso|hoisin|oyster sauce|gochujang|doenjang|edamame|doubanjiang|black bean sauce|fermented soybean/i,
   sesame: /sesame|tahini/i,
-  pork: /\bpork\b|bacon|\bham\b|pancetta|guanciale|chorizo|prosciutto|\blard\b/i,
-  alcohol: /\bwine\b(?! vinegar)|\bbeer\b|\brum\b|brandy|\bsake\b|\bmirin\b|marsala|whisky|vodka|cognac|\bstout\b/i,
 };
 
 // Common words that show a line is in the wrong language. Dish names are not in these lists.
@@ -122,6 +133,8 @@ function checkRecipe(r) {
   if (r.ingredients.en.length < (r.source.type === 'wikibooks' ? 3 : 4)) fail(w, `only ${r.ingredients.en.length} ingredients`);
   if (r.steps.en.length < 4) fail(w, `only ${r.steps.en.length} steps`);
   for (const c of r.contains) if (!CONTAINS.includes(c)) fail(w, `unknown allergen "${c}"`);
+  const everything = [r.name, r.about].flatMap((x) => [x.ms, x.en]).concat(r.ingredients.ms, r.ingredients.en, r.steps.ms, r.steps.en).join('\n').replace(WITHOUT, '');
+  for (const words of NOT_HALAL) if (words.test(everything)) fail(w, `not halal: "${everything.match(words)[0]}"`);
   const text = r.ingredients.en.join('\n');
   for (const [name, words] of Object.entries(ALLERGEN_WORDS)) {
     const found = words.test(text);

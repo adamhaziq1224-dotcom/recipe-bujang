@@ -48,6 +48,7 @@ import { useViral } from './logic/viral';
 import { wakeServer } from './native/api';
 import { useAndroidBack } from './native/backButton';
 import { haptic } from './native/haptics';
+import { openedLink, recipeLink, share } from './native/share';
 import { fill, Language, TRANSLATIONS } from './utils/translations';
 
 const GUEST: UserProfile = { id: GUEST_UID, name: '', email: '' };
@@ -115,7 +116,7 @@ function ScreenView({ screen }: { screen: Screen }) {
 const ROOTS: Record<Tab, () => ReactNode> = { home: () => <HomeView />, explore: () => <ExploreView />, ai: () => <AiView main />, pantry: () => <MyPantryView />, saved: () => <SavedView /> };
 
 export default function App() {
-  const [lang, setLang] = useState<Language>(() => (localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'));
+  const [lang, setLang] = useState<Language>(() => ((localStorage.getItem('pantry_lang') ?? openedLink?.lang) === 'en' ? 'en' : 'ms'));
   const [tab, setTab] = useState<Tab>('home');
   /** Tabs are drawn the first time they are opened. */
   const [opened, setOpened] = useState<Set<Tab>>(new Set(['home']));
@@ -250,7 +251,9 @@ export default function App() {
         });
         void syncUserProfile(account).catch((e) => console.error('Profile not synced:', e));
       } else {
-        setUser(isGuestSession() ? GUEST : null);
+        // Someone who opens a shared recipe sees it straight away, without choosing how to sign in.
+        if (openedLink) setGuestSession(true);
+        setUser(isGuestSession() || openedLink ? GUEST : null);
       }
       setAuthReady(true);
     });
@@ -327,6 +330,28 @@ export default function App() {
     }
   });
 
+  const shareRecipe = useStable((id: string) => {
+    const r = byId.get(id);
+    const own = saved.find((s) => s.id === id) ?? drafts.get(id);
+    if (!r && !own) return;
+    haptic('select');
+    const title = r ? r.name[lang] : own!.title;
+    const text = r
+      ? `${fill(t.shareText, { title })}\n${recipeLink(id, lang)}`
+      : [title, `${t.ingredientsHeading}:\n${(own!.ingredients ?? []).map((x) => `- ${x}`).join('\n')}`, `${t.stepsHeading}:\n${(own!.instructions ?? []).map((x, i) => `${i + 1}. ${x}`).join('\n')}`, 'RASA'].join('\n\n');
+    share(title, text).then((how) => how === 'copied' && showToast(t.linkCopied), (error) => { console.error('Not shared:', error); showToast(t.actionFailed, 'error'); });
+  });
+
+  // The website was opened with the link of a recipe.
+  const linkDone = useRef(!openedLink);
+  useEffect(() => {
+    if (linkDone.current || recipeState !== 'ready' || !userId) return;
+    linkDone.current = true;
+    history.replaceState(null, '', '/');
+    if (byId.has(openedLink!.id)) setStacks((all) => ({ ...all, home: [{ kind: 'recipe', id: openedLink!.id }] }));
+    else showToast(t.noRecipesFound, 'error');
+  }, [recipeState, userId]);
+
   // ---------------------------------------------------------------- pantry
   const pantryError = useCallback(() => showToast(TRANSLATIONS[localStorage.getItem('pantry_lang') === 'en' ? 'en' : 'ms'].pantryFailed, 'error'), [showToast]);
   const pantry = usePantry(pantryError);
@@ -363,7 +388,7 @@ export default function App() {
   const app = useMemo<AppState | null>(() => user && {
     lang, setLang, t, user, isGuest, logout,
     recipes, byId, byCountry, viral, reloadRecipes,
-    saved, savedState, savedOffline, savedIds, reloadSaved, saveRecipe, saveText, unsave, drafts, addDraft,
+    saved, savedState, savedOffline, savedIds, reloadSaved, saveRecipe, saveText, unsave, shareRecipe, drafts, addDraft,
     pantry, matchOf, pantryUi, setPantryUi, shopping, aiItems, setAiItems,
     push, replace, pop, goTab, explore, setExploreType, showCountries, goHome, openRecipe, openMenu, openPreview, openDashboard, openCart, showToast,
   }, [lang, user, recipes, byId, byCountry, viral, reloadRecipes, saved, savedState, savedOffline, savedIds, reloadSaved, drafts, pantry, matchOf, pantryUi, shopping, aiItems, explore]);

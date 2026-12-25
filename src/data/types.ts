@@ -20,7 +20,7 @@ export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export type Allergen =
   | 'egg' | 'fish' | 'shellfish' | 'peanut' | 'nuts' | 'milk'
-  | 'gluten' | 'soy' | 'sesame' | 'pork' | 'alcohol';
+  | 'gluten' | 'soy' | 'sesame';
 
 export interface RecipeImage {
   /** Path inside the app, or a full address for downloaded recipes. */

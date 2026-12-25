@@ -82,7 +82,6 @@ const LIST: Record<IngredientGroup, string> = {
     beef | Daging lembu | Beef | g | minced beef, beef brisket, beef steak, beef shank, beef short ribs, stewing beef, ground beef, steak
     lamb | Daging kambing | Lamb | g | minced lamb, lamb shoulder, mutton, lamb leg
     duck | Itik | Duck | pcs |
-    pork | Khinzir | Pork | g | pork belly, minced pork, pork ribs, bacon, pork shoulder
     sausage | Sosej | Sausages | pcs | sausage, smoked beef sausage, spiced beef sausage`,
   seafood: `
     prawns | Udang | Prawns | g | prawn, cooked prawns, shrimp, king prawns

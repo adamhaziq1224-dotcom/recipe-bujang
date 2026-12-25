@@ -74,6 +74,8 @@ export interface AppState {
   reloadSaved: () => Promise<void>;
   saveRecipe: (recipe: StoredRecipe) => Promise<void>;
   saveText: (input: SavedRecipeInput, id: string) => Promise<void>;
+  /** Shares the link of a recipe in the app. An AI recipe has no page on the website, so its text is shared. */
+  shareRecipe: (id: string) => void;
   drafts: Map<string, Draft>;
   addDraft: (draft: Draft) => void;
   /** Removes a saved recipe. The message offers to undo it. */

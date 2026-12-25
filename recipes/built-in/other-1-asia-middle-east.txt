@@ -601,20 +601,19 @@
 + Tebar doh sangat nipis, letak inti dan lipat menjadi segi empat. || Stretch the dough very thin, add the filling and fold into a square.
 + Goreng 4 hingga 5 minit setiap belah hingga keemasan dan telur masak. || Fry for 4 to 5 minutes per side until golden and the egg is cooked.
 
-@ jareesh | Jareesh | Jareesh (Creamy Crushed Wheat) | saudi | rice | Najd | Najd | 5 | 15 | 90 | easy | milk,gluten | Jareesh
-> Bubur gandum pecah berkrim dengan yogurt dan bawang karamel. || Creamy crushed wheat porridge with yogurt and caramelised onions.
-- 1 1/2 cawan gandum pecah, direndam 1 jam || 1 1/2 cups crushed wheat, soaked for 1 hour
-- 1 liter air rebusan ayam || 1 litre chicken stock
-- 1 1/2 cawan yogurt asli || 1 1/2 cups plain yogurt
-- 1 cawan susu || 1 cup milk
-- 3 biji bawang besar, dihiris || 3 large onions, sliced
-- 4 sudu besar minyak sapi || 4 tbsp ghee
-- 1 sudu teh jintan putih kisar || 1 tsp ground cumin
-- 1 1/2 sudu teh garam || 1 1/2 tsp salt
-+ Reneh gandum dalam air rebusan 60 minit, kacau selalu. || Simmer the wheat in the stock for 60 minutes, stirring often.
-+ Masukkan susu, yogurt dan garam. Masak perlahan 20 minit hingga berkrim. || Add the milk, yogurt and salt. Cook gently for 20 minutes until creamy.
-+ Goreng bawang dalam minyak sapi 20 minit hingga perang. Masukkan jintan putih. || Fry the onions in the ghee for 20 minutes until brown. Add the cumin.
-+ Hidangkan jareesh dengan bawang di atasnya. || Serve the jareesh topped with the onions.
+@ gahwa | Gahwa (Kopi Arab) | Gahwa (Saudi Coffee) | saudi | drink | Seluruh Arab Saudi | Nationwide | 6 | 5 | 20 | easy | none | Arabic coffee
+> Kopi sangai ringan dengan buah pelaga, dihidangkan bersama kurma. || Lightly roasted coffee with cardamom, offered with dates.
+- 4 cawan air || 4 cups water
+- 3 sudu besar serbuk kopi sangai ringan || 3 tbsp lightly roasted ground coffee
+- 2 sudu besar buah pelaga, ditumbuk kasar || 2 tbsp cardamom pods, coarsely crushed
+- 3 kuntum bunga cengkih || 3 cloves
+- 1 secubit safron || 1 pinch saffron
+- 12 biji kurma || 12 dates
++ Didihkan air dalam periuk kecil. || Bring the water to a boil in a small pot.
++ Masukkan serbuk kopi dan reneh dengan api perlahan 10 minit. || Add the coffee and simmer over low heat for 10 minutes.
++ Masukkan buah pelaga dan bunga cengkih. Reneh 5 minit lagi. || Add the cardamom and cloves. Simmer for 5 more minutes.
++ Tutup api, masukkan safron dan biarkan 5 minit hingga serbuk mendap. || Turn off the heat, add the saffron and leave for 5 minutes until the grounds settle.
++ Tapis ke dalam teko dan hidangkan dalam cawan kecil bersama kurma. || Strain into a pot and serve in small cups with the dates.
 
 @ saleeg | Saleeg | Saleeg (Milky Rice with Chicken) | saudi | rice | Taif | Taif | 5 | 10 | 75 | easy | milk | Saleeg
 > Nasi putih lembut dimasak dalam susu dan air rebusan ayam. || Soft white rice cooked in milk and chicken stock.

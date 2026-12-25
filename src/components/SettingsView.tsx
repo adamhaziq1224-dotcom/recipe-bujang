@@ -124,7 +124,7 @@ export function SettingsView({ start }: { start?: 'credits' }) {
       )}
       {open === 'credits' && (
         <Dialog title={t.aboutHeading} closeLabel={t.close} onClose={close}>
-          <div className="space-y-3"><Text>{t.aboutText}</Text><p className="text-sm text-muted">{t.fontCredit}</p></div>
+          <div className="space-y-3"><Text>{t.halalNote}</Text><Text>{t.aboutText}</Text><p className="text-sm text-muted">{t.fontCredit}</p></div>
           <ul className="mt-4 divide-y divide-line">
             {photos.map((r) => (
               <li key={r.id}><a href={r.image!.page} target="_blank" rel="noopener noreferrer" className="block py-3"><span className="block text-[15px] font-medium">{r.name[lang]}</span><span className="block text-[13px] text-muted underline break-words">{fill(t.photoBy, { author: r.image!.author, licence: r.image!.licence })}</span></a></li>

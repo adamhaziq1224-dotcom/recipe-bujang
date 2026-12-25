@@ -1399,13 +1399,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Rice_and_Peas.jpg"
  },
- "jp-agedashi-tofu": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Agedashi_tofu%2C_fried_tofu_with_broth.jpg/500px-Agedashi_tofu%2C_fried_tofu_with_broth.jpg",
-  "author": "HungryHuy",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Agedashi_tofu,_fried_tofu_with_broth.jpg"
- },
  "jp-chicken-teriyaki": {
   "src": "/photos/jp-chicken-teriyaki.webp",
   "author": "Zheng Zhou",
@@ -1496,13 +1489,6 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_Naporitan_001.jpg"
- },
- "jp-nikujaga": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Nikujaga_by_donaldglen.jpg/500px-Nikujaga_by_donaldglen.jpg",
-  "author": "donaldglen",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nikujaga_by_donaldglen.jpg"
  },
  "jp-okonomiyaki": {
   "src": "/photos/jp-okonomiyaki.webp",
@@ -1763,12 +1749,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Patbingsu.jpg"
  },
+ "kr-quail-egg-jangjorim": {
+  "src": "/photos/kr-quail-egg-jangjorim.webp",
+  "author": "stu_spivack",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%EB%8B%AC%EA%B1%80_%EC%9E%A5%EC%A1%B0%EB%A6%BC.jpg"
+ },
  "kr-samgyetang": {
   "src": "/photos/kr-samgyetang.webp",
   "author": "wizdata",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Samgye-tang_2.jpg"
+ },
+ "kr-strawberry-milk": {
+  "src": "/photos/kr-strawberry-milk.webp",
+  "author": "Renee Comet (Photographer)",
+  "licence": "Public domain",
+  "licenceUrl": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake.jpg"
  },
  "kr-sundubu-jjigae": {
   "src": "/photos/kr-sundubu-jjigae.webp",
@@ -1973,13 +1973,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chicken_Varuval.jpg"
  },
- "my-bak-kut-teh": {
-  "src": "/photos/my-bak-kut-teh.webp",
-  "author": "(WT-en) Jpatokal at English Wikivoyage",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Klang_BakKutTeh.JPG"
- },
  "my-brown-sugar-boba": {
   "src": "/photos/my-brown-sugar-boba.webp",
   "author": "Suiren2022",
@@ -2176,6 +2169,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ayam_Salai_Masak_Lemak_Cili_Api.jpg"
  },
+ "my-matcha-coconut": {
+  "src": "/photos/my-matcha-coconut.webp",
+  "author": "Anna Korcheva",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coconut_Milk_Matcha_Latte.jpg"
+ },
  "my-mee-goreng-mamak": {
   "src": "/photos/my-mee-goreng-mamak.webp",
   "author": "Wiki Farazi",
@@ -2337,6 +2337,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Roti_John_-_served.jpg"
  },
+ "my-roti-john-cheese": {
+  "src": "/photos/my-roti-john-cheese.webp",
+  "author": "AyyanD",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Street_stall_roti_john.jpg"
+ },
  "my-sambal-udang": {
   "src": "/photos/my-sambal-udang.webp",
   "author": "Midori",
@@ -2350,6 +2357,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:CHICKEN_SATAY.jpg"
+ },
+ "my-semur-serani": {
+  "src": "/photos/my-semur-serani.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Semur_Daging_Kentang.JPG"
  },
  "my-sup-daging": {
   "src": "/photos/my-sup-daging.webp",
@@ -2715,6 +2729,13 @@
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Kabsa.jpg"
  },
+ "sa-gahwa": {
+  "src": "/photos/sa-gahwa.webp",
+  "author": "Slywire",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arabic_coffee_with_dates.jpg"
+ },
  "sa-maamoul": {
   "src": "/photos/sa-maamoul.webp",
   "author": "روتانا",
@@ -2742,6 +2763,13 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Clapshot_and_oatcakes.jpg"
+ },
+ "sct-cranachan": {
+  "src": "/photos/sct-cranachan.webp",
+  "author": "Smabs Sputzer (1956-2017)",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/10413717@N08/24544145326"
  },
  "sct-cullen-skink": {
   "src": "/photos/sct-cullen-skink.webp",
@@ -2784,6 +2812,13 @@
   "licence": "CC BY 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Kanelbullar.JPG"
+ },
+ "se-kladdkaka": {
+  "src": "/photos/se-kladdkaka.webp",
+  "author": "Andreas Ivarsson",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kladdkaka-med-vispgradde.jpg"
  },
  "se-kottbullar": {
   "src": "/photos/se-kottbullar.webp",

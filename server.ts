@@ -18,6 +18,9 @@ function getGeminiClient(): GoogleGenAI {
   });
 }
 
+/** Words that must not be in an AI recipe. Things such as "wine vinegar", "ginger beer" and "beef bacon" are refused too, to be on the safe side. */
+const NOT_HALAL = /\b(pork|bacon|ham|lard|pancetta|prosciutto|chorizo|pepperoni|salami|wine|beer|rum|brandy|mirin|sake(?! of)|whisk(?:e)?y|vodka|liqueur|sherry|shaoxing|khinzir|babi|wain|bir|tuak)\b/i;
+
 async function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -219,6 +222,45 @@ function addDatasetRoutes(app: express.Express) {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Links to one recipe, /r/<id>. The page is the normal app. Only the name, text and photo
+// that WhatsApp and other apps show in a preview are filled in here.
+// ---------------------------------------------------------------------------
+interface SharedRecipe {
+  name: Record<'ms' | 'en', string>;
+  about: Record<'ms' | 'en', string>;
+  image: { src: string } | null;
+}
+let sharedRecipes: Map<string, SharedRecipe> | null = null;
+
+function sharedPage(req: express.Request, distPath: string): string | null {
+  try {
+    if (!sharedRecipes) {
+      const dir = path.join(distPath, 'data', 'recipes');
+      const files = fs.readdirSync(dir).filter((f) => /^[A-Z]+\.json$/.test(f));
+      sharedRecipes = new Map(files.flatMap((f) => (JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as (SharedRecipe & { id: string })[])
+        .map(({ id, name, about, image }) => [id, { name, about, image }] as const)));
+    }
+    const recipe = sharedRecipes.get(req.params.id);
+    if (!recipe) return null;
+    const lang = req.query.l === 'en' ? 'en' : 'ms';
+    const safe = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    // Render gives its public address. The address in the request can be faked, so it is only used on a PC.
+    const site = process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`;
+    const tags = [
+      ['og:type', 'article'], ['og:site_name', 'RASA'], ['og:title', `${recipe.name[lang]} | RASA`], ['og:description', recipe.about[lang]],
+      ['og:url', `${site}/r/${req.params.id}${lang === 'en' ? '?l=en' : ''}`],
+      ...(recipe.image?.src.startsWith('/') ? [['og:image', site + recipe.image.src], ['og:image:width', '640'], ['og:image:height', '480']] : []),
+    ].map(([k, v]) => `<meta property="${k}" content="${safe(v)}" />`).join('\n    ');
+    return fs.readFileSync(path.join(distPath, 'index.html'), 'utf8')
+      .replace(/\s*<meta (property="og:|name="description")[^>]*>/g, '')
+      .replace('</head>', () => `  ${tags}\n  </head>`);
+  } catch (error) {
+    console.error('Shared recipe:', error);
+    return null;
+  }
+}
+
 async function startServer() {
   const app = express();
   app.use('/api', (req, res, next) => {
@@ -272,9 +314,11 @@ async function startServer() {
         activeLang === 'en'
           ? `You are a friendly culinary assistant helping home cooks prepare practical, delicious dishes from their available ingredients.
 STRICT LANGUAGE RULE: You must use 100% standard English culinary language. DO NOT mix English and Malay. DO NOT use Malay or Indonesian words (e.g., use "fried rice" not "nasi goreng", use "beef" not "daging", use "stir-fry" not "tumis"). All recipe titles, cooking times, difficulty levels ("Easy", "Medium", "Hard"), ingredients, and step-by-step instructions MUST be 100% in English.
+STRICT HALAL RULE: Every recipe MUST be halal. NEVER use pork, ham, bacon, lard, wine, beer, mirin, sake, rum, any other alcohol, blood, frog, or non-halal gelatin, not even as an option. If the user lists one of these, leave it out and use a halal replacement such as chicken, beef or apple juice.
 Always append "authentic food photography, highly detailed dish, clean background" to image_search_query so only food images are matched.`
           : `Anda ialah pembantu masakan mesra yang membantu pengguna memasak hidangan harian yang sedap menggunakan bahan sedia ada di rumah.
 STRICT LANGUAGE RULE: Anda MESTI menggunakan 100% Bahasa Melayu Baku Malaysia yang tulen dan tepat. JANGAN campur Bahasa Inggeris dan Bahasa Melayu (Bahasa Rojak). JANGAN guna istilah Indonesia (contoh: guna 'kuey teow goreng' bukan 'kuey teow fry', guna 'daging' bukan 'beef', guna 'resepi' bukan 'resep', guna 'bawang holland' bukan 'bawang bombay', guna 'cili' bukan 'cabe', guna 'hidangkan' bukan 'sajikan', guna 'telur mata' bukan 'telur ceplok'). Semua tajuk resepi, masa memasak, tahap kesukaran ("Mudah", "Sederhana", "Sukar"), bahan, dan langkah penyediaan MESTI 100% dalam Bahasa Melayu Baku Malaysia.
+PERATURAN HALAL: Setiap resepi MESTI halal. JANGAN sekali-kali guna khinzir, ham, bacon, lemak khinzir, wain, bir, mirin, sake, rum, sebarang alkohol lain, darah, katak, atau gelatin tidak halal, walaupun sebagai pilihan. Jika pengguna menyenaraikan bahan ini, tinggalkan dan gantikan dengan bahan halal seperti ayam, daging lembu atau jus epal.
 Always append "authentic food photography, highly detailed dish, clean background" to image_search_query in English so only food images are matched.`;
 
       const userPrompt =
@@ -352,6 +396,18 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
       }
 
       const parsed = JSON.parse(rawText);
+      // The rule above is only a request to the AI, so its answer is checked as well.
+      const written = [parsed.title, ...(parsed.ingredients ?? []), ...(parsed.steps ?? [])].join('\n');
+      if (NOT_HALAL.test(written)) {
+        console.warn('AI recipe refused, not halal:', written.match(NOT_HALAL)?.[0]);
+        res.status(422).json({
+          error:
+            activeLang === 'en'
+              ? 'The AI used an ingredient that is not halal, so the recipe is not shown. Please try again or change the ingredients.'
+              : 'AI menggunakan bahan yang tidak halal, jadi resipi itu tidak dipaparkan. Sila cuba lagi atau tukar bahan.',
+        });
+        return;
+      }
       res.json(parsed);
     } catch (err: any) {
       console.error('Recipe generation error:', err);
@@ -413,6 +469,11 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distPath));
+    app.get('/r/:id', (req, res) => {
+      const page = sharedPage(req, distPath);
+      if (page) res.type('html').send(page);
+      else res.sendFile(path.join(distPath, 'index.html'));
+    });
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });

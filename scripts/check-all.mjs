@@ -33,7 +33,7 @@ const images = fs.existsSync(path.join(ROOT, 'recipes/images.json')) ? read('rec
 const used = new Map();
 for (const [id, image] of Object.entries(images)) {
   if (!all.some((r) => r.id === id)) errors.push(`photo for unknown recipe ${id}`);
-  if (!image.author || !image.licence || !/^https:\/\/commons\.wikimedia\.org\//.test(image.page)) errors.push(`${id}: photo credit is incomplete`);
+  if (!image.author || !image.licence || !/^https:\/\/(commons\.wikimedia\.org|www\.flickr\.com)\//.test(image.page)) errors.push(`${id}: photo credit is incomplete`);
   if (used.has(image.page)) errors.push(`${id} and ${used.get(image.page)} use the same photo`);
   used.set(image.page, id);
   if (image.src.startsWith('/') && !fs.existsSync(path.join(ROOT, 'public', image.src))) errors.push(`${id}: ${image.src} is missing`);

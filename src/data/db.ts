@@ -126,6 +126,11 @@ export async function seedBuiltInRecipes(): Promise<void> {
   const tx = db.transaction(['recipes', 'datasetVersions'], 'readwrite');
   const recipes = tx.objectStore('recipes');
   const oldIds = recipes.index('origin_set').getAllKeys('built-in');
+  // Earlier versions had a few recipes with pork or alcohol, some of them downloaded.
+  const everything = recipes.getAll();
+  everything.onsuccess = () => {
+    for (const r of everything.result) if (!freshIds.has(r.id) && r.contains?.some((c: string) => c === 'pork' || c === 'alcohol')) recipes.delete(r.id);
+  };
   oldIds.onsuccess = () => {
     for (const id of oldIds.result) if (!freshIds.has(String(id))) recipes.delete(id);
     for (const r of fresh) recipes.put({ ...r, origin_set: 'built-in' } satisfies StoredRecipe);

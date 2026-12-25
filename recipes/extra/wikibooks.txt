@@ -127,23 +127,6 @@
 
 = JP
 
-@ agedashi-tofu | Tauhu Agedashi | Agedashi Tofu | japanese | snack | Seluruh Jepun | Nationwide | 2 | 20 | 10 | easy | fish,gluten,soy,alcohol | wikibooks:Agedashi Tofu
-> Tauhu goreng lembut dalam kuah dashi panas. || Soft fried tofu in hot dashi broth.
-- 170 g tauhu lembut || 170 g soft tofu
-- 4 sudu besar tepung kentang || 4 tbsp potato starch
-- 2 cawan minyak untuk menggoreng || 2 cups oil for frying
-- 1/2 cawan dashi || 1/2 cup dashi
-- 2 sudu besar kicap cair || 2 tbsp light soy sauce
-- 1 1/2 sudu besar mirin || 1 1/2 tbsp mirin
-- 1 batang daun bawang, dihiris || 1 spring onion, sliced
-- 1 sudu besar halia parut || 1 tbsp grated ginger
-- 1 sudu besar lobak putih parut || 1 tbsp grated white radish
-+ Potong tauhu setebal 2.5 cm dan toskan di atas kertas dapur 10 hingga 15 minit. || Cut the tofu 2.5 cm thick and drain on kitchen paper for 10 to 15 minutes.
-+ Didihkan dashi, kicap dan mirin, dan tutup api. || Bring the dashi, soy sauce and mirin to a boil, and turn off the heat.
-+ Salut tauhu dengan tepung kentang dan tepuk lebihannya. || Coat the tofu in the potato starch and pat off the extra.
-+ Goreng beberapa keping sahaja pada suhu 180°C hingga keemasan, balikkan sekali. || Fry a few pieces at a time at 180°C until golden, turning once.
-+ Toskan, tuang sos, dan hias dengan daun bawang, halia serta lobak putih. || Drain, pour over the sauce, and top with the spring onion, ginger and radish.
-
 @ daigakuimo | Daigakuimo | Daigakuimo (Candied Sweet Potato) | japanese | dessert | Tokyo | Tokyo | 4 | 10 | 20 | easy | gluten,soy,sesame | wikibooks:Daigakuimo (Japanese Candied Sweet Potato)
 > Ubi keledek goreng bersalut gula dan bijan. || Fried sweet potato in a sticky glaze with sesame.
 - 500 g ubi keledek Jepun || 500 g Japanese sweet potatoes
@@ -157,23 +140,6 @@
 + Panaskan air, gula dan kicap dengan api perlahan hingga melekit. || Heat the water, sugar and soy sauce over low heat until sticky.
 + Tutup api dan gaul ubi dengan pantas. || Turn off the heat and quickly toss in the sweet potatoes.
 + Tabur bijan. || Sprinkle with the sesame seeds.
-
-@ nikujaga | Nikujaga | Nikujaga (Beef and Potato Stew) | japanese | meat | Seluruh Jepun | Nationwide | 3 | 15 | 30 | easy | gluten,soy,alcohol | wikibooks:Meat and Potatoes in Broth (Niku Jaga)
-> Rebusan daging dan kentang yang biasa dimasak di rumah. || A home-style stew of beef and potatoes.
-- 200 g daging lembu, dihiris || 200 g beef, sliced
-- 4 biji kentang kecil || 4 small potatoes
-- 1 biji bawang besar, dihiris || 1 onion, sliced
-- 1 1/2 cawan air || 1 1/2 cups water
-- 2 sudu besar mirin || 2 tbsp mirin
-- 3 sudu besar kicap || 3 tbsp soy sauce
-- 2 sudu besar gula || 2 tbsp sugar
-- 1 hiris halia || 1 slice ginger
-- 100 g mi shirataki || 100 g shirataki noodles
-+ Potong kentang dan rendam dalam air sejuk. || Cut up the potatoes and soak in cold water.
-+ Rebus mirin, kicap, gula, halia dan daging 2 hingga 3 minit. || Boil the mirin, soy sauce, sugar, ginger and beef for 2 to 3 minutes.
-+ Angkat daging. Masukkan kentang, bawang dan air, dan didihkan. || Remove the beef. Add the potatoes, onion and water, and bring to a boil.
-+ Reneh tanpa penutup hingga kuah tinggal sepertiga. || Simmer uncovered until the broth reduces to a third.
-+ Masukkan daging dan shirataki, dan reneh 5 minit. || Return the beef, add the shirataki, and simmer for 5 minutes.
 
 @ naporitan | Spageti Naporitan | Naporitan Spaghetti | japanese | noodles | Yokohama | Yokohama | 2 | 10 | 15 | easy | milk,gluten | wikibooks:Spaghetti with Meat Sauce (Naporitan)
 > Spageti gaya Jepun dengan sos tomato dan sosej. || Japanese-style spaghetti with ketchup and sausage.
@@ -442,7 +408,7 @@
 - 115 g mentega lembut || 115 g soft butter
 - 1 1/4 cawan gula || 1 1/4 cups sugar
 - 3 biji telur || 3 eggs
-- 1 sudu teh esen vanila || 1 tsp vanilla extract
+- 1 sudu teh esen vanila halal || 1 tsp halal vanilla essence
 - 2 cawan tepung gandum || 2 cups wheat flour
 - 2 sudu teh serbuk penaik || 2 tsp baking powder
 - 1/2 sudu teh garam || 1/2 tsp salt
@@ -487,9 +453,9 @@
 
 = KR
 
-@ quail-egg-jangjorim | Jangjorim Telur Puyuh | Quail Egg Jangjorim | korean | snack | Seluruh Korea | Nationwide | 6 | 15 | 35 | easy | egg,gluten,soy | wikibooks:Quail Egg and Chili Jangjorim
-> Telur puyuh direneh dalam kicap manis, lauk sampingan Korea. || Quail eggs simmered in sweet soy sauce, a Korean side dish.
-- 30 biji telur puyuh || 30 quail eggs
+@ quail-egg-jangjorim | Jangjorim Telur | Egg Jangjorim (Korean Soy Eggs) | korean | snack | Seluruh Korea | Nationwide | 6 | 15 | 35 | easy | egg,gluten,soy | wikibooks:Quail Egg and Chili Jangjorim
+> Telur direneh dalam kicap manis, lauk sampingan Korea. || Eggs simmered in sweet soy sauce, a Korean side dish.
+- 8 biji telur, atau 30 biji telur puyuh || 8 eggs, or 30 quail eggs
 - 3 cawan air || 3 cups water
 - 1 cawan kicap || 1 cup soy sauce
 - 1/2 cawan gula || 1/2 cup sugar

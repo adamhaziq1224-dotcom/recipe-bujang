@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ChevronDown, Eye, LucideIcon, MapPin, Play, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Eye, LucideIcon, MapPin, Play, Share2, X } from 'lucide-react';
 import { useApp } from '../appContext';
 import { getCountry } from '../data/countries';
 import type { StoredRecipe } from '../data/types';
@@ -29,7 +29,7 @@ export function MenuList({ items }: { items: MenuItem[] }) {
 }
 
 export function RecipeMenu({ recipe, onClose, onPreview }: { recipe: StoredRecipe; onClose: () => void; onPreview: () => void }) {
-  const { t, lang, savedIds, saveRecipe, unsave, push } = useApp();
+  const { t, lang, savedIds, saveRecipe, unsave, shareRecipe, push } = useApp();
   const saved = savedIds.has(recipe.id);
   const country = getCountry(recipe.country);
   const then = (work: () => void) => () => { onClose(); work(); };
@@ -38,6 +38,7 @@ export function RecipeMenu({ recipe, onClose, onPreview }: { recipe: StoredRecip
       <MenuList items={[
         { Icon: Eye, label: t.quickPreview, run: onPreview },
         { Icon: () => <span className="text-brand"><BookmarkFace on={saved} /></span>, label: saved ? t.removeFromSaved : t.saveToListBtn, run: then(() => { haptic('success'); void (saved ? unsave(recipe.id) : saveRecipe(recipe)); }) },
+        { Icon: Share2, label: t.share, run: then(() => shareRecipe(recipe.id)) },
         { Icon: Play, label: t.startCooking, run: then(() => push({ kind: 'cook', id: recipe.id, servings: recipe.servings })) },
         ...(country ? [{ Icon: MapPin, label: fill(t.moreFrom, { country: country.name[lang] }), run: then(() => push({ kind: 'cuisine', country: country.id })) }] : []),
       ]} />

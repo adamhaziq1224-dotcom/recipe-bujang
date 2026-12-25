@@ -139,7 +139,8 @@ const ms = {
   downloadsCleared: 'Resipi dimuat turun telah dibuang.',
   imagesCleared: 'Gambar yang disimpan telah dikosongkan.',
   aboutHeading: 'Sumber resipi dan kredit gambar',
-  aboutText: 'Resipi asas ditulis untuk aplikasi ini dengan bantuan AI dan belum diuji di dapur. Gambar datang dari Wikimedia Commons, dan nama jurugambar serta lesen dipaparkan pada setiap resipi.',
+  halalNote: 'Semua resipi RASA ditulis tanpa khinzir dan alkohol. Pilih daging, sosej, sos, keju dan gelatin yang mempunyai pengesahan halal.',
+  aboutText: 'Resipi asas ditulis untuk aplikasi ini dengan bantuan AI dan belum diuji di dapur. Gambar datang dari Wikimedia Commons dan Openverse, dan nama jurugambar serta lesen dipaparkan pada setiap resipi.',
 
   // Unexpected errors
   crashTitle: 'Sesuatu tidak kena',
@@ -418,6 +419,12 @@ const ms = {
   nothingFound: 'Tiada hidangan atau negara dijumpai',
   nothingFoundSub: 'Cuba perkataan lain, contohnya nasi atau Jepun.',
 
+  // Share
+  share: 'Kongsi resipi',
+  shareTitle: 'Kongsi {title}',
+  shareText: 'Cuba resipi {title} di RASA:',
+  linkCopied: 'Disalin. Tampalkannya di mana-mana untuk berkongsi.',
+
   // Viral Food
   viralFood: 'Makanan Viral',
   showOthers: 'Tunjuk yang lain',
@@ -442,7 +449,7 @@ const ms = {
 
   allergen: {
     egg: 'telur', fish: 'ikan', shellfish: 'udang atau kerang', peanut: 'kacang tanah', nuts: 'kekacang',
-    milk: 'susu', gluten: 'gluten', soy: 'soya', sesame: 'bijan', pork: 'khinzir', alcohol: 'alkohol',
+    milk: 'susu', gluten: 'gluten', soy: 'soya', sesame: 'bijan',
   } satisfies Record<Allergen, string>,
 
   region: {
@@ -585,7 +592,8 @@ const en: Translation = {
   downloadsCleared: 'Downloaded recipes removed.',
   imagesCleared: 'Cached images cleared.',
   aboutHeading: 'Recipe sources and image credits',
-  aboutText: 'The built-in recipes were written for this app with AI assistance and have not been kitchen-tested. Photos come from Wikimedia Commons, and the photographer and licence are shown on each recipe.',
+  halalNote: 'Every RASA recipe is written without pork and alcohol. Choose meat, sausages, sauces, cheese and gelatin that are certified halal.',
+  aboutText: 'The built-in recipes were written for this app with AI assistance and have not been kitchen-tested. Photos come from Wikimedia Commons and Openverse, and the photographer and licence are shown on each recipe.',
 
   crashTitle: 'Something went wrong',
   crashText: 'The app ran into a problem. Your saved recipes are safe.',
@@ -862,6 +870,11 @@ const en: Translation = {
   nothingFound: 'No dish or country found',
   nothingFoundSub: 'Try another word, for example rice or Japan.',
 
+  share: 'Share recipe',
+  shareTitle: 'Share {title}',
+  shareText: 'Try this {title} recipe on RASA:',
+  linkCopied: 'Copied. Paste it anywhere to share.',
+
   viralFood: 'Viral Food',
   showOthers: 'Show others',
   viralSub: 'Dishes from around the world that are popular in Malaysia.',
@@ -885,7 +898,7 @@ const en: Translation = {
 
   allergen: {
     egg: 'egg', fish: 'fish', shellfish: 'shellfish', peanut: 'peanut', nuts: 'tree nuts',
-    milk: 'milk', gluten: 'gluten', soy: 'soy', sesame: 'sesame', pork: 'pork', alcohol: 'alcohol',
+    milk: 'milk', gluten: 'gluten', soy: 'soy', sesame: 'sesame',
   },
 
   region: {

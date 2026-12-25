@@ -62,23 +62,6 @@
 + Tuang air rebusan dan masukkan kubis. Tutup dan masak 5 minit. || Pour in the stock and add the cabbage. Cover and cook for 5 minutes.
 + Buka penutup dan besarkan api hingga kuah berkurang. Masukkan bancuhan tepung jagung dan gaul hingga berkilat. || Uncover and turn up the heat until the liquid reduces. Add the cornstarch mixture and toss until glossy.
 
-@ bak-kut-teh | Bak Kut Teh | Bak Kut Teh (Pork Rib Herbal Soup) | malaysian-chinese | soup | Klang, Selangor | Klang, Selangor | 4 | 15 | 90 | easy | gluten,soy,pork | Bak kut teh
-> Sup rusuk khinzir berherba dari Klang. Hidangan ini mengandungi khinzir. || A herbal pork rib soup from Klang. This dish contains pork.
-- 1 kg rusuk khinzir || 1 kg pork ribs
-- 1 bungkus rempah bak kut teh || 1 packet bak kut teh herbs
-- 2 biji bawang putih, tidak dikupas || 2 whole garlic bulbs, unpeeled
-- 2 liter air || 2 litres water
-- 2 sudu besar kicap cair || 2 tbsp light soy sauce
-- 1 sudu besar kicap pekat || 1 tbsp dark soy sauce
-- 10 biji tauhu pok || 10 tofu puffs
-- 150 g cendawan butang || 150 g button mushrooms
-- 1 sudu teh garam || 1 tsp salt
-+ Celur rusuk dalam air mendidih 5 minit, kemudian bilas. || Blanch the ribs in boiling water for 5 minutes, then rinse.
-+ Didihkan 2 liter air bersama rempah dan bawang putih selama 15 minit. || Boil the 2 litres of water with the herbs and garlic for 15 minutes.
-+ Masukkan rusuk dan kicap. Reneh dengan api perlahan 1 jam hingga empuk. || Add the ribs and soy sauces. Simmer over low heat for 1 hour until tender.
-+ Masukkan tauhu pok dan cendawan. Masak 10 minit. || Add the tofu puffs and mushrooms. Cook for 10 minutes.
-+ Perasakan dengan garam dan hidangkan bersama nasi putih. || Season with the salt and serve with steamed rice.
-
 @ wantan-mee | Wantan Mee Kering | Dry Wonton Noodles | malaysian-chinese | noodles | Kuala Lumpur dan Pulau Pinang | Kuala Lumpur and Penang | 2 | 30 | 15 | medium | egg,shellfish,gluten,soy,sesame | Wonton noodles
 > Mi telur halus digaul dengan sos kicap dan dihidangkan bersama wantan ayam dan udang. || Thin egg noodles tossed in soy sauce and served with chicken and prawn wontons.
 - 200 g mi telur halus || 200 g thin egg noodles

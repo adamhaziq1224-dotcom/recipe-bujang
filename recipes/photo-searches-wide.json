@@ -221,15 +221,18 @@
   "murtabak Saudi"
  ],
  "sa-jareesh": [
-  "jareesh Saudi dish",
-  "jarish food"
+  "جريش",
+  "jareesh Saudi",
+  "jarish dish"
  ],
  "se-kottbullar": [
   "köttbullar",
   "Swedish meatballs"
  ],
  "se-artsoppa": [
-  "ärtsoppa"
+  "ärtsoppa",
+  "pea soup yellow Sweden",
+  "hernekeitto"
  ],
  "sg-sambal-stingray": [
   "sambal stingray",
@@ -288,15 +291,15 @@
   "mieliepap"
  ],
  "sct-cranachan": [
-  "cranachan dessert",
-  "cranachan raspberries oats"
+  "cranachan"
  ],
  "my-kek-batik": [
   "kek batik"
  ],
  "my-abuk-abuk": [
-  "abuk-abuk kuih",
-  "kuih abuk"
+  "kuih abuk-abuk",
+  "abuk abuk sagu",
+  "kue sagu daun pisang"
  ],
  "my-kuih-makmur": [
   "kuih makmur"
@@ -442,31 +445,32 @@
   "nasi ayam goreng kunyit"
  ],
  "my-creamy-tom-yum-pasta": [
-  "tomyam spaghetti",
-  "spaghetti tom yam",
-  "prawn cream pasta tom yum"
+  "spaghetti tom yum goong",
+  "seafood spaghetti cream prawns",
+  "shrimp pasta cream sauce"
  ],
  "mx-birria-tacos": [
   "birria tacos",
   "quesabirria"
  ],
  "my-sosej-keju": [
-  "cheese sausage street food",
-  "sausage cheese sauce Malaysia",
-  "sosej"
+  "grilled sausage skewer",
+  "sausage on stick street food",
+  "sosis bakar",
+  "cheese sausage grilled"
  ],
  "my-popia-carbonara": [
   "popia carbonara",
   "cheese spring rolls fried"
  ],
  "my-roti-john-cheese": [
-  "roti john cheese",
-  "roti john"
+  "roti john keju",
+  "roti john Ramadan"
  ],
  "cn-crispy-enoki": [
-  "fried enoki mushrooms",
-  "crispy enoki",
-  "enoki tempura"
+  "deep fried mushrooms enoki",
+  "jamur enoki goreng",
+  "炸金針菇"
  ],
  "kr-cream-cheese-garlic-bread": [
   "Korean cream cheese garlic bread",
@@ -508,12 +512,13 @@
   "houjicha latte"
  ],
  "my-matcha-coconut": [
-  "matcha cloud coconut",
-  "matcha coconut"
+  "matcha coconut milk drink",
+  "coconut matcha"
  ],
  "my-buttercream-latte": [
-  "einspanner coffee",
-  "iced coffee cream foam"
+  "einspänner coffee glass",
+  "iced coffee whipped cream",
+  "cream coffee iced Korea"
  ],
  "es-spanish-latte": [
   "Spanish latte",
@@ -538,8 +543,35 @@
   "mango shake glass"
  ],
  "kr-strawberry-milk": [
-  "딸기우유",
-  "fresh strawberry milk",
-  "strawberry milk drink"
+  "strawberry milkshake glass",
+  "ichigo milk",
+  "strawberry drink milk fresh"
+ ],
+ "kr-quail-egg-jangjorim": [
+  "장조림",
+  "jangjorim eggs",
+  "quail eggs braised soy"
+ ],
+ "my-semur-serani": [
+  "semur daging",
+  "semur sapi kentang",
+  "beef stew potatoes carrots Indonesia"
+ ],
+ "my-arisa": [
+  "haleem",
+  "harees dish",
+  "hareesa"
+ ],
+ "th-pumpkin-egg": [
+  "ฟักทองผัดไข่",
+  "pumpkin with egg Thai",
+  "phat fak thong"
+ ],
+ "sa-gahwa": [
+  "Saudi coffee gahwa dates",
+  "Arabic coffee dates dallah"
+ ],
+ "se-kladdkaka": [
+  "kladdkaka"
  ]
 }

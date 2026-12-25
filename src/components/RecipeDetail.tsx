@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChartNoAxesColumnIncreasing, Clock, Info, LucideIcon, Play, ShieldCheck, Sparkles, Star, UtensilsCrossed, Users } from 'lucide-react';
+import { ChartNoAxesColumnIncreasing, Clock, Info, LucideIcon, Play, Share2, ShieldCheck, Sparkles, Star, UtensilsCrossed, Users } from 'lucide-react';
 import { useApp } from '../appContext';
 import { getCountry } from '../data/countries';
 import { getPreference, setPreference } from '../data/db';
@@ -80,7 +80,7 @@ function Fact({ Icon, label, children }: { Icon: LucideIcon; label: string; chil
 
 /** One page for recipes in the app, saved AI recipes and an AI recipe that was just made. */
 export function RecipeDetail({ id }: { id: string }) {
-  const { t, lang, recipes, byId, savedIds, drafts, saveRecipe, saveText, unsave, pantry, push, pop } = useApp();
+  const { t, lang, recipes, byId, savedIds, drafts, saveRecipe, saveText, unsave, shareRecipe, pantry, push, pop } = useApp();
   const base = byId.get(id)?.servings ?? 0;
   const [servings, setServings] = useState(base);
   const [tab, setTab] = useState<'ingredients' | 'steps'>('ingredients');
@@ -128,11 +128,14 @@ export function RecipeDetail({ id }: { id: string }) {
 
   return (
     <Page title={title} narrow immersive
-      actions={(clear) => canSave && (
-        <button type="button" aria-pressed={isSaved} onClick={bookmark} aria-label={fill(isSaved ? t.unsaveRecipe : t.saveRecipe, { title })} className="w-12 h-12 flex items-center justify-center text-brand">
-          <span className={`w-10 h-10 rounded-full flex items-center justify-center ${clear ? 'glass shadow-soft' : ''}`}><BookmarkFace on={isSaved} className="w-[22px] h-[22px]" /></span>
+      actions={(clear) => <>
+        <button type="button" onClick={() => shareRecipe(id)} aria-label={fill(t.shareTitle, { title })} className="w-12 h-12 flex items-center justify-center text-brand">
+          <span className={`w-10 h-10 rounded-full flex items-center justify-center ${clear ? 'glass shadow-soft' : ''}`}><Share2 className="w-[21px] h-[21px]" aria-hidden /></span>
         </button>
-      )}
+        {canSave && <button type="button" aria-pressed={isSaved} onClick={bookmark} aria-label={fill(isSaved ? t.unsaveRecipe : t.saveRecipe, { title })} className="w-12 h-12 flex items-center justify-center text-brand">
+          <span className={`w-10 h-10 rounded-full flex items-center justify-center ${clear ? 'glass shadow-soft' : ''}`}><BookmarkFace on={isSaved} className="w-[22px] h-[22px]" /></span>
+        </button>}
+      </>}
       banner={
         <div className="max-w-3xl mx-auto">
           <div ref={hero} data-hero className="overflow-hidden">

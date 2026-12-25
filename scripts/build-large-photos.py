@@ -42,12 +42,12 @@ def thumb(url, size):
 
 
 images = json.loads((ROOT / "recipes/images.json").read_text("utf-8"))
-title = {rid: "File:" + urllib.parse.unquote(i["page"].split("/wiki/File:")[1]).replace("_", " ") for rid, i in images.items()}
+title = {rid: "File:" + urllib.parse.unquote(i["page"].split("/wiki/File:")[1]).replace("_", " ") for rid, i in images.items() if "/wiki/File:" in i["page"]}
 todo = [r for r in images if not (LARGE / f"{r}.webp").exists() or not (SMALL / f"{r}.webp").exists()]
 print(f"{len(todo)} photos to make", flush=True)
 
 address = {}
-wanted = [r for r in todo if not (CACHE / r).exists()]
+wanted = [r for r in todo if r in title and not (CACHE / r).exists()]  # Photos from Flickr are put in the folder by hand.
 for n in range(0, len(wanted), 40):
     part = wanted[n:n + 40]
     query = urllib.parse.urlencode({

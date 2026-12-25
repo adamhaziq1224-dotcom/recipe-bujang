@@ -4,8 +4,8 @@
     "sha256": "91394b6b18db810a55d8bd2faae6f22236417e4bc47649a71eefc0dae1724b47"
   },
   "JP/recipes_001.json": {
-    "version": 2,
-    "sha256": "ba308d1a26144f87442e3eb1020e632967bb44bc3b4c4169142aa0c997aefac2"
+    "version": 3,
+    "sha256": "4aeb619136d58dcd209729124faf350b0aaff1ba3ea29ad60b3dd11dd767fded"
   },
   "TH/recipes_001.json": {
     "version": 1,
@@ -16,24 +16,24 @@
     "sha256": "0ddc4fcc3ffbfd380ce6f44ab372acfbc0fcc6f0c4846f7803d47c724a507bb8"
   },
   "IT/recipes_001.json": {
-    "version": 2,
-    "sha256": "6761fa01912f678a6f22d8ba7428fd4bc893d7e152cf802a98a6da7586f0c7d9"
+    "version": 3,
+    "sha256": "3ce8f7fa2808daa86231606bcdd37dd61f7722e6b92bda554a501ed4d41042e1"
   },
   "CN/recipes_001.json": {
     "version": 1,
     "sha256": "5cb586c30de9f260ec8b892b8cc253d408eb1d75a764ef14af873396232fbf42"
   },
   "KR/recipes_001.json": {
-    "version": 2,
-    "sha256": "84b9da41cc5692a476a2d7be1f16827ccaabd46720fbfb7b9e034e63e4b92da1"
+    "version": 3,
+    "sha256": "ca98e726a339c43a5ecee080c66fe0ad04513ce37ef024a1e04e48d2fc7be9db"
   },
   "viral/desserts.json": {
-    "version": 1,
-    "sha256": "ae7ca3de992cffbe06f0857b72c7e7a6a7617142109186caa39c4a44a5c73ade"
+    "version": 2,
+    "sha256": "4d832e4f1d64bbf486ebca6257226cc93f6e7f69375ab5626e26197e0b19d989"
   },
   "viral/drinks.json": {
-    "version": 1,
-    "sha256": "e15413494723c680a575a73e0b6164c7ddea6dbd8685b51b8b9dd56a1a9df9f1"
+    "version": 2,
+    "sha256": "0dee3cbc2c212e1c33b2b103cb2de53ab263c4421b3ff296bfafdcc4a3df7718"
   },
   "viral/main_dishes.json": {
     "version": 1,

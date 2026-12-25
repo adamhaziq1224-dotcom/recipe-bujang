@@ -17,20 +17,19 @@
 
 = MY
 
-@ matcha-coconut | Matcha Kelapa | Coconut Matcha | malaysian-fusion | drink | Kafe moden Malaysia | Modern Malaysian cafés | 2 | 10 | 0 | easy | none | Matcha
+@ matcha-coconut | Matcha Kelapa | Coconut Milk Matcha Latte | malaysian-fusion | drink | Kafe moden Malaysia | Modern Malaysian cafés | 2 | 5 | 5 | easy | none | Matcha
 * viral: drink
-> Air kelapa sejuk di bawah lapisan matcha dan krim santan. || Chilled coconut water under a layer of matcha and coconut cream.
-- 400 ml air kelapa sejuk || 400 ml chilled coconut water
-- 2 sudu teh serbuk matcha || 2 tsp matcha powder
-- 60 ml air panas, 80°C || 60 ml hot water, 80°C
-- 100 ml krim kelapa sejuk || 100 ml chilled coconut cream
-- 1 sudu besar gula aising || 1 tbsp icing sugar
-- 2 cawan ais || 2 cups ice
-+ Isi dua gelas dengan ais dan air kelapa. || Fill two glasses with the ice and coconut water.
-+ Pukul krim kelapa dengan gula aising hingga pekat sedikit. || Whisk the coconut cream with the icing sugar until slightly thick.
-+ Ayak matcha, tuang air panas dan pukul hingga berbuih. || Sift the matcha, pour in the hot water and whisk until frothy.
-+ Kaup balik separuh matcha ke dalam krim kelapa dan sudukan di atas minuman. || Fold half the matcha into the coconut cream and spoon it over the drinks.
-+ Siram baki matcha di atas dan hidangkan segera. || Drizzle the remaining matcha on top and serve at once.
+> Matcha latte tanpa tenusu dengan santan yang lemak dan berbuih. || A dairy-free matcha latte with rich, frothy coconut milk.
+- 1 sudu besar serbuk matcha || 1 tbsp matcha powder
+- 100 ml air panas, 80°C || 100 ml hot water, 80°C
+- 200 ml santan || 200 ml coconut milk
+- 200 ml air kelapa || 200 ml coconut water
+- 1 1/2 sudu besar gula || 1 1/2 tbsp sugar
+- 1 secubit garam || 1 pinch salt
++ Ayak matcha, tuang air panas dan pukul dengan gerakan zigzag hingga berbuih. || Sift the matcha, pour in the hot water and whisk in a zigzag until frothy.
++ Hangatkan santan, air kelapa, gula dan garam dengan api perlahan hingga berwap. Jangan didihkan. || Warm the coconut milk, coconut water, sugar and salt over low heat until steaming. Do not let it boil.
++ Pukul santan 30 saat hingga berbuih. || Whisk the coconut milk for 30 seconds until frothy.
++ Bahagikan matcha ke dalam dua cawan dan tuang santan perlahan-lahan. Untuk versi sejuk, sejukkan santan dan tuang di atas ais. || Divide the matcha between two cups and slowly pour in the coconut milk. For a cold version, chill the coconut milk and pour it over ice.
 
 @ buttercream-latte | Latte Krim Mentega | Buttercream Latte | malaysian-fusion | drink | Kafe di Malaysia dan Indonesia | Cafés in Malaysia and Indonesia | 2 | 10 | 5 | easy | milk | Latte
 * viral: drink
