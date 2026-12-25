@@ -213,7 +213,11 @@ export async function loadMoreOfCountry(country: string, course: Course | 'all',
   const manifest: LibraryManifest | null = await (await request('/api/library/manifest')).json().catch(() => null);
   if (!manifest?.countries || manifest.format !== SUPPORTED_FORMAT) throw new DownloadError('invalid', 'library');
   const have = await haveVersions();
-  const next = (manifest.countries[country] ?? []).find((f) => (course === 'all' || f.course === course) && have(`lib/${country}/${f.file}`) < f.version);
-  if (next) return download(next, country, `/api/library/${country}/${next.file}`, (r) => isValidRecipe(r, country), report, `lib/${country}/${next.file}`);
+  const wanted = (manifest.countries[country] ?? []).filter((f) => (course === 'all' || f.course === course) && have(`lib/${country}/${f.file}`) < f.version);
+  // A file can hold only recipes that are already in the app. Then the same tap goes on to the next file.
+  for (const next of wanted) {
+    const added = await download(next, country, `/api/library/${country}/${next.file}`, (r) => isValidRecipe(r, country), report, `lib/${country}/${next.file}`);
+    if (added) return added;
+  }
   return course === 'all' ? loadMoreRecipes(country, report) : null;
 }

@@ -1,7 +1,7 @@
 {
   "manifestId": "1cWVu-IWvL2b6-u-QtB1As3T9vOeFW6x_",
   "viralManifestId": "1I5yp_Rgzsy0Q1gJl9314-VxAXuTvAIhr",
-  "libraryManifestId": "1Zawu3j_m7cfnh6CNj610MgiMXli-zxDW",
+  "libraryManifestId": "1CrRfl2VuEfkiAH9fGg8IfRG5zdbwIyot",
   "files": {
     "MY/recipes_001.json": {
       "id": "1pzzYCz9-f3y4eMEkQAdVd3dRG-yhERwm",
@@ -48,32 +48,60 @@
       "sha256": "e15413494723c680a575a73e0b6164c7ddea6dbd8685b51b8b9dd56a1a9df9f1"
     },
     "lib/MY/main_dishes.json": {
-      "id": "1XqFPVJYn0_4-H-BIlDFdHa8FTzAY8ESu",
-      "sha256": "decb8314eb705b9b101bdd0b7ab4d4bead7002fffd185fcf7ef5e755b452650d"
+      "id": "1TXe2RZsn6ef1gM7SAZIdEMEI9Lzau6tW",
+      "sha256": "0ab94b13ba0f57aa436db63ba0d333ed5c75f9eb2bbbe429aac551e0c9918315"
     },
     "lib/MY/side_dishes.json": {
-      "id": "1J9HjH7D9x7ufgB2fU6HlnbyfHXPU80fd",
-      "sha256": "39a11b51c8c81288747fc89c3383b415640b9d50b18033cd994aeccf4a58c244"
+      "id": "1HXjHwd6Byz12Da3kS2I_7GL9FwmGglUi",
+      "sha256": "cd5bdc328b7e3670b0df742128cb99649852ec090900ba91e26f8b98620d61cb"
     },
     "lib/MY/desserts.json": {
-      "id": "1PE5PzNpHu4c-K2ZF56Xs02aRZZRgKsCA",
-      "sha256": "667a7c92fbcc2d48efd8727936cbde60732d21bd511686bf4a894109bd0bc1f8"
+      "id": "1jE6p9crQesAI56bTC9XvYv_FlLGMppNY",
+      "sha256": "29217294e72cd557bca1d31589a1d3098553ac5469ac5e0e93ab8a68b2c6c01c"
     },
     "lib/MY/drinks.json": {
-      "id": "1d0r5QqdnsefNUpVKpiDUrWBXV5nCOQu0",
-      "sha256": "7866dd80030bd1b6431a17b9be84b315afef361bc7ed2bbc80ed916b391f2627"
+      "id": "1ZSRXKwTEwQbu0-1EgfxnlyCJc0TSLJDt",
+      "sha256": "c27c632958f5431734fee3477a4b4e6faac21a2d186adbaf386cf62ccf0c6c08"
     },
     "lib/MY/snacks.json": {
-      "id": "10NrOv1uqEssBeRcjee1FEi9PZMD9Ahc3",
-      "sha256": "bb2ce56e2ff5159fe04608a81237db63ac50efe6da065650df1a486c62ffbfd1"
+      "id": "1LQ9AhujkSbYY_6_DYKBWvUxDt_ndaXzy",
+      "sha256": "0655731f29f2f07a5b7fa0e5003e09f9461526f4ad890ef2645cb90850020023"
     },
     "lib/MY/soups.json": {
-      "id": "196RFHkvzl6fsodcYYakxxUHJL_8JaskE",
-      "sha256": "fa7b7075d1592866d7127a17ac78d09c7fd3104c13f10587f185eb80887ca5b2"
+      "id": "14CWO6QJbiBmoubXdyVBCMBVQaHQoeqs_",
+      "sha256": "3d2de784685071ecb59d1f50dd836442514f14d76829243ab5297bbf667c68d4"
     },
     "lib/MY/sauces.json": {
-      "id": "14qs-RyGWrr6TTasPJDCTVN-Vp8pP62uu",
-      "sha256": "11ff7668de50896ff7989a189e56fc3c08de77c82037d6c4e85f0f617ddf097a"
+      "id": "1oxOk1tekK8RVXbHdIrYHiUCWlxwFi6Ew",
+      "sha256": "0e566a65146f9670d6413607113da6c99b9ae654a9ecca10716710573ab5b29e"
+    },
+    "lib/ID/main_dishes.json": {
+      "id": "1DrLvwGyJWPtYoWpOBpE_j8EVzdI1szTE",
+      "sha256": "04b6fa425d83fb7e85002e874eb0c95c1c2abe2d90689f64283e63e6b139e692"
+    },
+    "lib/ID/side_dishes.json": {
+      "id": "1l1OKPZYI4kipVlQHFwjaUvOAG57DsT-F",
+      "sha256": "529b694fa9bcb86d3f47258ae634ffa68e47d1a935dd6cc16c2710698608a962"
+    },
+    "lib/ID/desserts.json": {
+      "id": "1IK-RQTylQ2OQ_CUIAosHx2wSrEUx9ysd",
+      "sha256": "0b542f6a1cb8937744fc4af8b0ad217e21181441106c91767ef11c0f3c8210f1"
+    },
+    "lib/ID/drinks.json": {
+      "id": "1lhzqiLBGDWlyumiEhJ_PSeJrj0LV9YSN",
+      "sha256": "51802ff46c1d37cdf5d76ae0698a4c8e0debb6f6aec6ed76ff0a4c47ca1697b7"
+    },
+    "lib/ID/snacks.json": {
+      "id": "1oMmxB4I__l8Sn5OVBFUEEcxbYV8Kwt7b",
+      "sha256": "1fe7a46b8a3447bebf2864eb35e963c2a294b696887d126f1c6896bb44ca99c9"
+    },
+    "lib/ID/soups.json": {
+      "id": "1aSzmW35VY-JO0BouFhAVsdV-YBrLG37g",
+      "sha256": "07c316db13ec5c1bfd4f9364da0d28f5ee4432d041f91f1a943ca8922d03b489"
+    },
+    "lib/ID/sauces.json": {
+      "id": "1xg3e_qVIN05RSdTzHa2YwJtOVEaFPLUg",
+      "sha256": "a87e88cd811ce19a914d3be4390c01edb152b1741e7dac20fd9e4575653505f1"
     }
   }
 }

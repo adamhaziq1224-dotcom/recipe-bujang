@@ -1,0 +1,186 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/ID/<name>.json.
+
+@ lumpia-semarang | Lumpia Semarang | Lumpia Semarang (Bamboo Shoot Spring Rolls) | indonesian | snack | Semarang, Jawa Tengah | Semarang, Central Java | 5 | 35 | 35 | medium | egg,shellfish,gluten,soy | Lumpia semarang
+> Popia rebung manis berisi ayam dan udang. || Spring rolls of sweet bamboo shoots, chicken and prawns.
+- 400 g rebung rebus, dihiris halus || 400 g boiled bamboo shoots, in fine strips
+- 200 g isi ayam, dicincang || 200 g chicken, minced
+- 100 g udang, dicincang || 100 g prawns, chopped
+- 2 biji telur || 2 eggs
+- 5 ulas bawang putih, dicincang || 5 garlic cloves, chopped
+- 3 sudu besar kicap manis || 3 tbsp sweet soy sauce
+- 1 sudu besar gula merah || 1 tbsp palm sugar
+- 1/2 sudu teh lada putih || 1/2 tsp white pepper
+- 15 helai kulit popia || 15 wheat spring roll wrappers
+- Minyak untuk menggoreng || Oil for frying
++ Tumis bawang putih dengan 2 sudu besar minyak, kemudian masak ayam dan udang hingga berubah warna. || Fry the garlic in 2 tbsp of oil, then cook the chicken and prawns until they change colour.
++ Pecahkan telur dan kacau hancur. || Crack in the eggs and scramble.
++ Masukkan rebung, kicap, gula merah dan lada. Masak 15 minit hingga kering, kemudian sejukkan. || Add the bamboo shoots, soy sauce, palm sugar and pepper. Cook for 15 minutes until dry, then cool.
++ Balut inti dengan kulit popia dan lekatkan hujungnya dengan air. || Wrap the filling in the wrappers and seal the ends with water.
++ Goreng dengan api sederhana hingga perang keemasan. || Fry on medium until golden brown.
+
+@ bakwan-sayur | Bakwan Sayur | Bakwan (Vegetable Fritters) | indonesian | snack | Seluruh Indonesia | Nationwide | 5 | 15 | 20 | easy | egg,gluten | Bakwan
+> Cucur sayur rangup yang dijual di gerai gorengan. || Crisp vegetable fritters from the fried snack stall.
+- 150 g tepung gandum || 150 g plain flour
+- 3 sudu besar tepung beras || 3 tbsp rice flour
+- 1 biji telur || 1 egg
+- 180 ml air sejuk || 180 ml cold water
+- 150 g kubis, dihiris halus || 150 g cabbage, finely shredded
+- 1 batang lobak merah, diparut || 1 carrot, grated
+- 80 g taugeh || 80 g bean sprouts
+- 2 batang daun bawang, dihiris || 2 spring onions, sliced
+- 3 ulas bawang putih, ditumbuk || 3 garlic cloves, crushed
+- 1 sudu teh garam || 1 tsp salt
+- 1/2 sudu teh lada putih || 1/2 tsp white pepper
+- Minyak untuk menggoreng || Oil for frying
++ Kacau tepung, telur, air, bawang putih, garam dan lada hingga licin. || Stir the flours, egg, water, garlic, salt and pepper until smooth.
++ Masukkan semua sayur dan gaul rata. || Add all the vegetables and mix well.
++ Panaskan minyak dan masukkan adunan sesudu demi sesudu. || Heat the oil and drop in spoonfuls of batter.
++ Goreng 3 minit setiap bahagian hingga perang dan rangup. || Fry for 3 minutes on each side until brown and crisp.
+
+@ risoles | Risoles Ayam | Risoles (Creamy Chicken Rolls) | indonesian | snack | Seluruh Indonesia | Nationwide | 6 | 45 | 30 | medium | egg,milk,gluten | Risoles
+> Gulungan krep berisi ayam berkrim, bersalut serbuk roti. || Crepe rolls with creamy chicken filling in a crumb coating.
+- 250 g tepung gandum || 250 g plain flour
+- 3 biji telur || 3 eggs
+- 900 ml susu || 900 ml milk
+- 250 g dada ayam rebus, disuwir || 250 g boiled chicken breast, shredded
+- 1 batang lobak merah, potong dadu kecil || 1 carrot, finely diced
+- 1 labu bawang besar, dicincang || 1 onion, chopped
+- 50 g mentega || 50 g butter
+- 1 sudu teh garam || 1 tsp salt
+- 1/2 sudu teh lada putih || 1/2 tsp white pepper
+- 200 g serbuk roti || 200 g breadcrumbs
+- Minyak untuk menggoreng || Oil for frying
++ Pukul 200 g tepung, 2 biji telur, 500 ml susu dan separuh garam. Masak menjadi krep nipis. || Whisk 200 g of the flour, 2 of the eggs, 500 ml of the milk and half of the salt. Cook as thin crepes.
++ Tumis bawang dan lobak dengan mentega, kacau masuk baki tepung, kemudian tuang baki susu hingga pekat. || Fry the onion and carrot in the butter, stir in the remaining flour, then pour in the remaining milk until thick.
++ Masukkan ayam, baki garam dan lada. Sejukkan inti. || Add the chicken, remaining salt and pepper. Cool the filling.
++ Isi krep, lipat tepi dan gulung kemas. || Fill the crepes, fold in the sides and roll neatly.
++ Celup dalam baki telur yang dipukul, salut serbuk roti dan goreng hingga keemasan. || Dip in the last beaten egg, coat in breadcrumbs and fry until golden.
+
+@ cireng | Cireng | Cireng (Crispy Tapioca Fritters) | indonesian | snack | Bandung, Jawa Barat | Bandung, West Java | 5 | 20 | 20 | easy | none | 
+> Gorengan tepung ubi kayu yang rangup di luar dan kenyal di dalam. || Tapioca fritters, crisp outside and chewy inside.
+- 300 g tepung ubi kayu || 300 g tapioca flour
+- 220 ml air || 220 ml water
+- 4 ulas bawang putih, ditumbuk || 4 garlic cloves, crushed
+- 2 batang daun bawang, dihiris halus || 2 spring onions, finely sliced
+- 1 1/2 sudu teh garam || 1 1/2 tsp salt
+- 1/2 sudu teh serbuk ketumbar || 1/2 tsp ground coriander
+- Minyak untuk menggoreng || Oil for frying
++ Masak 3 sudu besar tepung dengan air, bawang putih, garam dan ketumbar hingga menjadi gam pekat. || Cook 3 tbsp of the flour with the water, garlic, salt and coriander into a thick paste.
++ Tuang ketika panas ke dalam baki tepung bersama daun bawang dan gaul kasar. Jangan uli lama. || Pour while hot over the remaining flour and spring onions and mix roughly. Do not knead for long.
++ Bentuk leper sebesar tapak tangan kecil dan salut dengan sedikit tepung. || Shape into small flat rounds and dust with a little flour.
++ Goreng dari minyak suam dengan api sederhana 6 minit hingga rangup. Jauhkan muka kerana minyak boleh memercik. || Start in warm oil and fry on medium for 6 minutes until crisp. Keep your face away, the oil can spit.
+
+@ batagor | Batagor | Batagor (Fried Fish Dumplings and Tofu) | indonesian | snack | Bandung, Jawa Barat | Bandung, West Java | 4 | 35 | 25 | medium | fish,egg,gluten,soy,peanut | Batagor
+> Bakso ikan dan tauhu goreng dengan kuah kacang. || Fried fish dumplings and tofu in peanut sauce.
+- 300 g isi ikan tenggiri || 300 g mackerel fillet
+- 100 g tepung ubi kayu || 100 g tapioca flour
+- 1 biji telur || 1 egg
+- 3 ulas bawang putih || 3 garlic cloves
+- 2 batang daun bawang, dihiris || 2 spring onions, sliced
+- 6 keping tauhu, dibelah || 6 tofu pieces, halved
+- 12 helai kulit pangsit || 12 wheat wonton wrappers
+- 150 g kacang tanah goreng || 150 g fried peanuts
+- 4 tangkai cili merah || 4 red chillies
+- 3 sudu besar kicap manis || 3 tbsp sweet soy sauce
+- 1 biji limau kasturi || 1 calamansi lime
+- 1 sudu teh garam || 1 tsp salt
+- Minyak untuk menggoreng || Oil for frying
++ Kisar ikan, telur, bawang putih dan garam, kemudian gaul tepung dan daun bawang. || Blend the fish, egg, garlic and salt, then mix in the flour and spring onions.
++ Sumbat adunan ke dalam tauhu dan balut selebihnya dengan kulit pangsit. || Stuff the tofu and wrap the rest in the wonton wrappers.
++ Goreng dengan api sederhana 7 minit hingga masak dan garing. || Fry on medium for 7 minutes until cooked and crisp.
++ Kisar kacang, cili dan 250 ml air, kemudian reneh 5 minit. || Blend the peanuts, chillies and 250 ml water, then simmer for 5 minutes.
++ Potong batagor, siram kuah kacang, kicap manis dan jus limau. || Cut up and top with the peanut sauce, sweet soy sauce and lime juice.
+
+@ siomay-bandung | Siomay Bandung | Siomay Bandung (Steamed Fish Dumplings) | indonesian | snack | Bandung, Jawa Barat | Bandung, West Java | 5 | 40 | 35 | medium | fish,egg,gluten,soy,peanut | Siomay
+> Ladu ikan kukus dengan kentang, kubis dan kuah kacang. || Steamed fish dumplings with potato, cabbage and peanut sauce.
+- 400 g isi ikan tenggiri || 400 g mackerel fillet
+- 150 g tepung ubi kayu || 150 g tapioca flour
+- 1 biji labu siam, diparut dan diperah || 1 chayote, grated and squeezed
+- 2 biji telur || 2 eggs
+- 4 ulas bawang putih || 4 garlic cloves
+- 20 helai kulit pangsit || 20 wheat wonton wrappers
+- 3 biji ubi kentang, dibelah || 3 potatoes, halved
+- 6 helai kubis || 6 cabbage leaves
+- 200 g kacang tanah goreng || 200 g fried peanuts
+- 4 tangkai cili merah || 4 red chillies
+- 3 sudu besar kicap manis || 3 tbsp sweet soy sauce
+- 1 1/2 sudu teh garam || 1 1/2 tsp salt
++ Kisar ikan, telur, bawang putih dan garam. Gaul dengan tepung dan labu siam. || Blend the fish, eggs, garlic and salt. Mix with the flour and chayote.
++ Bungkus dengan kulit pangsit dan gulung baki adunan dalam daun kubis yang dilayur. || Wrap in the wonton wrappers and roll the remaining mix in softened cabbage leaves.
++ Kukus bersama kentang 25 minit hingga masak. || Steam with the potatoes for 25 minutes until done.
++ Kisar kacang, cili dan 300 ml air, kemudian reneh hingga pekat. || Blend the peanuts, chillies and 300 ml water, then simmer until thick.
++ Potong siomay dan sayur, kemudian siram kuah kacang dan kicap manis. || Cut up the dumplings and vegetables, then pour over the peanut sauce and sweet soy sauce.
+
+@ martabak-telur | Martabak Telur | Martabak Telur (Savoury Stuffed Pancake) | indonesian | snack | Jakarta dan Tegal | Jakarta and Tegal | 4 | 25 | 20 | medium | egg,gluten | Murtabak
+> Kulit nipis garing berisi telur, daging cincang dan daun bawang. || A thin crisp shell filled with egg, minced beef and spring onions.
+- 8 helai kulit popia besar || 8 large wheat spring roll wrappers
+- 250 g daging lembu cincang || 250 g minced beef
+- 5 biji telur || 5 eggs
+- 6 batang daun bawang, dihiris || 6 spring onions, sliced
+- 1 labu bawang besar, dicincang || 1 onion, chopped
+- 3 ulas bawang putih, dicincang || 3 garlic cloves, chopped
+- 2 sudu teh serbuk kari || 2 tsp curry powder
+- 1 sudu teh garam || 1 tsp salt
+- 1/2 sudu teh lada hitam || 1/2 tsp black pepper
+- Minyak untuk menggoreng || Oil for frying
++ Tumis bawang dan daging dengan serbuk kari, garam dan lada hingga kering. Sejukkan. || Fry the onion, garlic and beef with the curry powder, salt and pepper until dry. Cool.
++ Pukul telur dengan daun bawang dan campurkan daging. || Beat the eggs with the spring onions and mix in the beef.
++ Letak inti di tengah kulit dan lipat menjadi empat segi. || Put the filling in the middle of each wrapper and fold into a square.
++ Terus goreng dalam minyak sederhana panas 3 minit setiap bahagian hingga telur masak dan kulit garing. || Fry at once in medium hot oil for 3 minutes on each side until the egg is set and the shell crisp.
++ Potong dan hidangkan dengan acar timun. || Cut and serve with cucumber pickle.
+
+@ rempeyek-kacang | Rempeyek Kacang | Rempeyek (Crispy Peanut Crackers) | indonesian | snack | Yogyakarta | Yogyakarta | 8 | 15 | 30 | medium | peanut,egg,nuts | Rempeyek
+> Keropok tepung beras nipis bertabur kacang dan daun limau purut. || Thin rice flour crackers studded with peanuts and lime leaf.
+- 200 g tepung beras || 200 g rice flour
+- 2 sudu besar tepung ubi kayu || 2 tbsp tapioca flour
+- 300 ml santan cair || 300 ml thin coconut milk
+- 1 biji telur || 1 egg
+- 150 g kacang tanah, dibelah || 150 g peanuts, split
+- 5 helai daun limau purut, dihiris halus || 5 makrut lime leaves, finely sliced
+- 3 ulas bawang putih || 3 garlic cloves
+- 3 biji buah keras || 3 candlenuts
+- 2 sudu teh serbuk ketumbar || 2 tsp ground coriander
+- 1 sudu teh garam || 1 tsp salt
+- Minyak untuk menggoreng || Oil for frying
++ Tumbuk bawang putih, buah keras, ketumbar dan garam. || Pound the garlic, candlenuts, coriander and salt.
++ Kacau tepung, santan, telur, bahan tumbuk dan daun limau menjadi adunan cair. Masukkan kacang. || Stir the flours, coconut milk, egg, paste and lime leaves into a thin batter. Add the peanuts.
++ Tuang sesudu adunan di tepi kuali panas supaya mengalir nipis ke dalam minyak. || Pour a spoonful down the side of the hot wok so it runs thinly into the oil.
++ Apabila tertanggal, goreng di tengah minyak hingga keemasan. || Once it comes loose, move it to the centre and fry until golden.
++ Toskan, sejukkan dan simpan dalam bekas kedap udara. || Drain, cool and keep in an airtight tin.
+
+@ lemper-ayam | Lemper Ayam | Lemper (Sticky Rice with Chicken) | indonesian | snack | Jawa | Java | 6 | 140 | 50 | medium | nuts | Lemper
+> Pulut santan berisi ayam suwir berempah dalam daun pisang. || Coconut sticky rice with spiced shredded chicken in banana leaf.
+- 400 g beras pulut, direndam 2 jam || 400 g glutinous rice, soaked for 2 hours
+- 350 ml santan || 350 ml coconut milk
+- 300 g dada ayam rebus, disuwir || 300 g boiled chicken breast, shredded
+- 5 biji bawang merah || 5 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 3 biji buah keras || 3 candlenuts
+- 2 sudu teh serbuk ketumbar || 2 tsp ground coriander
+- 2 helai daun salam dan 1 batang serai || 2 Indonesian bay leaves and 1 lemongrass stalk
+- 1 sudu besar gula merah || 1 tbsp palm sugar
+- 1 1/2 sudu teh garam || 1 1/2 tsp salt
+- 2 sudu besar minyak || 2 tbsp oil
+- Daun pisang, dilayur || Banana leaves, softened over a flame
++ Kukus pulut 20 minit. Gaul dengan 200 ml santan panas dan separuh garam, kemudian kukus 15 minit lagi. || Steam the rice for 20 minutes. Mix with 200 ml hot coconut milk and half of the salt, then steam for 15 more minutes.
++ Kisar bawang, buah keras dan ketumbar, kemudian tumis dengan minyak, daun salam dan serai. || Blend the shallots, garlic, candlenuts and coriander, then fry in the oil with the bay leaves and lemongrass.
++ Masukkan ayam, baki santan, gula merah dan garam. Masak hingga kering. || Add the chicken, remaining coconut milk, palm sugar and salt. Cook until dry.
++ Leperkan pulut, isi ayam dan gulung padat. || Flatten the rice, fill with chicken and roll firmly.
++ Balut dengan daun pisang dan bakar sebentar supaya wangi. || Wrap in banana leaf and grill briefly for the aroma.
+
+@ onde-onde-wijen | Onde-onde Bijan | Onde-Onde (Sesame Mung Bean Balls) | indonesian | snack | Mojokerto, Jawa Timur | Mojokerto, East Java | 6 | 150 | 40 | medium | sesame | Jian dui
+> Bebola pulut goreng bersalut bijan dengan inti kacang hijau. || Fried sticky rice balls coated in sesame with sweet mung bean inside.
+- 250 g tepung pulut || 250 g glutinous rice flour
+- 50 g tepung beras || 50 g rice flour
+- 180 ml air suam || 180 ml warm water
+- 50 g gula || 50 g sugar
+- 150 g kacang hijau tanpa kulit, direndam 2 jam || 150 g skinned mung beans, soaked for 2 hours
+- 100 g gula untuk inti || 100 g sugar for the filling
+- 80 ml santan || 80 ml coconut milk
+- 100 g bijan || 100 g sesame seeds
+- 1/2 sudu teh garam || 1/2 tsp salt
+- Minyak untuk menggoreng || Oil for frying
++ Kukus kacang hijau 20 minit, lecek dan masak dengan santan, gula inti dan garam hingga kering. Bentuk bebola kecil. || Steam the mung beans for 20 minutes, mash and cook with the coconut milk, filling sugar and salt until dry. Shape into small balls.
++ Larutkan 50 g gula dalam air suam dan uli dengan kedua-dua tepung hingga lembut. || Dissolve the 50 g sugar in the warm water and knead with both flours until soft.
++ Balut inti dengan doh, basahkan sedikit dan golek dalam bijan. || Wrap the filling in dough, wet lightly and roll in the sesame.
++ Goreng dari minyak suam dengan api kecil sambil dikacau 10 minit hingga keemasan. || Start in warm oil and fry on low, turning, for 10 minutes until golden.

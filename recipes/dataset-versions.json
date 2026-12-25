@@ -44,31 +44,59 @@
     "sha256": "dff1efc60561af75eaa0d12e62a6efbed5e9c4857718a9d70d9e0484483450af"
   },
   "lib/MY/main_dishes.json": {
-    "version": 1,
-    "sha256": "decb8314eb705b9b101bdd0b7ab4d4bead7002fffd185fcf7ef5e755b452650d"
+    "version": 2,
+    "sha256": "0ab94b13ba0f57aa436db63ba0d333ed5c75f9eb2bbbe429aac551e0c9918315"
   },
   "lib/MY/side_dishes.json": {
-    "version": 1,
-    "sha256": "39a11b51c8c81288747fc89c3383b415640b9d50b18033cd994aeccf4a58c244"
+    "version": 2,
+    "sha256": "cd5bdc328b7e3670b0df742128cb99649852ec090900ba91e26f8b98620d61cb"
   },
   "lib/MY/desserts.json": {
-    "version": 1,
-    "sha256": "667a7c92fbcc2d48efd8727936cbde60732d21bd511686bf4a894109bd0bc1f8"
+    "version": 2,
+    "sha256": "29217294e72cd557bca1d31589a1d3098553ac5469ac5e0e93ab8a68b2c6c01c"
   },
   "lib/MY/drinks.json": {
-    "version": 1,
-    "sha256": "7866dd80030bd1b6431a17b9be84b315afef361bc7ed2bbc80ed916b391f2627"
+    "version": 2,
+    "sha256": "c27c632958f5431734fee3477a4b4e6faac21a2d186adbaf386cf62ccf0c6c08"
   },
   "lib/MY/snacks.json": {
-    "version": 1,
-    "sha256": "bb2ce56e2ff5159fe04608a81237db63ac50efe6da065650df1a486c62ffbfd1"
+    "version": 2,
+    "sha256": "0655731f29f2f07a5b7fa0e5003e09f9461526f4ad890ef2645cb90850020023"
   },
   "lib/MY/soups.json": {
-    "version": 1,
-    "sha256": "fa7b7075d1592866d7127a17ac78d09c7fd3104c13f10587f185eb80887ca5b2"
+    "version": 2,
+    "sha256": "3d2de784685071ecb59d1f50dd836442514f14d76829243ab5297bbf667c68d4"
   },
   "lib/MY/sauces.json": {
+    "version": 2,
+    "sha256": "0e566a65146f9670d6413607113da6c99b9ae654a9ecca10716710573ab5b29e"
+  },
+  "lib/ID/main_dishes.json": {
     "version": 1,
-    "sha256": "11ff7668de50896ff7989a189e56fc3c08de77c82037d6c4e85f0f617ddf097a"
+    "sha256": "04b6fa425d83fb7e85002e874eb0c95c1c2abe2d90689f64283e63e6b139e692"
+  },
+  "lib/ID/side_dishes.json": {
+    "version": 1,
+    "sha256": "529b694fa9bcb86d3f47258ae634ffa68e47d1a935dd6cc16c2710698608a962"
+  },
+  "lib/ID/desserts.json": {
+    "version": 1,
+    "sha256": "0b542f6a1cb8937744fc4af8b0ad217e21181441106c91767ef11c0f3c8210f1"
+  },
+  "lib/ID/drinks.json": {
+    "version": 1,
+    "sha256": "51802ff46c1d37cdf5d76ae0698a4c8e0debb6f6aec6ed76ff0a4c47ca1697b7"
+  },
+  "lib/ID/snacks.json": {
+    "version": 1,
+    "sha256": "1fe7a46b8a3447bebf2864eb35e963c2a294b696887d126f1c6896bb44ca99c9"
+  },
+  "lib/ID/soups.json": {
+    "version": 1,
+    "sha256": "07c316db13ec5c1bfd4f9364da0d28f5ee4432d041f91f1a943ca8922d03b489"
+  },
+  "lib/ID/sauces.json": {
+    "version": 1,
+    "sha256": "a87e88cd811ce19a914d3be4390c01edb152b1741e7dac20fd9e4575653505f1"
   }
 }

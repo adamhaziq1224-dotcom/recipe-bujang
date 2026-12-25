@@ -1,0 +1,23 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/ID/<name>.json.
+
+@ sop-buntut | Sup Buntut | Sop Buntut (Oxtail Soup) | indonesian | soup | Jakarta | Jakarta | 5 | 20 | 180 | medium | none | Sop buntut
+> Sup ekor lembu jernih dengan lobak, kentang dan pala. || Clear oxtail soup with carrot, potato and nutmeg.
+- 1 kg ekor lembu, dipotong || 1 kg oxtail, cut up
+- 2.5 liter air || 2.5 litres water
+- 2 batang lobak merah, dipotong || 2 carrots, cut up
+- 3 biji ubi kentang, dipotong || 3 potatoes, cut up
+- 6 ulas bawang putih || 6 garlic cloves
+- 6 biji bawang merah || 6 shallots
+- 1/2 biji buah pala || 1/2 nutmeg
+- 4 kuntum bunga cengkih || 4 cloves
+- 3 cm halia, diketuk || 3 cm ginger, bruised
+- 2 biji tomato, dibelah || 2 tomatoes, in wedges
+- 2 batang daun sup, dihiris || 2 celery leaf sprigs, sliced
+- 1 sudu besar garam || 1 tbsp salt
+- 1 sudu teh lada putih || 1 tsp white pepper
+- 1 biji limau nipis || 1 lime
++ Rebus ekor 10 minit, buang air pertama dan basuh. || Boil the oxtail for 10 minutes, discard the first water and rinse.
++ Reneh dengan air baru, halia, pala dan cengkih 2 1/2 jam hingga empuk sambil dibuang buihnya. || Simmer in the fresh water with the ginger, nutmeg and cloves for 2 1/2 hours until tender, skimming.
++ Tumbuk dan tumis bawang merah dan bawang putih, kemudian masukkan ke dalam sup bersama garam dan lada. || Pound and fry the shallots and garlic, then add to the soup with the salt and pepper.
++ Masukkan lobak dan kentang, masak 15 minit. || Add the carrots and potatoes and cook for 15 minutes.
++ Masukkan tomato dan daun sup, kemudian hidangkan dengan limau dan nasi. || Add the tomatoes and celery leaves, then serve with lime and rice.

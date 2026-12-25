@@ -1,0 +1,200 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/ID/<name>.json.
+
+@ klepon | Klepon | Klepon (Palm Sugar Rice Balls) | indonesian | dessert | Jawa | Java | 5 | 30 | 10 | easy | none | Klepon
+> Bebola pulut pandan berisi gula merah cair dan bersalut kelapa. || Pandan rice balls with melted palm sugar inside, rolled in coconut.
+- 250 g tepung pulut || 250 g glutinous rice flour
+- 200 ml jus pandan suam || 200 ml warm pandan juice
+- 120 g gula merah, dipotong dadu kecil || 120 g palm sugar, in small cubes
+- 150 g kelapa parut || 150 g grated coconut
+- 1/2 sudu teh garam || 1/2 tsp salt
++ Kukus kelapa dengan separuh garam 5 minit. || Steam the coconut with half of the salt for 5 minutes.
++ Uli tepung, baki garam dan jus pandan hingga lembut. || Knead the flour, remaining salt and pandan juice until soft.
++ Ambil sedikit doh, isi gula merah dan bulatkan rapat. || Take a little dough, fill with palm sugar and roll tightly closed.
++ Rebus dalam air mendidih hingga timbul, kemudian tunggu 1 minit lagi. || Boil until they float, then wait 1 more minute.
++ Toskan dan golek dalam kelapa. Sejukkan sedikit kerana gula di dalam sangat panas. || Drain and roll in the coconut. Cool a little because the sugar inside is very hot.
+
+@ lapis-legit | Lapis Legit | Lapis Legit (Thousand Layer Spice Cake) | indonesian | dessert | Jakarta | Jakarta | 16 | 40 | 100 | hard | egg,milk,gluten | Spekkoek
+> Kek mentega berempah yang dibakar selapis demi selapis. || A rich butter and spice cake grilled one thin layer at a time.
+- 400 g mentega || 400 g butter
+- 15 biji kuning telur || 15 egg yolks
+- 6 biji putih telur || 6 egg whites
+- 200 g gula halus || 200 g caster sugar
+- 100 ml susu pekat manis || 100 ml condensed milk
+- 120 g tepung gandum || 120 g plain flour
+- 2 sudu teh serbuk kayu manis || 2 tsp ground cinnamon
+- 1/2 sudu teh serbuk buah pelaga || 1/2 tsp ground cardamom
+- 1/4 sudu teh serbuk cengkih dan pala || 1/4 tsp ground cloves and nutmeg
++ Pukul mentega dan susu pekat hingga pucat dan gebu. || Beat the butter and condensed milk until pale and fluffy.
++ Pukul kuning telur dengan separuh gula hingga pekat, kemudian gaul ke dalam mentega bersama tepung dan rempah. || Whisk the yolks with half of the sugar until thick, then fold into the butter with the flour and spices.
++ Pukul putih telur dengan baki gula hingga bertanduk lembut dan kaup masuk. || Whisk the whites with the remaining sugar to soft peaks and fold in.
++ Panaskan gril ketuhar 200°C. Ratakan 1 senduk adunan dalam loyang 20 cm beralas dan bakar 4 hingga 5 minit hingga perang. || Heat the oven grill to 200°C. Spread 1 ladle of batter in a lined 20 cm tin and grill for 4 to 5 minutes until brown.
++ Tekan perlahan, tambah lapisan baru dan ulang hingga adunan habis. || Press lightly, add a new layer and repeat until the batter is used up.
++ Bakar 10 minit lagi pada 150°C, sejukkan sepenuhnya dan hiris nipis. || Bake for 10 more minutes at 150°C, cool completely and slice thinly.
+
+@ bika-ambon | Bika Ambon | Bika Ambon (Honeycomb Cake) | indonesian | dessert | Medan, Sumatera Utara | Medan, North Sumatra | 10 | 150 | 50 | hard | egg,gluten | Bika ambon
+> Kek kuning kenyal beryis dengan lubang seperti sarang lebah. || A chewy yellow yeast cake with a honeycomb inside.
+- 200 g tepung ubi kayu || 200 g tapioca flour
+- 50 g tepung gandum || 50 g plain flour
+- 1 1/2 sudu teh yis kering || 1 1/2 tsp dried yeast
+- 100 ml air kelapa suam || 100 ml warm coconut water
+- 250 ml santan || 250 ml coconut milk
+- 200 g gula || 200 g sugar
+- 6 biji telur || 6 eggs
+- 5 helai daun limau purut dan 1 batang serai || 5 makrut lime leaves and 1 lemongrass stalk
+- 1/2 sudu teh serbuk kunyit || 1/2 tsp ground turmeric
+- 1/2 sudu teh garam || 1/2 tsp salt
++ Kacau yis, tepung gandum dan air kelapa. Biarkan 15 minit hingga berbuih. || Stir the yeast, plain flour and coconut water. Leave for 15 minutes until foamy.
++ Reneh santan dengan daun limau, serai, kunyit dan garam. Tapis dan sejukkan hingga suam. || Simmer the coconut milk with the lime leaves, lemongrass, turmeric and salt. Strain and cool until warm.
++ Kacau telur dan gula, kemudian masukkan tepung ubi kayu, bancuhan yis dan santan hingga licin. || Stir the eggs and sugar, then mix in the tapioca flour, yeast mixture and coconut milk until smooth.
++ Tutup dan rehatkan 2 jam hingga banyak buih. || Cover and rest for 2 hours until full of bubbles.
++ Tuang ke dalam loyang panas bergris dan bakar 45 minit pada 170°C, api bawah sahaja pada 20 minit pertama. || Pour into a hot greased tin and bake for 45 minutes at 170°C, with bottom heat only for the first 20 minutes.
++ Sejukkan sepenuhnya sebelum dipotong. || Cool completely before cutting.
+
+@ serabi-solo | Serabi Solo | Serabi Solo (Coconut Rice Pancakes) | indonesian | dessert | Surakarta, Jawa Tengah | Surakarta, Central Java | 5 | 50 | 25 | medium | none | Serabi
+> Lempeng tepung beras lembut di tengah dan rangup di tepi. || Rice pancakes with a soft middle and crisp lacy edge.
+- 200 g tepung beras || 200 g rice flour
+- 400 ml santan suam || 400 ml warm coconut milk
+- 60 g gula || 60 g sugar
+- 1 sudu teh yis kering || 1 tsp dried yeast
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 2 helai daun pandan || 2 pandan leaves
+- 100 ml santan pekat untuk bahagian atas || 100 ml thick coconut milk for the top
++ Kacau tepung, gula, garam, yis dan santan suam hingga licin. || Stir the flour, sugar, salt, yeast and warm coconut milk until smooth.
++ Masukkan daun pandan, tutup dan rehatkan 45 minit. || Add the pandan leaves, cover and rest for 45 minutes.
++ Panaskan kuali kecil dan tuang satu senduk adunan sambil diputar hingga ke tepi. || Heat a small wok and pour in one ladle of batter, swirling it up the sides.
++ Apabila berlubang, letak 1 sudu besar santan pekat di tengah. Tutup dan masak 3 minit. || When holes appear, put 1 tbsp of thick coconut milk in the middle. Cover for 3 minutes.
++ Angkat apabila tepi perang dan gulung ketika panas. || Lift out when the edge is brown and roll while hot.
+
+@ kue-lumpur | Kuih Lumpur | Kue Lumpur (Soft Potato Custard Cakes) | indonesian | dessert | Sidoarjo, Jawa Timur | Sidoarjo, East Java | 8 | 25 | 25 | medium | egg,milk,gluten | 
+> Kuih kentang dan santan selembut kastard dengan kismis di atas. || Potato and coconut cakes as soft as custard, topped with raisins.
+- 250 g ubi kentang, dikukus dan dilecek || 250 g potatoes, steamed and mashed
+- 150 g tepung gandum || 150 g plain flour
+- 120 g gula || 120 g sugar
+- 3 biji telur || 3 eggs
+- 400 ml santan || 400 ml coconut milk
+- 80 g mentega cair || 80 g melted butter
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 30 biji kismis || 30 raisins
++ Pukul telur dan gula hingga gula larut. || Whisk the eggs and sugar until the sugar dissolves.
++ Masukkan kentang, tepung, garam dan santan. Gaul hingga licin dan tapis. || Add the potatoes, flour, salt and coconut milk. Mix until smooth and strain.
++ Kacau masuk mentega cair. || Stir in the melted butter.
++ Isi acuan panas bergris tiga suku penuh, tutup dan masak dengan api kecil 6 minit. || Fill a hot greased mould three quarters full, cover and cook on low for 6 minutes.
++ Letak kismis dan tutup lagi 4 minit hingga permukaan padat. || Top with raisins and cover for 4 more minutes until the surface is set.
+
+@ bubur-sumsum | Bubur Sumsum | Bubur Sumsum (Rice Flour Pudding with Palm Sugar) | indonesian | dessert | Jawa | Java | 4 | 5 | 20 | easy | none | 
+> Bubur putih selembut sutera dengan kuah gula merah. || Silky white pudding under palm sugar syrup.
+- 100 g tepung beras || 100 g rice flour
+- 800 ml santan || 800 ml coconut milk
+- 1 sudu teh garam || 1 tsp salt
+- 3 helai daun pandan || 3 pandan leaves
+- 150 g gula merah || 150 g palm sugar
+- 150 ml air || 150 ml water
++ Bancuh tepung beras dengan 200 ml santan hingga licin. || Mix the rice flour with 200 ml of the coconut milk until smooth.
++ Panaskan baki santan dengan garam dan 2 helai daun pandan hingga hampir mendidih. || Heat the remaining coconut milk with the salt and 2 of the pandan leaves until almost boiling.
++ Tuang bancuhan tepung sambil dikacau, kemudian masak api kecil 8 minit hingga pekat dan berkilat. || Pour in the flour mixture while stirring, then cook on low for 8 minutes until thick and shiny.
++ Didihkan gula merah, air dan baki pandan hingga menjadi sirap, kemudian tapis. || Boil the palm sugar, water and remaining pandan into a syrup, then strain.
++ Hidangkan bubur dengan kuah gula. || Serve the pudding with the syrup.
+
+@ kolak-pisang | Kolak Pisang | Kolak Pisang (Bananas in Coconut Palm Sugar) | indonesian | dessert | Jawa dan Sumatera | Java and Sumatra | 5 | 10 | 25 | easy | none | Kolak
+> Pisang dan ubi keledek dalam santan manis, kegemaran waktu berbuka. || Bananas and sweet potato in sweet coconut milk, a favourite for breaking the fast.
+- 5 biji pisang nangka atau pisang nipah || 5 firm cooking bananas
+- 250 g ubi keledek, potong dadu || 250 g sweet potato, cubed
+- 800 ml santan || 800 ml coconut milk
+- 150 g gula merah || 150 g palm sugar
+- 2 helai daun pandan || 2 pandan leaves
+- 1 batang kayu manis || 1 cinnamon stick
+- 1/2 sudu teh garam || 1/2 tsp salt
++ Reneh ubi keledek dengan 300 ml air, gula merah, pandan dan kayu manis 12 minit hingga empuk. || Simmer the sweet potato with 300 ml water, the palm sugar, pandan and cinnamon for 12 minutes until tender.
++ Masukkan santan dan garam, kacau perlahan supaya tidak pecah. || Add the coconut milk and salt, stirring gently so it does not split.
++ Masukkan pisang yang dipotong serong dan reneh 5 minit. || Add the bananas, cut at an angle, and simmer for 5 minutes.
++ Tutup api dan hidangkan panas atau sejuk. || Turn off the stove and serve hot or cold.
+
+@ getuk | Getuk | Getuk (Mashed Cassava Cake) | indonesian | dessert | Magelang, Jawa Tengah | Magelang, Central Java | 6 | 25 | 30 | easy | none | Getuk
+> Ubi kayu kukus ditumbuk manis dan dihidangkan dengan kelapa. || Sweet pounded cassava served with fresh coconut.
+- 1 kg ubi kayu, dikupas || 1 kg cassava, peeled
+- 150 g gula || 150 g sugar
+- 80 ml air || 80 ml water
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 1 helai daun pandan || 1 pandan leaf
+- 150 g kelapa parut || 150 g grated coconut
++ Potong ubi kayu, buang urat tengah dan kukus 25 minit hingga betul-betul empuk. || Cut the cassava, remove the core and steam for 25 minutes until fully tender.
++ Didihkan gula, air, garam dan pandan menjadi sirap. || Boil the sugar, water, salt and pandan into a syrup.
++ Tumbuk ubi ketika panas sambil dimasukkan sirap hingga licin. || Pound the cassava while hot, adding the syrup, until smooth.
++ Tekan ke dalam loyang, sejukkan dan potong. || Press into a tin, cool and cut.
++ Kukus kelapa dengan secubit garam 5 minit dan tabur di atas. || Steam the coconut with a pinch of salt for 5 minutes and scatter on top.
+
+@ wingko | Wingko Babat | Wingko (Grilled Coconut Cake) | indonesian | dessert | Lamongan dan Semarang | Lamongan and Semarang | 10 | 15 | 40 | easy | egg,milk | Wingko
+> Kuih kelapa pulut bakar yang kenyal dan wangi. || A chewy, fragrant baked cake of coconut and glutinous rice.
+- 250 g tepung pulut || 250 g glutinous rice flour
+- 300 g kelapa parut || 300 g grated coconut
+- 180 g gula || 180 g sugar
+- 200 ml santan || 200 ml coconut milk
+- 1 biji telur || 1 egg
+- 50 g mentega cair || 50 g melted butter
+- 1/2 sudu teh garam || 1/2 tsp salt
++ Panaskan ketuhar pada 180°C dan gris loyang 20 cm. || Heat the oven to 180°C and grease a 20 cm tin.
++ Gaul tepung pulut, kelapa, gula dan garam. || Mix the glutinous rice flour, coconut, sugar and salt.
++ Masukkan santan, telur dan mentega, kemudian gaul rata. || Add the coconut milk, egg and butter, then mix well.
++ Ratakan dalam loyang dan bakar 40 minit hingga atasnya perang. || Spread in the tin and bake for 40 minutes until browned on top.
++ Sejukkan sebelum dipotong. || Cool before cutting.
+
+@ nagasari | Nagasari | Nagasari (Banana Rice Cake in Leaf) | indonesian | dessert | Jawa | Java | 8 | 25 | 40 | medium | none | 
+> Tepung beras bersantan berisi pisang, dikukus dalam daun pisang. || Coconut rice flour with banana inside, steamed in banana leaf.
+- 200 g tepung beras || 200 g rice flour
+- 40 g tepung ubi kayu || 40 g tapioca flour
+- 700 ml santan || 700 ml coconut milk
+- 120 g gula || 120 g sugar
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 2 helai daun pandan || 2 pandan leaves
+- 4 biji pisang masak, dipotong || 4 ripe bananas, cut up
+- Daun pisang, dilayur || Banana leaves, softened over a flame
++ Campur kedua-dua tepung dengan 300 ml santan hingga licin. || Mix both flours with 300 ml of the coconut milk until smooth.
++ Didihkan baki santan dengan gula, garam dan pandan. || Boil the remaining coconut milk with the sugar, salt and pandan.
++ Tuang ke dalam bancuhan tepung dan masak api kecil sambil dikacau hingga pekat. || Pour into the flour mixture and cook on low, stirring, until thick.
++ Letak sesudu adunan atas daun, isi pisang, tutup dengan adunan dan bungkus. || Put a spoonful on each leaf, add banana, cover with more batter and wrap.
++ Kukus 25 minit dan sejukkan supaya padat. || Steam for 25 minutes and cool until firm.
+
+@ kue-putu | Kuih Putu Buluh | Kue Putu (Steamed Pandan Coconut Cakes) | indonesian | dessert | Jawa | Java | 6 | 30 | 20 | medium | none | Putu bambu
+> Kuih tepung beras pandan berisi gula merah, dikukus dalam buluh. || Pandan rice flour cakes filled with palm sugar, steamed in bamboo tubes.
+- 250 g tepung beras || 250 g rice flour
+- 130 ml jus pandan || 130 ml pandan juice
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 100 g gula merah, dihiris halus || 100 g palm sugar, finely shaved
+- 150 g kelapa parut || 150 g grated coconut
++ Kukus tepung beras 15 minit dan sejukkan. || Steam the rice flour for 15 minutes and cool.
++ Percikkan jus pandan dan garam sambil diramas hingga menjadi serbuk lembap, kemudian ayak. || Sprinkle in the pandan juice and salt, rubbing to damp crumbs, then sieve.
++ Isi separuh tiub buluh atau acuan kecil, letak gula merah dan penuhkan dengan tepung tanpa ditekan. || Half fill bamboo tubes or small moulds, add palm sugar and top up with crumbs without pressing.
++ Kukus 8 minit hingga padat. || Steam for 8 minutes until set.
++ Tolak keluar dan salut dengan kelapa yang dikukus dengan secubit garam. || Push out and coat in coconut that was steamed with a pinch of salt.
+
+@ es-pisang-ijo | Es Pisang Ijo | Es Pisang Ijo (Green Banana Iced Dessert) | indonesian | dessert | Makassar, Sulawesi Selatan | Makassar, South Sulawesi | 4 | 35 | 35 | medium | milk | 
+> Pisang berbalut kulit pandan hijau dengan bubur santan, sirap dan ais. || Bananas in a green pandan wrap with coconut pudding, syrup and ice.
+- 4 biji pisang raja masak || 4 ripe sweet bananas
+- 200 g tepung beras || 200 g rice flour
+- 50 g tepung ubi kayu || 50 g tapioca flour
+- 300 ml jus pandan || 300 ml pandan juice
+- 500 ml santan || 500 ml coconut milk
+- 60 g gula || 60 g sugar
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 8 sudu besar sirap merah || 8 tbsp red syrup
+- 4 sudu besar susu pekat manis || 4 tbsp condensed milk
+- Ais hancur || Crushed ice
++ Masak 150 g tepung beras dengan jus pandan dan secubit garam hingga pekat, kemudian uli dengan tepung ubi kayu. || Cook 150 g of the rice flour with the pandan juice and a pinch of salt until thick, then knead in the tapioca flour.
++ Leperkan doh, balut pisang yang dikupas dan kukus 15 minit. || Flatten the dough, wrap the peeled bananas and steam for 15 minutes.
++ Masak santan, gula, baki tepung beras dan garam hingga menjadi bubur licin. Sejukkan. || Cook the coconut milk, sugar, remaining rice flour and salt into a smooth pudding. Cool.
++ Potong pisang, letak atas bubur bersama ais, sirap dan susu pekat. || Slice the bananas and serve on the pudding with ice, syrup and condensed milk.
+
+@ lupis | Lupis | Lupis (Sticky Rice Triangles with Palm Sugar) | indonesian | dessert | Jawa | Java | 6 | 150 | 120 | medium | none | Lupis (food)
+> Pulut dibungkus segi tiga, disalut kelapa dan disiram gula merah. || Sticky rice wrapped in triangles, coated in coconut and palm sugar syrup.
+- 400 g beras pulut, direndam 2 jam || 400 g glutinous rice, soaked for 2 hours
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 1/2 sudu teh air kapur makan, boleh ditinggalkan || 1/2 tsp food grade lime water, optional
+- Daun pisang dan tali || Banana leaves and string
+- 150 g kelapa parut || 150 g grated coconut
+- 200 g gula merah || 200 g palm sugar
+- 150 ml air || 150 ml water
++ Toskan pulut dan gaul dengan garam dan air kapur. || Drain the rice and mix with the salt and lime water.
++ Bentuk daun menjadi kon, isi pulut tiga suku penuh, lipat segi tiga dan ikat. || Shape the leaves into cones, fill three quarters full, fold into triangles and tie.
++ Rebus terendam 2 jam dan tambah air panas jika berkurang. || Boil under water for 2 hours, topping up with hot water when needed.
++ Didihkan gula merah dengan air hingga menjadi sirap pekat dan tapis. || Boil the palm sugar and water into a thick syrup and strain.
++ Buka lupis, salut dengan kelapa kukus dan siram sirap. || Unwrap, coat in steamed coconut and pour over the syrup.

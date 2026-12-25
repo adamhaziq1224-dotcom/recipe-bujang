@@ -13,6 +13,498 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:A_Chicken_dishes_with_soy_sauce_from_Ming_Yuen.jpg"
  },
+ "id-asinan-betawi": {
+  "src": "/photos/id-asinan-betawi.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Asinan_Betawi_2.jpg"
+ },
+ "id-ayam-taliwang": {
+  "src": "/photos/id-ayam-taliwang.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ayam_bakar_khas_Taliwang_2.JPG"
+ },
+ "id-bajigur": {
+  "src": "/photos/id-bajigur.webp",
+  "author": "Kembangraps",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Bajigur_DSC_1981.jpg"
+ },
+ "id-bakwan-sayur": {
+  "src": "/photos/id-bakwan-sayur.webp",
+  "author": "Pijri Paijar",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bala-bala_(bakwan_sayur)_05.jpg"
+ },
+ "id-bandrek": {
+  "src": "/photos/id-bandrek.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandrek_Bandung.JPG"
+ },
+ "id-batagor": {
+  "src": "/photos/id-batagor.webp",
+  "author": "Ignatiaadela",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Batagor_dan_Bumbu_Kacang.jpg"
+ },
+ "id-bebek-goreng": {
+  "src": "/photos/id-bebek-goreng.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bebek_Goreng_Malang.JPG",
+  "like": {
+   "ms": "itik goreng Malang",
+   "en": "Malang fried duck"
+  }
+ },
+ "id-beras-kencur": {
+  "src": "/photos/id-beras-kencur.webp",
+  "author": "Irfanpule",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jamu_beras_kencur_dengan_roti_bakar.jpg"
+ },
+ "id-bika-ambon": {
+  "src": "/photos/id-bika-ambon.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kue_bika_ambon.JPG"
+ },
+ "id-bubur-sumsum": {
+  "src": "/photos/id-bubur-sumsum.webp",
+  "author": "Sanko",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SumsumPorridge.jpg"
+ },
+ "id-cap-cai": {
+  "src": "/photos/id-cap-cai.webp",
+  "author": "Lim Natee",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cap_Cay_(Sayur_Cap_Chay)_2.jpg"
+ },
+ "id-cireng": {
+  "src": "/photos/id-cireng.webp",
+  "author": "Pinerineks",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cireng_di_kafe.jpg"
+ },
+ "id-dabu-dabu": {
+  "src": "/photos/id-dabu-dabu.webp",
+  "author": "Midori",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Dabu-dabu_manta.JPG"
+ },
+ "id-dawet-ayu": {
+  "src": "/photos/id-dawet-ayu.webp",
+  "author": "Apriani Indarti",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_dawet_ayu_banjarnegara.jpg"
+ },
+ "id-es-doger": {
+  "src": "/photos/id-es-doger.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_Doger_1.JPG"
+ },
+ "id-es-jeruk": {
+  "src": "/photos/id-es-jeruk.webp",
+  "author": "Happywu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_jeruk_peras.jpg"
+ },
+ "id-es-kelapa-muda": {
+  "src": "/photos/id-es-kelapa-muda.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_Kelapa_Muda.JPG"
+ },
+ "id-es-pisang-ijo": {
+  "src": "/photos/id-es-pisang-ijo.webp",
+  "author": "Indonesiagood",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_Pisang_Ijo..._Nikmaaattt.jpg"
+ },
+ "id-es-teler": {
+  "src": "/photos/id-es-teler.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_Teller_77.jpg"
+ },
+ "id-getuk": {
+  "src": "/photos/id-getuk.webp",
+  "author": "Okkisafire",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Getuk_lindri.jpg"
+ },
+ "id-gulai-daun-singkong": {
+  "src": "/photos/id-gulai-daun-singkong.webp",
+  "author": "Indonesiagood",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gulai_Daun_Singkong_Hijau.jpg"
+ },
+ "id-ikan-bakar-jimbaran": {
+  "src": "/photos/id-ikan-bakar-jimbaran.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gurame_bakar_kecap_2.JPG",
+  "like": {
+   "ms": "gurame bakar kicap",
+   "en": "grilled gourami with sweet soy"
+  }
+ },
+ "id-jus-alpukat": {
+  "src": "/photos/id-jus-alpukat.webp",
+  "author": "Jpatokal",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:IndonesianFood_JusAlpokat.JPG"
+ },
+ "id-karedok": {
+  "src": "/photos/id-karedok.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Karedok.JPG"
+ },
+ "id-kering-tempe": {
+  "src": "/photos/id-kering-tempe.webp",
+  "author": "TutorialProyekWiki",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kering_Tempe_Kacang.jpg"
+ },
+ "id-ketoprak": {
+  "src": "/photos/id-ketoprak.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ketoprak_Boplo.JPG"
+ },
+ "id-klepon": {
+  "src": "/photos/id-klepon.webp",
+  "author": "Ezagren (bicara / talk)",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kue_klepon.jpg"
+ },
+ "id-kolak-pisang": {
+  "src": "/photos/id-kolak-pisang.webp",
+  "author": "Fhikri Latifi",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Kolak_Pisang_dan_Ubi.jpg"
+ },
+ "id-kopi-gula-aren": {
+  "src": "/photos/id-kopi-gula-aren.webp",
+  "author": "Fhikri Latifi",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_Kopi_Susu_Kekinian.jpg",
+  "like": {
+   "ms": "es kopi susu",
+   "en": "Indonesian iced milk coffee"
+  }
+ },
+ "id-kopi-tubruk": {
+  "src": "/photos/id-kopi-tubruk.webp",
+  "author": "Mo Riza from New York, USA",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kopi_Tubruk_Jakarta.jpg"
+ },
+ "id-kue-lumpur": {
+  "src": "/photos/id-kue-lumpur.webp",
+  "author": "Andika Faris",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kue_Lumpur_Kentang.jpg"
+ },
+ "id-kue-putu": {
+  "src": "/photos/id-kue-putu.webp",
+  "author": "Mh2866",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kue_Putu_2.jpg"
+ },
+ "id-kunyit-asam": {
+  "src": "/photos/id-kunyit-asam.webp",
+  "author": "Martawiria",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Minuman_Kunyit_Asem.jpg"
+ },
+ "id-lapis-legit": {
+  "src": "/photos/id-lapis-legit.webp",
+  "author": "Ariefz",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lapis_Legit_Pontianak.jpg"
+ },
+ "id-lemper-ayam": {
+  "src": "/photos/id-lemper-ayam.webp",
+  "author": "Hariadhi",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lemper.jpg"
+ },
+ "id-lontong-sayur": {
+  "src": "/photos/id-lontong-sayur.webp",
+  "author": "suhakri_hsu",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lontong_sayur.jpg"
+ },
+ "id-lumpia-semarang": {
+  "src": "/photos/id-lumpia-semarang.webp",
+  "author": "Candramawa99",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lumpia_Lunpia_Semarang.jpg"
+ },
+ "id-lupis": {
+  "src": "/photos/id-lupis.webp",
+  "author": "Adhmi",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kue_lupis.jpg"
+ },
+ "id-martabak-telur": {
+  "src": "/photos/id-martabak-telur.webp",
+  "author": "Sakurai Midori",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:MartabakTelur.JPG"
+ },
+ "id-mi-ayam": {
+  "src": "/photos/id-mi-ayam.webp",
+  "author": "Midori",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Mi_ayam_jamur.JPG"
+ },
+ "id-nagasari": {
+  "src": "/photos/id-nagasari.webp",
+  "author": "bolakeluarga",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagasari.jpg"
+ },
+ "id-nasi-kuning": {
+  "src": "/photos/id-nasi-kuning.webp",
+  "author": "Supardisahabu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasi_Kuning_Daun_Pisang.jpg"
+ },
+ "id-nasi-liwet-solo": {
+  "src": "/photos/id-nasi-liwet-solo.webp",
+  "author": "Atkhun08",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasi_Liwet.jpg"
+ },
+ "id-onde-onde-wijen": {
+  "src": "/photos/id-onde-onde-wijen.webp",
+  "author": "Supardisahabu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Onde-Onde_Wijen.jpg"
+ },
+ "id-papeda-kuah-kuning": {
+  "src": "/photos/id-papeda-kuah-kuning.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Papeda,_Kuah_Kuning,_Ikan_Tude_Bakar_2.jpg"
+ },
+ "id-pecel": {
+  "src": "/photos/id-pecel.webp",
+  "author": "Astari28",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pecel_sayur.jpg"
+ },
+ "id-pepes-tahu": {
+  "src": "/photos/id-pepes-tahu.webp",
+  "author": "Pitchrigi",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:P%C3%A8p%C3%A8s_Tahu.jpg"
+ },
+ "id-perkedel-jagung": {
+  "src": "/photos/id-perkedel-jagung.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Perkedel_jagung.JPG"
+ },
+ "id-perkedel-kentang": {
+  "src": "/photos/id-perkedel-kentang.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Perkedel_kentang_tanpa_daging.JPG"
+ },
+ "id-plecing-kangkung": {
+  "src": "/photos/id-plecing-kangkung.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pelecing_kangkung.JPG"
+ },
+ "id-rempeyek-kacang": {
+  "src": "/photos/id-rempeyek-kacang.webp",
+  "author": "Wiki Farazi",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Rempeyek_kacang_tanah_dan_ikan_bilis_20230421_120933.jpg"
+ },
+ "id-rendang-padang": {
+  "src": "/photos/id-rendang-padang.webp",
+  "author": "Icfam90",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rendang-padang.jpg"
+ },
+ "id-risoles": {
+  "src": "/photos/id-risoles.webp",
+  "author": "RT. Hakimi",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Risoles_dengan_Isi.jpg"
+ },
+ "id-sambal-goreng-kentang": {
+  "src": "/photos/id-sambal-goreng-kentang.webp",
+  "author": "Midori",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambal_goreng_kentang.JPG",
+  "like": {
+   "ms": "sambal goreng kentang kering",
+   "en": "crispy chilli potatoes"
+  }
+ },
+ "id-sambal-ijo": {
+  "src": "/photos/id-sambal-ijo.webp",
+  "author": "Firzafp",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambal_ijo_at_Pagi_Sore_Babat_Supat.jpg"
+ },
+ "id-sambal-kacang": {
+  "src": "/photos/id-sambal-kacang.webp",
+  "author": "Meandkancil2020",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sos_Kacang_(dengan_bumbu_dan_chili).jpg"
+ },
+ "id-sambal-matah": {
+  "src": "/photos/id-sambal-matah.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambal_Matah_Bali.jpg"
+ },
+ "id-sambal-terasi": {
+  "src": "/photos/id-sambal-terasi.webp",
+  "author": "Windi Utari",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SAMBAL_TERASI.jpg"
+ },
+ "id-sekoteng": {
+  "src": "/photos/id-sekoteng.webp",
+  "author": "Midori",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Sekoteng_ginger_drink.JPG"
+ },
+ "id-semur-daging": {
+  "src": "/photos/id-semur-daging.webp",
+  "author": "Fido Cahya",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasi_Semur.jpg"
+ },
+ "id-serabi-solo": {
+  "src": "/photos/id-serabi-solo.webp",
+  "author": "Meursault2004",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Srabi_Solo.jpg"
+ },
+ "id-siomay-bandung": {
+  "src": "/photos/id-siomay-bandung.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Siomay_Bandung.jpg"
+ },
+ "id-soda-gembira": {
+  "src": "/photos/id-soda-gembira.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Es_soda_gembira.JPG"
+ },
+ "id-sop-buntut": {
+  "src": "/photos/id-sop-buntut.webp",
+  "author": "Yasmina Haryono",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sop_Buntut_Oxtail_soup.jpg"
+ },
+ "id-tempe-bacem": {
+  "src": "/photos/id-tempe-bacem.webp",
+  "author": "Midori",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tempe_bacem_lauk_soto_Pak_Marto.JPG"
+ },
+ "id-tumis-bunga-betik": {
+  "src": "/photos/id-tumis-bunga-betik.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sayur_Bunga_Pepaya.JPG"
+ },
+ "id-wedang-jahe": {
+  "src": "/photos/id-wedang-jahe.webp",
+  "author": "Gunawan Kartapranata",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wedang_Jahe.jpg"
+ },
+ "id-wingko": {
+  "src": "/photos/id-wingko.webp",
+  "author": "Danangtrihartanto",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:6._Wingko_Babat_1.jpg"
+ },
  "in-lemon-rice": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Lemon_Rice_-_Perfect_use_of_Left_over_rice.JPG/500px-Lemon_Rice_-_Perfect_use_of_Left_over_rice.JPG",
   "author": "Zeel Patel",

@@ -85,3 +85,5 @@ The list is chosen by hand. Do not add view counts or rankings that were not mea
 - Write recipes in `recipes/library/<COUNTRY>/<type>.txt`. The file name gives the type of food.
 - `recipes/tags.json` holds the hand-picked popular dishes. Those are also packed in the app. `src/data/pairings.json` holds the pairs for Complete Your Meal.
 - Run `node scripts/build-datasets.mjs`, upload the files it names, put their ids in `recipes/drive.json`, run it again, then upload `countries/manifest.json`.
+
+Added on 25 Dec 2026: `countries/ID/` (7 files, 68 Indonesian recipes), new versions of the 7 files in `countries/MY/` (named `_v2`, with the new photos) and `countries/manifest_v2.json`. The server reads the ids in `recipes/drive.json`.

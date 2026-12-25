@@ -1,0 +1,203 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/ID/<name>.json.
+
+@ es-teler | Es Teler | Es Teler (Avocado, Coconut and Jackfruit Ice) | indonesian | drink | Jakarta | Jakarta | 4 | 20 | 0 | easy | milk | Es teler
+> Minuman ais dengan avokado, kelapa muda dan nangka. || An iced drink full of avocado, young coconut and jackfruit.
+- 2 biji avokado masak || 2 ripe avocados
+- 1 biji kelapa muda, isi dan airnya || 1 young coconut, flesh and water
+- 8 ulas nangka, dihiris || 8 jackfruit pieces, sliced
+- 200 ml santan masak yang sejuk || 200 ml cooked coconut milk, chilled
+- 6 sudu besar susu pekat manis || 6 tbsp condensed milk
+- 4 sudu besar sirap gula pandan || 4 tbsp pandan sugar syrup
+- 500 g ais hancur || 500 g crushed ice
++ Korek isi avokado dan kelapa muda dengan sudu. || Scoop out the avocado and young coconut with a spoon.
++ Bahagikan avokado, kelapa dan nangka ke dalam 4 mangkuk. || Divide the avocado, coconut and jackfruit between 4 bowls.
++ Campur santan, air kelapa dan sirap, kemudian tuang. || Mix the coconut milk, coconut water and syrup, then pour over.
++ Letak ais dan siram susu pekat. Hidangkan segera. || Top with ice and drizzle with condensed milk. Serve at once.
+
+@ dawet-ayu | Es Dawet Ayu | Es Dawet Ayu (Pandan Jelly in Coconut Milk) | indonesian | drink | Banjarnegara, Jawa Tengah | Banjarnegara, Central Java | 5 | 20 | 25 | medium | none | Cendol
+> Dawet hijau pandan dalam santan dan gula merah berperisa nangka. || Green pandan jelly in coconut milk and jackfruit palm sugar syrup.
+- 80 g tepung beras || 80 g rice flour
+- 40 g tepung ubi kayu || 40 g tapioca flour
+- 500 ml jus pandan || 500 ml pandan juice
+- 600 ml santan || 600 ml coconut milk
+- 200 g gula merah || 200 g palm sugar
+- 100 g nangka, dipotong halus || 100 g jackfruit, finely cut
+- 1/2 sudu teh garam || 1/2 tsp salt
+- Ais batu || Ice cubes
++ Masak kedua-dua tepung dengan jus pandan sambil dikacau hingga pekat dan jernih. || Cook both flours with the pandan juice, stirring, until thick and glossy.
++ Tekan melalui penapis cendol ke dalam air ais, kemudian toskan. || Press through a cendol sieve into iced water, then drain.
++ Didihkan gula merah dengan 150 ml air dan nangka 5 minit, kemudian sejukkan. || Boil the palm sugar with 150 ml water and the jackfruit for 5 minutes, then cool.
++ Panaskan santan dengan garam hingga hampir mendidih dan sejukkan. || Heat the coconut milk with the salt until almost boiling and cool.
++ Isi gelas dengan sirap, dawet, santan dan ais. || Fill glasses with syrup, jelly, coconut milk and ice.
+
+@ wedang-jahe | Wedang Jahe | Wedang Jahe (Hot Ginger Drink) | indonesian | drink | Jawa | Java | 3 | 5 | 15 | easy | none | Wedang jahe
+> Minuman halia panas dengan gula merah untuk malam yang sejuk. || Hot ginger and palm sugar for a cool evening.
+- 80 g halia tua || 80 g mature ginger
+- 800 ml air || 800 ml water
+- 70 g gula merah || 70 g palm sugar
+- 1 batang serai, diketuk || 1 lemongrass stalk, bruised
+- 1 helai daun pandan || 1 pandan leaf
++ Bakar halia atas api 3 minit hingga wangi, kikis kulit dan ketuk. || Char the ginger over a flame for 3 minutes until fragrant, scrape the skin and bruise.
++ Didihkan air dengan halia, serai dan pandan. || Boil the water with the ginger, lemongrass and pandan.
++ Masukkan gula merah dan reneh 10 minit. || Add the palm sugar and simmer for 10 minutes.
++ Tapis ke dalam cawan dan hidangkan panas. || Strain into mugs and serve hot.
+
+@ bajigur | Bajigur | Bajigur (Hot Coconut and Palm Sugar Drink) | indonesian | drink | Jawa Barat | West Java | 4 | 5 | 15 | easy | none | Bajigur
+> Minuman santan panas Sunda dengan halia dan sedikit kopi. || A hot Sundanese coconut drink with ginger and a little coffee.
+- 800 ml santan cair || 800 ml thin coconut milk
+- 120 g gula merah || 120 g palm sugar
+- 40 g halia, diketuk || 40 g ginger, bruised
+- 1 batang kayu manis || 1 cinnamon stick
+- 2 helai daun pandan || 2 pandan leaves
+- 1 sudu teh serbuk kopi || 1 tsp ground coffee
+- 1/4 sudu teh garam || 1/4 tsp salt
++ Masukkan semua bahan ke dalam periuk. || Put everything in a pot.
++ Panaskan dengan api kecil sambil dikacau hingga gula larut. || Warm on low, stirring, until the sugar dissolves.
++ Reneh 10 minit tanpa mendidih kuat supaya santan tidak pecah. || Simmer for 10 minutes without a hard boil so the coconut milk does not split.
++ Tapis dan hidangkan panas. || Strain and serve hot.
+
+@ bandrek | Bandrek | Bandrek (Sundanese Spiced Ginger Drink) | indonesian | drink | Jawa Barat | West Java | 4 | 10 | 20 | easy | milk | Bandrek
+> Minuman halia berempah yang dihidangkan dengan susu dan kelapa muda. || A spiced ginger drink served with milk and young coconut.
+- 100 g halia, dibakar dan diketuk || 100 g ginger, charred and bruised
+- 1 liter air || 1 litre water
+- 120 g gula merah || 120 g palm sugar
+- 1 batang kayu manis || 1 cinnamon stick
+- 4 kuntum bunga cengkih || 4 cloves
+- 1/2 sudu teh lada hitam || 1/2 tsp black peppercorns
+- 1 batang serai, diketuk || 1 lemongrass stalk, bruised
+- 4 sudu besar susu pekat manis || 4 tbsp condensed milk
+- 100 g isi kelapa muda || 100 g young coconut flesh
++ Didihkan air dengan halia, serai dan semua rempah. || Boil the water with the ginger, lemongrass and all the spices.
++ Masukkan gula merah dan reneh 15 minit. || Add the palm sugar and simmer for 15 minutes.
++ Tapis ke dalam gelas tahan panas. || Strain into heatproof glasses.
++ Tambah kelapa muda dan susu pekat, kemudian kacau. || Add the young coconut and condensed milk, then stir.
+
+@ sekoteng | Sekoteng | Sekoteng (Ginger Drink with Peanuts and Bread) | indonesian | drink | Jawa Tengah | Central Java | 4 | 15 | 30 | easy | peanut,gluten,milk | Sekoteng
+> Air halia panas berisi kacang, sagu mutiara dan kiub roti. || Hot ginger drink with peanuts, sago pearls and bread cubes.
+- 80 g halia, diketuk || 80 g ginger, bruised
+- 1 liter air || 1 litre water
+- 120 g gula || 120 g sugar
+- 1 batang serai dan 1 helai daun pandan || 1 lemongrass stalk and 1 pandan leaf
+- 50 g sagu mutiara || 50 g sago pearls
+- 50 g kacang hijau || 50 g mung beans
+- 60 g kacang tanah sangrai || 60 g roasted peanuts
+- 2 keping roti putih, dipotong kiub || 2 slices white bread, cubed
+- 4 sudu besar susu pekat manis || 4 tbsp condensed milk
++ Rebus kacang hijau 25 minit hingga lembut dan rebus sagu hingga jernih. Toskan kedua-duanya. || Boil the mung beans for 25 minutes until soft and the sago until clear. Drain both.
++ Didihkan air dengan halia, serai, pandan dan gula 15 minit, kemudian tapis. || Boil the water with the ginger, lemongrass, pandan and sugar for 15 minutes, then strain.
++ Bahagikan kacang hijau, sagu, kacang tanah dan roti ke dalam mangkuk. || Divide the mung beans, sago, peanuts and bread between bowls.
++ Tuang air halia panas dan siram susu pekat. || Pour over the hot ginger drink and drizzle with condensed milk.
+
+@ kunyit-asam | Jamu Kunyit Asam | Jamu Kunyit Asam (Turmeric and Tamarind Drink) | indonesian | drink | Jawa | Java | 5 | 15 | 20 | easy | none | Jamu
+> Minuman tradisional kunyit dan asam jawa yang menyegarkan. || A refreshing traditional drink of turmeric and tamarind.
+- 150 g kunyit segar || 150 g fresh turmeric
+- 60 g asam jawa || 60 g tamarind pulp
+- 120 g gula merah || 120 g palm sugar
+- 1.2 liter air || 1.2 litres water
+- 1/4 sudu teh garam || 1/4 tsp salt
++ Kikis dan hiris kunyit. Pakai sarung tangan kerana warnanya melekat. || Scrape and slice the turmeric. Wear gloves because it stains.
++ Kisar kunyit dengan 300 ml air. || Blend the turmeric with 300 ml of the water.
++ Didihkan bersama baki air, asam jawa, gula merah dan garam 15 minit dengan api kecil. || Boil with the remaining water, tamarind, palm sugar and salt for 15 minutes on low.
++ Tapis dan sejukkan. Simpan dalam peti sejuk dan habiskan dalam 3 hari. || Strain and cool. Keep chilled and finish within 3 days.
+
+@ beras-kencur | Jamu Beras Kencur | Jamu Beras Kencur (Rice and Sand Ginger Drink) | indonesian | drink | Jawa | Java | 5 | 130 | 15 | easy | none | 
+> Minuman beras dan cekur yang lembut dan manis. || A smooth, sweet drink of rice and sand ginger.
+- 100 g beras, direndam 2 jam || 100 g rice, soaked for 2 hours
+- 80 g cekur || 80 g sand ginger
+- 20 g halia || 20 g ginger
+- 150 g gula merah || 150 g palm sugar
+- 1 sudu besar air asam jawa || 1 tbsp tamarind juice
+- 1.2 liter air || 1.2 litres water
+- 1/4 sudu teh garam || 1/4 tsp salt
++ Toskan beras. Kisar dengan cekur, halia dan 400 ml air hingga halus. || Drain the rice. Blend with the sand ginger, ginger and 400 ml of the water until smooth.
++ Tapis dengan kain bersih dan perah semua sarinya. || Strain through a clean cloth and squeeze out all the liquid.
++ Didihkan baki air dengan gula merah, asam dan garam. || Boil the remaining water with the palm sugar, tamarind and salt.
++ Masukkan sari beras dan masak 5 minit sambil dikacau hingga mendidih semula. || Add the rice liquid and cook for 5 minutes, stirring, until it boils again.
++ Sejukkan dan hidangkan dengan ais. Habiskan dalam 2 hari. || Cool and serve over ice. Finish within 2 days.
+
+@ es-jeruk | Es Jeruk Peras | Es Jeruk (Iced Squeezed Orange Drink) | indonesian | drink | Seluruh Indonesia | Nationwide | 2 | 10 | 0 | easy | none | 
+> Perahan limau manis segar dengan ais, teman nasi goreng. || Fresh squeezed orange over ice, the classic partner of fried rice.
+- 6 biji limau mandarin atau limau manis || 6 mandarins or oranges
+- 2 sudu besar gula || 2 tbsp sugar
+- 150 ml air suam || 150 ml warm water
+- Secubit garam || A pinch of salt
+- Ais batu || Ice cubes
++ Larutkan gula dan garam dalam air suam. || Dissolve the sugar and salt in the warm water.
++ Belah limau dan perah jusnya. Buang biji. || Halve the fruit and squeeze the juice. Remove the seeds.
++ Campur jus dengan air gula. || Mix the juice with the sweet water.
++ Tuang ke dalam gelas berisi ais dan hidangkan segera. || Pour into glasses of ice and serve at once.
+
+@ jus-alpukat | Jus Avokado | Jus Alpukat (Avocado and Chocolate Shake) | indonesian | drink | Seluruh Indonesia | Nationwide | 2 | 10 | 0 | easy | milk | 
+> Jus avokado pekat dengan jalur susu coklat. || Thick avocado shake with ribbons of chocolate milk.
+- 2 biji avokado masak || 2 ripe avocados
+- 250 ml susu segar sejuk || 250 ml cold milk
+- 3 sudu besar susu pekat manis || 3 tbsp condensed milk
+- 1 cawan ais batu || 1 cup ice cubes
+- 4 sudu besar susu pekat coklat || 4 tbsp chocolate condensed milk
++ Belah avokado, buang biji dan korek isinya. || Halve the avocados, remove the stones and scoop out the flesh.
++ Kisar avokado, susu, susu pekat dan ais hingga licin. || Blend the avocado, milk, condensed milk and ice until smooth.
++ Lorekkan susu coklat di dinding dalam gelas. || Drizzle the chocolate milk around the inside of the glasses.
++ Tuang jus dan minum segera sebelum warnanya berubah. || Pour in the shake and drink at once before it darkens.
+
+@ es-kelapa-muda | Es Kelapa Muda | Es Kelapa Muda (Iced Young Coconut) | indonesian | drink | Seluruh Indonesia | Nationwide | 3 | 15 | 5 | easy | none | 
+> Air dan isi kelapa muda dengan sirap gula merah dan limau. || Young coconut water and flesh with palm sugar syrup and lime.
+- 2 biji kelapa muda || 2 young coconuts
+- 60 g gula merah || 60 g palm sugar
+- 60 ml air || 60 ml water
+- 1 biji limau nipis || 1 lime
+- Ais batu || Ice cubes
++ Didihkan gula merah dengan air hingga larut, tapis dan sejukkan. || Boil the palm sugar with the water until dissolved, strain and cool.
++ Tuang air kelapa ke dalam jag melalui penapis. || Pour the coconut water into a jug through a sieve.
++ Kerok isi kelapa muda menjadi jalur panjang. || Scrape the young coconut flesh into long strips.
++ Campur semuanya dengan jus limau dan sirap, kemudian hidangkan dengan ais. || Mix everything with the lime juice and syrup, then serve over ice.
+
+@ kopi-tubruk | Kopi Tubruk | Kopi Tubruk (Unfiltered Javanese Coffee) | indonesian | drink | Jawa dan Bali | Java and Bali | 1 | 1 | 5 | easy | none | Kopi tubruk
+> Kopi pekat yang dibancuh terus dalam cawan tanpa ditapis. || Strong coffee brewed straight in the glass with no filter.
+- 2 sudu teh penuh serbuk kopi halus || 2 heaped tsp finely ground coffee
+- 1 sudu teh gula || 1 tsp sugar
+- 180 ml air mendidih || 180 ml boiling water
+- 1 keping kecil kayu manis, boleh ditinggalkan || 1 small piece of cinnamon, optional
++ Masukkan kopi, gula dan kayu manis ke dalam gelas tahan panas. || Put the coffee, sugar and cinnamon in a heatproof glass.
++ Tuang air mendidih hingga penuh. || Fill up with the boiling water.
++ Kacau rata dan tutup 4 minit. || Stir well and cover for 4 minutes.
++ Tunggu serbuk mendap ke bawah dan minum tanpa mengacau lagi. || Wait for the grounds to sink and drink without stirring again.
+
+@ es-doger | Es Doger | Es Doger (Pink Coconut Ice) | indonesian | drink | Bandung, Jawa Barat | Bandung, West Java | 5 | 250 | 30 | medium | milk,gluten | Es doger
+> Ais santan merah jambu dengan pulut hitam, sagu dan roti. || Pink coconut ice with black sticky rice, sago pearls and bread.
+- 600 ml santan || 600 ml coconut milk
+- 120 g gula || 120 g sugar
+- 3 sudu besar sirap merah || 3 tbsp red syrup
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 80 g pulut hitam masak || 80 g cooked black glutinous rice
+- 50 g sagu mutiara, direbus || 50 g sago pearls, boiled
+- 1 biji avokado, dipotong || 1 avocado, cubed
+- 2 keping roti putih, dipotong kiub || 2 slices white bread, cubed
+- 5 sudu besar susu pekat manis || 5 tbsp condensed milk
++ Panaskan santan, gula dan garam hingga gula larut, kemudian sejukkan. || Warm the coconut milk, sugar and salt until the sugar dissolves, then cool.
++ Kacau masuk sirap merah dan bekukan 4 jam. Kikis dengan garpu setiap jam. || Stir in the red syrup and freeze for 4 hours. Scrape with a fork every hour.
++ Bahagikan pulut hitam, sagu, avokado dan roti ke dalam gelas. || Divide the black rice, sago, avocado and bread between glasses.
++ Letak ais santan di atas dan siram susu pekat. || Top with the coconut ice and drizzle with condensed milk.
+
+@ kopi-gula-aren | Es Kopi Susu Gula Aren | Es Kopi Susu Gula Aren (Iced Palm Sugar Latte) | indonesian | drink | Jakarta | Jakarta | 2 | 5 | 8 | easy | milk | 
+> Kopi susu ais moden dengan sirap gula aren berlapis. || A modern iced milk coffee layered with palm sugar syrup.
+- 80 g gula aren atau gula merah || 80 g palm sugar
+- 60 ml air || 60 ml water
+- 1 helai daun pandan || 1 pandan leaf
+- 80 ml espreso atau kopi sangat pekat || 80 ml espresso or very strong coffee
+- 300 ml susu segar sejuk || 300 ml cold milk
+- Ais batu || Ice cubes
++ Didihkan gula, air dan pandan 5 minit hingga menjadi sirap, kemudian sejukkan. || Boil the palm sugar, water and pandan for 5 minutes into a syrup, then cool.
++ Sudukan sirap ke dalam dua gelas dan penuhkan dengan ais. || Spoon the syrup into two glasses and fill with ice.
++ Tuang susu perlahan-lahan. || Pour in the milk slowly.
++ Tuang kopi di atas dan kacau sebelum diminum. || Pour the coffee on top and stir before drinking.
+
+@ soda-gembira | Soda Gembira | Soda Gembira (Pink Milk Soda) | indonesian | drink | Seluruh Indonesia | Nationwide | 2 | 5 | 0 | easy | milk | Soda gembira
+> Air soda, sirap merah dan susu pekat yang berbuih merah jambu. || Soda water, red syrup and condensed milk that fizz up pink.
+- 4 sudu besar sirap merah berperisa ros || 4 tbsp rose flavoured red syrup
+- 4 sudu besar susu pekat manis || 4 tbsp condensed milk
+- 500 ml air soda sejuk || 500 ml cold soda water
+- Ais batu || Ice cubes
++ Bahagikan sirap ke dalam dua gelas tinggi. || Divide the syrup between two tall glasses.
++ Masukkan ais dan susu pekat. || Add the ice and condensed milk.
++ Tuang air soda perlahan-lahan kerana ia cepat berbuih. || Pour in the soda water slowly because it foams quickly.
++ Kacau dari bawah dan hidangkan segera. || Stir from the bottom and serve at once.

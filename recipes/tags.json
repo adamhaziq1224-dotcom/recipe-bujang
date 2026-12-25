@@ -95,7 +95,32 @@
   "us-caesar-salad",
   "us-buffalo-wings",
   "us-apple-pie",
-  "us-brownies"
+  "us-brownies",
+  "id-rendang-padang",
+  "id-nasi-kuning",
+  "id-mi-ayam",
+  "id-ketoprak",
+  "id-lontong-sayur",
+  "id-perkedel-kentang",
+  "id-tempe-bacem",
+  "id-cap-cai",
+  "id-pecel",
+  "id-klepon",
+  "id-lapis-legit",
+  "id-bubur-sumsum",
+  "id-kolak-pisang",
+  "id-es-teler",
+  "id-wedang-jahe",
+  "id-jus-alpukat",
+  "id-kopi-gula-aren",
+  "id-es-jeruk",
+  "id-lumpia-semarang",
+  "id-batagor",
+  "id-martabak-telur",
+  "id-risoles",
+  "id-sop-buntut",
+  "id-sambal-matah",
+  "id-sambal-terasi"
  ],
  "festive": [
   "my-rendang-daging",
@@ -113,7 +138,11 @@
   "id-opor-ayam",
   "sa-maamoul",
   "kr-japchae",
-  "in-gajar-halwa"
+  "in-gajar-halwa",
+  "id-rendang-padang",
+  "id-lapis-legit",
+  "id-nasi-kuning",
+  "id-sambal-goreng-kentang"
  ],
  "cafe": [
   "my-kopi-gula-melaka",
@@ -134,7 +163,8 @@
   "fr-cookie-croissant",
   "us-dirty-matcha",
   "us-chocolate-frappe",
-  "us-cromboloni"
+  "us-cromboloni",
+  "id-kopi-gula-aren"
  ],
  "traditional": [
   "my-kuih-seri-muka",
@@ -154,6 +184,10 @@
   "my-manok-pansuh",
   "my-gulai-tempoyak-patin",
   "my-singgang-ikan",
-  "my-sambal-hitam"
+  "my-sambal-hitam",
+  "id-klepon",
+  "id-getuk",
+  "id-kunyit-asam",
+  "id-beras-kencur"
  ]
 }

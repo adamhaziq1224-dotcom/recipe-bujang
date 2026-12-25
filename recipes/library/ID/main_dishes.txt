@@ -1,0 +1,201 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/ID/<name>.json.
+
+@ rendang-padang | Rendang Padang | Rendang Padang (Dry Beef Rendang) | indonesian | meat | Padang, Sumatera Barat | Padang, West Sumatra | 6 | 25 | 210 | medium | none | Rendang
+> Daging dimasak perlahan dalam santan dan rempah hingga kering dan hitam manis. || Beef cooked slowly in coconut milk and spices until dry and dark.
+- 1 kg daging lembu, potong besar || 1 kg beef, in large pieces
+- 1 liter santan pekat || 1 litre thick coconut milk
+- 150 g cili merah || 150 g red chillies
+- 12 biji bawang merah || 12 shallots
+- 6 ulas bawang putih || 6 garlic cloves
+- 4 cm halia dan 4 cm lengkuas || 4 cm ginger and 4 cm galangal
+- 2 batang serai, diketuk || 2 lemongrass stalks, bruised
+- 4 helai daun limau purut dan 1 helai daun kunyit || 4 makrut lime leaves and 1 turmeric leaf
+- 2 sudu teh garam || 2 tsp salt
++ Kisar cili, bawang merah, bawang putih, halia dan lengkuas hingga halus. || Blend the chillies, shallots, garlic, ginger and galangal to a fine paste.
++ Didihkan santan bersama bahan kisar, serai dan daun sambil dikacau supaya tidak pecah minyak awal. || Bring the coconut milk, paste, lemongrass and leaves to a boil, stirring so it does not split early.
++ Masukkan daging dan garam, kemudian reneh tanpa tutup 2 jam dan kacau sekali-sekala. || Add the beef and salt, then simmer uncovered for 2 hours, stirring now and then.
++ Kecilkan api dan kacau lebih kerap 1 jam lagi hingga kuah kering dan daging bertukar perang gelap. || Lower the heat and stir more often for 1 more hour until dry and the beef is dark brown.
+
+@ nasi-kuning | Nasi Kuning | Nasi Kuning (Yellow Coconut Rice) | indonesian | rice | Jawa dan Sulawesi | Java and Sulawesi | 4 | 10 | 30 | easy | none | Nasi kuning
+> Nasi santan berwarna kunyit untuk hari jadi dan kenduri. || Turmeric coconut rice for birthdays and celebrations.
+- 400 g beras, dibasuh || 400 g rice, washed
+- 400 ml santan || 400 ml coconut milk
+- 200 ml air || 200 ml water
+- 1 sudu teh serbuk kunyit || 1 tsp ground turmeric
+- 1 batang serai, diketuk || 1 lemongrass stalk, bruised
+- 2 helai daun salam atau daun limau purut || 2 Indonesian bay leaves or makrut lime leaves
+- 1 sudu teh garam || 1 tsp salt
+- 1 sudu teh jus limau nipis || 1 tsp lime juice
++ Masukkan semua bahan ke dalam periuk nasi dan kacau rata. || Put everything in a rice cooker and stir well.
++ Masak seperti nasi biasa. || Cook as for plain rice.
++ Biarkan 10 minit dengan penutup tertutup selepas masak. || Leave covered for 10 minutes once done.
++ Buang serai dan daun, kemudian gembur nasi dan hidangkan. || Remove the lemongrass and leaves, then fluff and serve.
+
+@ ayam-taliwang | Ayam Taliwang | Ayam Taliwang (Lombok Spicy Grilled Chicken) | indonesian | meat | Lombok, Nusa Tenggara Barat | Lombok, West Nusa Tenggara | 4 | 25 | 45 | medium | shellfish | Ayam taliwang
+> Ayam muda bakar yang disapu sambal pedas berbau belacan. || Grilled young chicken brushed with a hot chilli and shrimp paste sauce.
+- 1 ekor ayam (1.2 kg), dibelah dan diratakan || 1 chicken (1.2 kg), split and flattened
+- 10 tangkai cili kering, direndam || 10 dried chillies, soaked
+- 5 tangkai cili padi || 5 bird's eye chillies
+- 8 biji bawang merah || 8 shallots
+- 5 ulas bawang putih || 5 garlic cloves
+- 1 sudu teh belacan bakar || 1 tsp toasted shrimp paste
+- 2 cm cekur || 2 cm sand ginger
+- 1 biji tomato || 1 tomato
+- 1 sudu besar gula merah || 1 tbsp palm sugar
+- 1 sudu teh garam || 1 tsp salt
+- 4 sudu besar minyak || 4 tbsp oil
++ Kisar cili, bawang, belacan, cekur dan tomato, kemudian tumis dengan minyak 8 minit hingga naik minyak. || Blend the chillies, shallots, garlic, shrimp paste, sand ginger and tomato, then fry in the oil for 8 minutes until it separates.
++ Masukkan gula merah dan garam. Asingkan separuh sambal untuk dihidangkan. || Add the palm sugar and salt. Set half of the sauce aside for serving.
++ Lumur ayam dengan baki sambal dan perap 1 jam di dalam peti sejuk. || Coat the chicken in the remaining sauce and chill for 1 hour.
++ Bakar 35 hingga 40 minit sambil dibalikkan sehingga jus ayam jernih. || Grill for 35 to 40 minutes, turning, until the juices run clear.
++ Hidangkan dengan sambal yang diasingkan. || Serve with the sauce you set aside.
+
+@ ikan-bakar-jimbaran | Ikan Bakar Jimbaran | Jimbaran Grilled Fish | indonesian | seafood | Jimbaran, Bali | Jimbaran, Bali | 4 | 20 | 20 | medium | fish,shellfish,gluten,soy,milk | Ikan bakar
+> Ikan bakar arang dengan sapuan kicap manis dan rempah Bali. || Charcoal grilled fish glazed with sweet soy and Balinese spices.
+- 1 ekor ikan merah (1 kg), dibelah || 1 snapper fish (1 kg), butterflied
+- 6 biji bawang merah || 6 shallots
+- 4 ulas bawang putih || 4 garlic cloves
+- 4 tangkai cili merah || 4 red chillies
+- 2 cm kunyit dan 2 cm halia || 2 cm turmeric and 2 cm ginger
+- 1/2 sudu teh belacan bakar || 1/2 tsp toasted shrimp paste
+- 3 sudu besar kicap manis || 3 tbsp sweet soy sauce
+- 2 sudu besar mentega cair || 2 tbsp melted butter
+- 1 biji limau nipis || 1 lime
+- 1 sudu teh garam || 1 tsp salt
++ Kisar bawang, cili, kunyit, halia dan belacan, kemudian tumis 6 minit hingga wangi. || Blend the shallots, garlic, chillies, turmeric, ginger and shrimp paste, then fry for 6 minutes until fragrant.
++ Campurkan dengan kicap manis dan mentega. || Mix in the sweet soy sauce and butter.
++ Lumur ikan dengan garam dan jus limau, kemudian sapu bahan tumis. || Rub the fish with salt and lime juice, then brush with the spice mix.
++ Bakar 8 hingga 10 minit setiap bahagian sambil disapu lagi hingga isi ikan putih dan mudah terlerai. || Grill for 8 to 10 minutes on each side, brushing often, until the flesh is white and flakes easily.
+
+@ semur-daging | Semur Daging | Semur Daging (Sweet Soy Beef Stew) | indonesian | meat | Jakarta dan Jawa | Jakarta and Java | 5 | 15 | 90 | easy | gluten,soy,nuts | Semur (Indonesian stew)
+> Rebusan daging lembut dalam kuah kicap manis dan pala. || Tender beef stewed in sweet soy sauce and nutmeg.
+- 700 g daging lembu, potong dadu || 700 g beef, cubed
+- 8 biji bawang merah || 8 shallots
+- 4 ulas bawang putih || 4 garlic cloves
+- 3 biji buah keras || 3 candlenuts
+- 6 sudu besar kicap manis || 6 tbsp sweet soy sauce
+- 1/2 sudu teh buah pala parut || 1/2 tsp grated nutmeg
+- 3 kuntum bunga cengkih || 3 cloves
+- 2 biji ubi kentang, dibelah || 2 potatoes, cut in chunks
+- 800 ml air || 800 ml water
+- 1 sudu teh garam || 1 tsp salt
+- 3 sudu besar minyak || 3 tbsp oil
++ Kisar bawang merah, bawang putih dan buah keras, kemudian tumis dengan minyak 5 minit. || Blend the shallots, garlic and candlenuts, then fry in the oil for 5 minutes.
++ Masukkan daging dan kacau hingga berubah warna. || Add the beef and stir until it changes colour.
++ Tambah kicap manis, pala, cengkih, garam dan air. Reneh bertutup 1 jam. || Add the sweet soy sauce, nutmeg, cloves, salt and water. Simmer covered for 1 hour.
++ Masukkan ubi kentang dan masak 20 minit lagi hingga daging empuk dan kuah pekat. || Add the potatoes and cook for 20 more minutes until the beef is tender and the gravy thick.
+
+@ mi-ayam | Mi Ayam | Mie Ayam (Noodles with Soy Chicken) | indonesian | noodles | Jawa | Java | 3 | 20 | 25 | easy | gluten,soy | Mie ayam
+> Mi kenyal dengan ayam kicap manis dan sawi rebus. || Springy noodles topped with sweet soy chicken and mustard greens.
+- 400 g mi kuning segar || 400 g fresh yellow noodles
+- 300 g isi paha ayam, potong dadu kecil || 300 g chicken thigh, finely diced
+- 4 ulas bawang putih, dicincang || 4 garlic cloves, chopped
+- 2 cm halia, dicincang || 2 cm ginger, chopped
+- 100 g cendawan butang, dihiris || 100 g button mushrooms, sliced
+- 4 sudu besar kicap manis || 4 tbsp sweet soy sauce
+- 1 sudu besar kicap masin || 1 tbsp light soy sauce
+- 1 ikat sawi || 1 bunch mustard greens
+- 750 ml air rebusan ayam || 750 ml chicken stock
+- 2 batang daun bawang, dihiris || 2 spring onions, sliced
+- 4 sudu besar minyak || 4 tbsp oil
++ Tumis bawang putih dan halia dengan separuh minyak, kemudian masak ayam 4 minit. || Fry the garlic and ginger in half the oil, then cook the chicken for 4 minutes.
++ Tambah cendawan, kicap manis dan 150 ml air rebusan. Reneh 12 minit. || Add the mushrooms, sweet soy sauce and 150 ml of the stock. Simmer for 12 minutes.
++ Rebus mi dan sawi hingga masak, kemudian toskan. || Boil the noodles and greens until done, then drain.
++ Gaul mi dengan kicap masin dan baki minyak dalam mangkuk. || Toss the noodles with the light soy sauce and remaining oil in bowls.
++ Letak ayam, sawi dan daun bawang di atas. Hidangkan dengan baki sup panas. || Top with the chicken, greens and spring onions. Serve with the remaining hot stock.
+
+@ nasi-liwet-solo | Nasi Liwet Solo | Nasi Liwet Solo (Savoury Coconut Rice) | indonesian | rice | Surakarta, Jawa Tengah | Surakarta, Central Java | 5 | 25 | 50 | medium | egg | Nasi liwet
+> Nasi santan lembut dengan ayam suwir, telur dan sayur labu siam. || Soft coconut rice with shredded chicken, egg and chayote.
+- 400 g beras, dibasuh || 400 g rice, washed
+- 800 ml santan cair || 800 ml thin coconut milk
+- 400 g dada ayam || 400 g chicken breast
+- 4 biji telur rebus || 4 boiled eggs
+- 1 biji labu siam, dihiris halus || 1 chayote, cut in matchsticks
+- 200 ml santan pekat || 200 ml thick coconut milk
+- 3 helai daun salam || 3 Indonesian bay leaves
+- 2 batang serai, diketuk || 2 lemongrass stalks, bruised
+- 5 biji bawang merah, dihiris || 5 shallots, sliced
+- 2 tangkai cili merah, dihiris || 2 red chillies, sliced
+- 2 sudu teh garam || 2 tsp salt
++ Reneh ayam dalam santan cair dengan daun salam, serai dan 1 sudu teh garam selama 20 minit. || Simmer the chicken in the thin coconut milk with the bay leaves, lemongrass and 1 tsp of the salt for 20 minutes.
++ Angkat dan carik ayam. Gunakan 600 ml santan tadi untuk memasak nasi. || Lift out and shred the chicken. Use 600 ml of that coconut milk to cook the rice.
++ Reneh labu siam, bawang, cili dan baki garam dalam santan pekat 12 minit. || Simmer the chayote, shallots, chillies and remaining salt in the thick coconut milk for 12 minutes.
++ Hidangkan nasi dengan sayur, ayam carik dan telur rebus. || Serve the rice with the vegetables, shredded chicken and eggs.
+
+@ ketoprak | Ketoprak Jakarta | Ketoprak (Tofu and Rice Noodles in Peanut Sauce) | indonesian | noodles | Jakarta | Jakarta | 3 | 20 | 15 | easy | peanut,soy,gluten | Ketoprak
+> Tauhu goreng, bihun dan nasi impit dalam kuah kacang bawang putih. || Fried tofu, rice vermicelli and rice cakes in garlicky peanut sauce.
+- 300 g tauhu keras || 300 g firm tofu
+- 100 g bihun kering || 100 g dried rice vermicelli
+- 200 g nasi impit, dipotong || 200 g compressed rice cake, cubed
+- 150 g taugeh || 150 g bean sprouts
+- 150 g kacang tanah goreng || 150 g fried peanuts
+- 3 ulas bawang putih || 3 garlic cloves
+- 3 tangkai cili padi || 3 bird's eye chillies
+- 2 sudu besar gula merah || 2 tbsp palm sugar
+- 1 sudu besar air asam jawa || 1 tbsp tamarind juice
+- 3 sudu besar kicap manis || 3 tbsp sweet soy sauce
+- 1/2 sudu teh garam || 1/2 tsp salt
+- Minyak untuk menggoreng || Oil for frying
++ Goreng tauhu hingga kuning keemasan dan potong. || Fry the tofu until golden, then cut into pieces.
++ Rendam bihun dalam air panas 5 minit dan toskan. Celur taugeh 30 saat. || Soak the vermicelli in hot water for 5 minutes and drain. Blanch the bean sprouts for 30 seconds.
++ Kisar kacang, bawang putih, cili, gula merah, air asam dan garam dengan 200 ml air suam. || Blend the peanuts, garlic, chillies, palm sugar, tamarind and salt with 200 ml warm water.
++ Susun nasi impit, bihun, taugeh dan tauhu, kemudian tuang kuah kacang dan kicap manis. || Arrange the rice cake, vermicelli, bean sprouts and tofu, then pour over the peanut sauce and sweet soy sauce.
+
+@ lontong-sayur | Lontong Sayur | Lontong Sayur (Rice Cakes in Vegetable Curry) | indonesian | breakfast | Jakarta dan Sumatera | Jakarta and Sumatra | 4 | 20 | 35 | medium | egg,shellfish,nuts | Lontong
+> Sarapan nasi impit dalam kuah lodeh labu siam yang berlemak. || A breakfast of rice cakes in a creamy chayote curry.
+- 500 g lontong atau nasi impit || 500 g compressed rice cake
+- 2 biji labu siam, dihiris halus || 2 chayotes, cut in matchsticks
+- 100 g kacang panjang, dipotong || 100 g long beans, cut up
+- 4 biji telur rebus || 4 boiled eggs
+- 700 ml santan || 700 ml coconut milk
+- 6 biji bawang merah || 6 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 6 tangkai cili merah || 6 red chillies
+- 3 biji buah keras || 3 candlenuts
+- 2 sudu besar udang kering || 2 tbsp dried shrimp
+- 1 sudu teh garam || 1 tsp salt
+- 3 sudu besar minyak || 3 tbsp oil
++ Kisar bawang, cili, buah keras dan udang kering. || Blend the shallots, garlic, chillies, candlenuts and dried shrimp.
++ Tumis bahan kisar dengan minyak 6 minit hingga wangi. || Fry the paste in the oil for 6 minutes until fragrant.
++ Tuang santan, masukkan labu siam dan garam, kemudian reneh 12 minit. || Pour in the coconut milk, add the chayote and salt, then simmer for 12 minutes.
++ Masukkan kacang panjang dan telur, masak 5 minit lagi. || Add the long beans and eggs and cook for 5 more minutes.
++ Tuang ke atas lontong yang dipotong. || Ladle over the cut rice cakes.
+
+@ bebek-goreng | Itik Goreng Madura | Bebek Goreng Madura (Spiced Fried Duck) | indonesian | meat | Madura, Jawa Timur | Madura, East Java | 4 | 20 | 110 | medium | nuts | 
+> Itik direneh dalam rempah hingga empuk, kemudian digoreng garing. || Duck simmered in spices until tender, then fried until crisp.
+- 1 ekor itik (1.5 kg), dipotong 4 || 1 duck (1.5 kg), quartered
+- 10 biji bawang merah || 10 shallots
+- 6 ulas bawang putih || 6 garlic cloves
+- 4 cm kunyit || 4 cm turmeric
+- 3 cm halia dan 3 cm lengkuas || 3 cm ginger and 3 cm galangal
+- 4 biji buah keras || 4 candlenuts
+- 1 sudu besar serbuk ketumbar || 1 tbsp ground coriander
+- 2 batang serai, diketuk || 2 lemongrass stalks, bruised
+- 2 sudu teh garam || 2 tsp salt
+- 1 liter air || 1 litre water
+- Minyak untuk menggoreng || Oil for frying
++ Kisar bawang, kunyit, halia, lengkuas, buah keras dan ketumbar. || Blend the shallots, garlic, turmeric, ginger, galangal, candlenuts and coriander.
++ Reneh itik dengan bahan kisar, serai, garam dan air secara bertutup 90 minit hingga empuk. || Simmer the duck with the paste, lemongrass, salt and water, covered, for 90 minutes until tender.
++ Angkat itik dan toskan. Pekatkan baki rempah atas api sederhana. || Lift out the duck and drain. Reduce the remaining spices over medium heat.
++ Goreng itik dalam minyak panas 6 hingga 8 minit hingga garing. || Fry the duck in hot oil for 6 to 8 minutes until crisp.
++ Goreng baki rempah sebentar dan tabur di atas itik. || Fry the reduced spices briefly and spoon over the duck.
+
+@ papeda-kuah-kuning | Papeda Ikan Kuah Kuning | Papeda with Yellow Fish Soup | indonesian | seafood | Papua dan Maluku | Papua and Maluku | 4 | 20 | 30 | medium | fish | Papeda (food)
+> Bubur sagu likat yang dimakan dengan ikan berkuah kunyit masam. || Sticky sago porridge eaten with fish in a sour turmeric broth.
+- 200 g tepung sagu || 200 g sago starch
+- 1.2 liter air mendidih dan 200 ml air sejuk || 1.2 litres boiling water and 200 ml cold water
+- 600 g ikan tongkol, dipotong || 600 g mackerel tuna, in steaks
+- 6 biji bawang merah || 6 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 4 cm kunyit || 4 cm turmeric
+- 2 cm halia || 2 cm ginger
+- 1 batang serai, diketuk || 1 lemongrass stalk, bruised
+- 1 genggam daun selasih || 1 handful lemon basil
+- 2 biji limau nipis || 2 limes
+- 2 sudu teh garam || 2 tsp salt
+- 2 sudu besar minyak || 2 tbsp oil
++ Kisar bawang, kunyit dan halia, kemudian tumis dengan minyak dan serai 5 minit. || Blend the shallots, garlic, turmeric and ginger, then fry with the oil and lemongrass for 5 minutes.
++ Tuang 800 ml air mendidih, masukkan ikan dan garam, kemudian reneh 12 minit. || Pour in 800 ml of the boiling water, add the fish and salt, then simmer for 12 minutes.
++ Masukkan daun selasih dan jus limau, kemudian tutup api. || Add the basil and lime juice, then turn off the stove.
++ Bancuh sagu dengan air sejuk. Tuang baki air mendidih sambil dikacau laju hingga jernih dan likat. || Mix the sago with the cold water. Pour in the remaining boiling water while stirring fast until clear and sticky.
++ Gulung papeda dengan garpu dan hidangkan bersama ikan dan kuahnya. || Roll the papeda with a fork and serve with the fish and its broth.

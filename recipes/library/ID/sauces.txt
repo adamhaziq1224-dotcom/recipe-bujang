@@ -1,0 +1,79 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/ID/<name>.json.
+
+@ sambal-matah | Sambal Matah | Sambal Matah (Raw Balinese Sambal) | indonesian | sauce | Bali | Bali | 6 | 15 | 2 | easy | shellfish | Sambal matah
+> Sambal mentah bawang dan serai yang disiram minyak kelapa panas. || A raw shallot and lemongrass sambal dressed in hot coconut oil.
+- 12 biji bawang merah, dihiris nipis || 12 shallots, thinly sliced
+- 8 tangkai cili padi, dihiris || 8 bird's eye chillies, sliced
+- 3 batang serai, bahagian putih dihiris halus || 3 lemongrass stalks, white part finely sliced
+- 4 helai daun limau purut, dihiris halus || 4 makrut lime leaves, finely sliced
+- 1/2 sudu teh belacan bakar || 1/2 tsp toasted shrimp paste
+- 1 sudu teh garam || 1 tsp salt
+- 1 biji limau nipis || 1 lime
+- 5 sudu besar minyak kelapa || 5 tbsp coconut oil
++ Gaul bawang, cili, serai dan daun limau dalam mangkuk tahan panas. || Mix the shallots, chillies, lemongrass and lime leaves in a heatproof bowl.
++ Ramas dengan garam dan belacan. || Rub in the salt and shrimp paste.
++ Panaskan minyak kelapa dan tuang ke atas bahan. || Heat the coconut oil and pour it over.
++ Perah limau, gaul dan hidangkan segera. || Squeeze in the lime, mix and serve at once.
+
+@ sambal-terasi | Sambal Terasi | Sambal Terasi (Cooked Shrimp Paste Sambal) | indonesian | sauce | Jawa | Java | 8 | 10 | 15 | easy | shellfish | Sambal
+> Sambal tomato tumis dengan terasi untuk ayam goreng dan lalapan. || Fried tomato and shrimp paste sambal for fried chicken and raw vegetables.
+- 10 tangkai cili merah || 10 red chillies
+- 8 tangkai cili padi || 8 bird's eye chillies
+- 6 biji bawang merah || 6 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 2 biji tomato || 2 tomatoes
+- 2 sudu teh belacan || 2 tsp shrimp paste
+- 1 sudu besar gula merah || 1 tbsp palm sugar
+- 1 sudu teh garam || 1 tsp salt
+- 5 sudu besar minyak || 5 tbsp oil
++ Goreng cili, bawang dan tomato dengan minyak hingga layu. || Fry the chillies, shallots, garlic and tomatoes in the oil until soft.
++ Masukkan belacan dan goreng 1 minit lagi. || Add the shrimp paste and fry for 1 more minute.
++ Angkat dan tumbuk dengan gula merah dan garam. || Lift out and pound with the palm sugar and salt.
++ Tumis semula dalam minyak tadi 4 minit hingga pekat. Sejukkan sebelum disimpan. || Fry again in the same oil for 4 minutes until thick. Cool before storing.
+
+@ sambal-ijo | Sambal Ijo | Sambal Ijo (Padang Green Chilli Sambal) | indonesian | sauce | Padang, Sumatera Barat | Padang, West Sumatra | 6 | 10 | 15 | easy | fish | Sambal
+> Sambal cili hijau dan tomato hijau dari kedai nasi Padang. || Green chilli and green tomato sambal from the Padang restaurant.
+- 200 g cili hijau besar || 200 g large green chillies
+- 8 tangkai cili padi hijau || 8 green bird's eye chillies
+- 6 biji bawang merah || 6 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 3 biji tomato hijau || 3 green tomatoes
+- 30 g ikan bilis, digoreng || 30 g dried anchovies, fried
+- 1 sudu teh garam || 1 tsp salt
+- 1 sudu besar jus limau nipis || 1 tbsp lime juice
+- 5 sudu besar minyak || 5 tbsp oil
++ Kukus cili, bawang dan tomato 5 minit hingga lembut. || Steam the chillies, shallots, garlic and tomatoes for 5 minutes until soft.
++ Tumbuk kasar dengan garam. || Pound coarsely with the salt.
++ Tumis dengan minyak 6 minit dengan api kecil supaya kekal hijau. || Fry in the oil on low for 6 minutes so it stays green.
++ Masukkan ikan bilis dan jus limau, kemudian gaul. || Stir in the anchovies and lime juice.
+
+@ sambal-kacang | Sambal Kacang | Bumbu Kacang (Peanut Sauce) | indonesian | sauce | Jawa | Java | 8 | 10 | 15 | easy | peanut,gluten,soy | Peanut sauce
+> Kuah kacang serba guna untuk sate, gado-gado dan siomay. || An all-purpose peanut sauce for satay, gado-gado and dumplings.
+- 250 g kacang tanah goreng || 250 g fried peanuts
+- 5 tangkai cili merah || 5 red chillies
+- 4 ulas bawang putih || 4 garlic cloves
+- 4 biji bawang merah || 4 shallots
+- 60 g gula merah || 60 g palm sugar
+- 2 sudu besar kicap manis || 2 tbsp sweet soy sauce
+- 1 sudu besar air asam jawa || 1 tbsp tamarind juice
+- 1 sudu teh garam || 1 tsp salt
+- 400 ml air || 400 ml water
+- 2 sudu besar minyak || 2 tbsp oil
++ Tumis cili, bawang putih dan bawang merah dengan minyak 4 minit. || Fry the chillies, garlic and shallots in the oil for 4 minutes.
++ Kisar bersama kacang dan air hingga licin atau sedikit kasar. || Blend with the peanuts and water until smooth or slightly coarse.
++ Masak dengan gula merah, asam, garam dan kicap 8 minit sambil dikacau hingga minyak timbul. || Cook with the palm sugar, tamarind, salt and soy sauce for 8 minutes, stirring, until the fat rises.
++ Cairkan dengan sedikit air panas jika terlalu pekat. || Thin with a little hot water if too thick.
+
+@ dabu-dabu | Sambal Dabu-dabu | Dabu-Dabu (Manado Fresh Tomato Sambal) | indonesian | sauce | Manado, Sulawesi Utara | Manado, North Sulawesi | 5 | 15 | 1 | easy | none | Dabu-dabu
+> Salsa segar Manado daripada tomato, bawang dan cili untuk ikan bakar. || A fresh Manado salsa of tomato, shallot and chilli for grilled fish.
+- 4 biji tomato, potong dadu || 4 tomatoes, diced
+- 8 biji bawang merah, dihiris || 8 shallots, sliced
+- 10 tangkai cili padi, dihiris || 10 bird's eye chillies, sliced
+- 1 genggam daun selasih, dihiris || 1 handful lemon basil, sliced
+- 3 biji limau kasturi || 3 calamansi limes
+- 1 sudu teh garam || 1 tsp salt
+- 3 sudu besar minyak kelapa panas || 3 tbsp hot coconut oil
++ Gaul tomato, bawang, cili dan daun selasih. || Mix the tomatoes, shallots, chillies and basil.
++ Masukkan garam dan jus limau. || Add the salt and lime juice.
++ Tuang minyak panas ke atasnya. || Pour the hot oil over the top.
++ Gaul dan hidangkan segera dengan ikan bakar. || Mix and serve at once with grilled fish.

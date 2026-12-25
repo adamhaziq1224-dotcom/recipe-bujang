@@ -1,0 +1,234 @@
+# The file name gives the food type. These files are packaged for Google Drive as countries/ID/<name>.json.
+
+@ perkedel-kentang | Perkedel Kentang | Perkedel (Potato Patties) | indonesian | vegetable | Seluruh Indonesia | Nationwide | 5 | 20 | 25 | easy | egg | Perkedel
+> Begedil kentang lembut yang digoreng dengan salutan telur. || Soft potato patties fried in an egg coating.
+- 600 g ubi kentang, dipotong || 600 g potatoes, cut up
+- 5 biji bawang merah, digoreng || 5 shallots, fried
+- 2 ulas bawang putih, ditumbuk || 2 garlic cloves, crushed
+- 2 batang daun sup, dihiris || 2 celery leaf sprigs, sliced
+- 1/4 sudu teh buah pala || 1/4 tsp nutmeg
+- 2 biji telur || 2 eggs
+- 1 sudu teh garam || 1 tsp salt
+- 1/2 sudu teh lada putih || 1/2 tsp white pepper
+- Minyak untuk menggoreng || Oil for frying
++ Goreng atau kukus kentang hingga empuk, kemudian lecek ketika panas. || Fry or steam the potatoes until tender, then mash while hot.
++ Gaul dengan bawang, daun sup, pala, garam, lada dan 1 biji kuning telur. || Mix in the shallots, garlic, celery leaves, nutmeg, salt, pepper and 1 egg yolk.
++ Bentuk bulat leper dan sejukkan 15 minit. || Shape into flat rounds and chill for 15 minutes.
++ Celup dalam telur yang dipukul dan goreng 3 minit setiap bahagian hingga perang. || Dip in the beaten egg and fry for 3 minutes on each side until brown.
+
+@ karedok | Karedok | Karedok (Raw Vegetable Salad with Peanut Sauce) | indonesian | vegetable | Jawa Barat | West Java | 4 | 25 | 0 | easy | peanut,shellfish | Karedok
+> Salad Sunda daripada sayur mentah dan kuah kacang bercekur. || A Sundanese salad of raw vegetables in peanut sauce scented with sand ginger.
+- 100 g kacang panjang, dipotong halus || 100 g long beans, thinly cut
+- 100 g kubis, dihiris || 100 g cabbage, shredded
+- 1 batang timun, dipotong || 1 cucumber, cut up
+- 100 g taugeh || 100 g bean sprouts
+- 3 biji terung bulat, dihiris || 3 Thai eggplants, sliced
+- 1 genggam daun selasih || 1 handful lemon basil
+- 120 g kacang tanah goreng || 120 g fried peanuts
+- 2 tangkai cili merah || 2 red chillies
+- 2 cm cekur || 2 cm sand ginger
+- 1 sudu teh belacan bakar || 1 tsp toasted shrimp paste
+- 2 sudu besar gula merah || 2 tbsp palm sugar
+- 1 sudu besar air asam jawa || 1 tbsp tamarind juice
+- 1/2 sudu teh garam || 1/2 tsp salt
++ Basuh semua sayur dengan bersih kerana ia dimakan mentah, kemudian toskan. || Wash all the vegetables well because they are eaten raw, then drain.
++ Tumbuk cili, cekur, belacan, garam dan gula merah. || Pound the chillies, sand ginger, shrimp paste, salt and palm sugar.
++ Masukkan kacang dan air asam, tambah 80 ml air matang suam dan kisar kasar. || Add the peanuts and tamarind, pour in 80 ml warm boiled water and grind coarsely.
++ Gaul sayur dengan kuah kacang dan hidangkan segera. || Toss the vegetables in the peanut sauce and serve at once.
+
+@ plecing-kangkung | Plecing Kangkung | Plecing Kangkung (Water Spinach with Tomato Sambal) | indonesian | vegetable | Lombok, Nusa Tenggara Barat | Lombok, West Nusa Tenggara | 4 | 15 | 5 | easy | shellfish,peanut | Plecing kangkung
+> Kangkung rebus dengan sambal tomato pedas dan limau. || Blanched water spinach under a spicy tomato and lime sambal.
+- 400 g kangkung || 400 g water spinach
+- 80 g taugeh || 80 g bean sprouts
+- 6 tangkai cili merah || 6 red chillies
+- 4 tangkai cili padi || 4 bird's eye chillies
+- 2 biji tomato || 2 tomatoes
+- 1 sudu teh belacan bakar || 1 tsp toasted shrimp paste
+- 2 biji limau kasturi || 2 calamansi limes
+- 1/2 sudu teh garam || 1/2 tsp salt
+- 1 sudu teh gula || 1 tsp sugar
+- 3 sudu besar kacang tanah goreng || 3 tbsp fried peanuts
++ Celur kangkung 1 minit, kemudian sejukkan dalam air ais dan toskan. || Blanch the water spinach for 1 minute, then cool in iced water and drain.
++ Celur taugeh 20 saat dan toskan. || Blanch the bean sprouts for 20 seconds and drain.
++ Tumbuk kasar cili, tomato, belacan, garam dan gula. Perah limau. || Coarsely pound the chillies, tomatoes, shrimp paste, salt and sugar. Squeeze in the limes.
++ Susun kangkung dan taugeh, letak sambal dan tabur kacang. || Arrange the greens and sprouts, spoon over the sambal and scatter with peanuts.
+
+@ kering-tempe | Kering Tempe | Kering Tempe (Crispy Sweet and Spicy Tempeh) | indonesian | vegetable | Jawa | Java | 6 | 15 | 25 | easy | soy,peanut | Tempeh
+> Tempe rangup bersalut gula merah dan cili, tahan disimpan seminggu. || Crisp tempeh in palm sugar and chilli that keeps for a week.
+- 400 g tempe, dihiris halus memanjang || 400 g tempeh, in thin matchsticks
+- 80 g kacang tanah || 80 g peanuts
+- 5 biji bawang merah, dihiris || 5 shallots, sliced
+- 3 ulas bawang putih, dihiris || 3 garlic cloves, sliced
+- 4 tangkai cili merah, dihiris || 4 red chillies, sliced
+- 80 g gula merah || 80 g palm sugar
+- 1 sudu besar air asam jawa || 1 tbsp tamarind juice
+- 2 helai daun salam || 2 Indonesian bay leaves
+- 1 sudu teh garam || 1 tsp salt
+- Minyak untuk menggoreng || Oil for frying
++ Goreng tempe sedikit demi sedikit hingga garing, kemudian toskan. || Fry the tempeh in small batches until crisp, then drain.
++ Goreng kacang tanah 3 minit dan toskan. || Fry the peanuts for 3 minutes and drain.
++ Tumis bawang, cili dan daun salam dengan 2 sudu besar minyak. || Fry the shallots, garlic, chillies and bay leaves in 2 tbsp of oil.
++ Masukkan gula merah, air asam, garam dan 3 sudu besar air. Masak hingga pekat dan berbuih. || Add the palm sugar, tamarind, salt and 3 tbsp water. Cook until thick and bubbling.
++ Tutup api, gaul tempe dan kacang dengan cepat. Sejukkan sebelum disimpan dalam balang. || Turn off the stove and quickly toss in the tempeh and peanuts. Cool before storing in a jar.
+
+@ tempe-bacem | Tempe Bacem | Tempe Bacem (Sweet Braised Tempeh) | indonesian | vegetable | Yogyakarta dan Jawa Tengah | Yogyakarta and Central Java | 5 | 10 | 50 | easy | soy,gluten | 
+> Tempe dan tauhu direneh dalam gula merah dan ketumbar, kemudian digoreng. || Tempeh and tofu braised in palm sugar and coriander, then fried.
+- 300 g tempe, dipotong tebal || 300 g tempeh, thickly cut
+- 200 g tauhu keras, dipotong || 200 g firm tofu, cut up
+- 500 ml air kelapa || 500 ml coconut water
+- 100 g gula merah || 100 g palm sugar
+- 5 biji bawang merah || 5 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 1 sudu besar serbuk ketumbar || 1 tbsp ground coriander
+- 2 helai daun salam || 2 Indonesian bay leaves
+- 2 sudu besar kicap manis || 2 tbsp sweet soy sauce
+- 1 sudu teh garam || 1 tsp salt
+- Minyak untuk menggoreng || Oil for frying
++ Kisar bawang merah, bawang putih dan ketumbar. || Blend the shallots, garlic and coriander.
++ Masukkan bahan kisar, air kelapa, gula merah, kicap, daun salam dan garam ke dalam kuali. || Put the paste, coconut water, palm sugar, soy sauce, bay leaves and salt in a pan.
++ Susun tempe dan tauhu, kemudian reneh 40 minit hingga kuah hampir kering. Balikkan sekali. || Lay in the tempeh and tofu and simmer for 40 minutes until almost dry, turning once.
++ Goreng sebentar 1 hingga 2 minit hingga perang dan hidangkan. || Fry for 1 to 2 minutes until brown and serve.
+
+@ gulai-daun-singkong | Gulai Daun Ubi Kayu | Gulai Daun Singkong (Cassava Leaves in Coconut) | indonesian | vegetable | Padang, Sumatera Barat | Padang, West Sumatra | 5 | 20 | 40 | easy | nuts | Gulai
+> Pucuk ubi kayu direneh dalam santan kuning bergaya nasi Padang. || Cassava leaves simmered in yellow coconut gravy, Padang style.
+- 400 g pucuk ubi kayu muda || 400 g young cassava leaves
+- 600 ml santan || 600 ml coconut milk
+- 7 biji bawang merah || 7 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 6 tangkai cili merah || 6 red chillies
+- 3 cm kunyit dan 2 cm halia || 3 cm turmeric and 2 cm ginger
+- 3 biji buah keras || 3 candlenuts
+- 1 batang serai, diketuk || 1 lemongrass stalk, bruised
+- 1 keping asam gelugur || 1 slice dried garcinia
+- 1 1/2 sudu teh garam || 1 1/2 tsp salt
++ Rebus pucuk ubi dalam banyak air tanpa tutup 15 minit hingga empuk. Buang air rebusan, perah dan potong. Jangan makan mentah. || Boil the cassava leaves uncovered in plenty of water for 15 minutes until tender. Discard the water, squeeze and cut. Never eat them raw.
++ Kisar bawang, cili, kunyit, halia dan buah keras. || Blend the shallots, garlic, chillies, turmeric, ginger and candlenuts.
++ Masak bahan kisar dengan santan, serai, asam dan garam sambil dikacau hingga mendidih. || Bring the paste, coconut milk, lemongrass, garcinia and salt to a boil, stirring.
++ Masukkan pucuk ubi dan reneh 15 minit. || Add the leaves and simmer for 15 minutes.
+
+@ pecel | Pecel Sayur | Pecel (Vegetables with Spicy Peanut Dressing) | indonesian | vegetable | Madiun, Jawa Timur | Madiun, East Java | 4 | 20 | 15 | easy | peanut | Pecel
+> Sayur rebus dengan sambal kacang pedas berdaun limau purut. || Boiled vegetables with a hot peanut dressing scented with lime leaf.
+- 200 g bayam || 200 g spinach
+- 150 g kacang panjang, dipotong || 150 g long beans, cut up
+- 150 g taugeh || 150 g bean sprouts
+- 100 g kubis, dihiris || 100 g cabbage, shredded
+- 200 g kacang tanah goreng || 200 g fried peanuts
+- 5 tangkai cili merah, digoreng || 5 red chillies, fried
+- 2 ulas bawang putih, digoreng || 2 garlic cloves, fried
+- 2 cm cekur || 2 cm sand ginger
+- 3 helai daun limau purut, dihiris halus || 3 makrut lime leaves, finely sliced
+- 60 g gula merah || 60 g palm sugar
+- 1 sudu besar air asam jawa || 1 tbsp tamarind juice
+- 1 sudu teh garam || 1 tsp salt
++ Rebus setiap sayur berasingan hingga baru empuk, kemudian toskan. || Boil each vegetable separately until just tender, then drain.
++ Tumbuk cili, bawang putih, cekur, daun limau, garam dan gula merah. || Pound the chillies, garlic, sand ginger, lime leaves, salt and palm sugar.
++ Masukkan kacang dan tumbuk kasar. || Add the peanuts and pound coarsely.
++ Bancuh dengan air asam dan 200 ml air panas hingga menjadi kuah pekat. || Mix with the tamarind and 200 ml hot water to make a thick dressing.
++ Tuang ke atas sayur dan hidangkan. || Pour over the vegetables and serve.
+
+@ sambal-goreng-kentang | Sambal Goreng Kentang | Sambal Goreng Kentang (Potatoes in Chilli Coconut) | indonesian | vegetable | Jawa | Java | 5 | 20 | 30 | easy | shellfish | 
+> Kentang dadu goreng dalam sambal santan, hidangan wajib Hari Raya. || Fried potato cubes in chilli coconut sauce, a must for Eid.
+- 600 g ubi kentang, potong dadu || 600 g potatoes, diced
+- 200 g udang kecil, dikupas || 200 g small prawns, peeled
+- 8 tangkai cili merah || 8 red chillies
+- 7 biji bawang merah || 7 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 2 cm lengkuas, diketuk || 2 cm galangal, bruised
+- 2 helai daun salam || 2 Indonesian bay leaves
+- 150 ml santan || 150 ml coconut milk
+- 1 sudu besar gula merah || 1 tbsp palm sugar
+- 1 sudu teh garam || 1 tsp salt
+- Minyak untuk menggoreng || Oil for frying
++ Goreng kentang hingga kuning keemasan dan toskan. || Fry the potatoes until golden and drain.
++ Kisar cili, bawang merah dan bawang putih, kemudian tumis dengan 3 sudu besar minyak, lengkuas dan daun salam 6 minit. || Blend the chillies, shallots and garlic, then fry in 3 tbsp of oil with the galangal and bay leaves for 6 minutes.
++ Masukkan udang dan masak hingga merah jambu. || Add the prawns and cook until pink.
++ Tambah santan, gula merah dan garam. Reneh 5 minit hingga pekat. || Add the coconut milk, palm sugar and salt. Simmer for 5 minutes until thick.
++ Gaul kentang hingga bersalut dan hidangkan. || Toss in the potatoes until coated and serve.
+
+@ perkedel-jagung | Perkedel Jagung | Perkedel Jagung (Corn Fritters) | indonesian | vegetable | Manado dan Jawa | Manado and Java | 4 | 15 | 15 | easy | egg,gluten | 
+> Cucur jagung manis yang rangup di tepi. || Sweet corn fritters with crisp edges.
+- 4 tongkol jagung manis, dileraikan || 4 sweet corn cobs, kernels cut off
+- 1 biji telur || 1 egg
+- 80 g tepung gandum || 80 g plain flour
+- 2 sudu besar tepung beras || 2 tbsp rice flour
+- 4 biji bawang merah, dihiris || 4 shallots, sliced
+- 2 ulas bawang putih, ditumbuk || 2 garlic cloves, crushed
+- 2 batang daun bawang, dihiris || 2 spring onions, sliced
+- 1 sudu teh garam || 1 tsp salt
+- 1/2 sudu teh serbuk ketumbar || 1/2 tsp ground coriander
+- Minyak untuk menggoreng || Oil for frying
++ Tumbuk kasar separuh jagung dan biarkan selebihnya utuh. || Coarsely crush half of the corn and leave the rest whole.
++ Gaul semua bahan kecuali minyak menjadi adunan pekat. || Mix everything except the oil into a thick batter.
++ Panaskan minyak dan sudukan adunan, kemudian leperkan sedikit. || Heat the oil, spoon in the batter and flatten slightly.
++ Goreng 3 minit setiap bahagian hingga perang dan rangup. Berhati-hati kerana jagung boleh meletup. || Fry for 3 minutes on each side until brown and crisp. Take care, corn can pop.
+
+@ tumis-bunga-betik | Tumis Bunga Betik | Tumis Bunga Pepaya (Stir-Fried Papaya Flowers) | indonesian | vegetable | Manado, Sulawesi Utara | Manado, North Sulawesi | 4 | 25 | 12 | easy | fish | 
+> Bunga betik pahit manis ditumis dengan cili dan ikan suwir. || Pleasantly bitter papaya flowers stir-fried with chilli and flaked fish.
+- 300 g bunga betik || 300 g papaya flowers
+- 1 sudu besar garam untuk meramas || 1 tbsp salt for rubbing
+- 150 g ikan tongkol masak, disuwir || 150 g cooked tuna, flaked
+- 6 biji bawang merah, dihiris || 6 shallots, sliced
+- 3 ulas bawang putih, dihiris || 3 garlic cloves, sliced
+- 6 tangkai cili padi, dihiris || 6 bird's eye chillies, sliced
+- 1 batang serai, dihiris halus || 1 lemongrass stalk, finely sliced
+- 1 genggam daun selasih || 1 handful lemon basil
+- 3 sudu besar minyak || 3 tbsp oil
++ Ramas bunga betik dengan garam, basuh, kemudian rebus 5 minit untuk kurangkan pahit. Toskan. || Rub the papaya flowers with the salt, rinse, then boil for 5 minutes to reduce the bitterness. Drain.
++ Tumis bawang, cili dan serai dengan minyak hingga wangi. || Fry the shallots, garlic, chillies and lemongrass in the oil until fragrant.
++ Masukkan ikan dan kacau 2 minit. || Add the fish and stir for 2 minutes.
++ Masukkan bunga betik dan daun selasih, kemudian masak 3 minit. || Add the papaya flowers and basil and cook for 3 minutes.
+
+@ pepes-tahu | Pepes Tauhu | Pepes Tahu (Tofu Steamed in Banana Leaf) | indonesian | vegetable | Jawa Barat | West Java | 5 | 25 | 35 | easy | soy,egg,nuts | Pepes
+> Tauhu berempah dibungkus daun pisang, dikukus dan dibakar. || Spiced tofu wrapped in banana leaf, steamed and then grilled.
+- 500 g tauhu, dilecek || 500 g tofu, mashed
+- 2 biji telur || 2 eggs
+- 6 biji bawang merah || 6 shallots
+- 3 ulas bawang putih || 3 garlic cloves
+- 4 tangkai cili merah || 4 red chillies
+- 3 biji buah keras || 3 candlenuts
+- 2 cm kunyit || 2 cm turmeric
+- 1 genggam daun selasih || 1 handful lemon basil
+- 1 biji tomato, dihiris || 1 tomato, sliced
+- 1 sudu teh garam || 1 tsp salt
+- Daun pisang, dilayur || Banana leaves, softened over a flame
++ Kisar bawang, cili, buah keras dan kunyit. || Blend the shallots, garlic, chillies, candlenuts and turmeric.
++ Gaul tauhu dengan bahan kisar, telur, garam dan daun selasih. || Mix the tofu with the paste, eggs, salt and basil.
++ Letak sesudu adunan dan hirisan tomato atas daun pisang, kemudian gulung dan sematkan hujungnya. || Put a spoonful with a tomato slice on each banana leaf, then roll and pin the ends.
++ Kukus 25 minit, kemudian bakar 5 minit setiap bahagian hingga daun berbau wangi. || Steam for 25 minutes, then grill for 5 minutes on each side until the leaf smells toasted.
+
+@ cap-cai | Cap Cai Goreng | Cap Cai (Mixed Vegetable Stir-Fry) | indonesian | vegetable | Komuniti Cina Indonesia | Chinese Indonesian community | 4 | 15 | 12 | easy | shellfish,soy,gluten | Cap cai
+> Sayur campur goreng dengan ayam dan udang dalam kuah pekat. || Mixed vegetables stir-fried with chicken and prawns in a light gravy.
+- 150 g dada ayam, dihiris || 150 g chicken breast, sliced
+- 150 g udang, dikupas || 150 g prawns, peeled
+- 1 batang lobak merah, dihiris || 1 carrot, sliced
+- 150 g kubis bunga || 150 g cauliflower florets
+- 150 g sawi || 150 g mustard greens
+- 100 g kubis, dipotong || 100 g cabbage, cut up
+- 4 ulas bawang putih, dicincang || 4 garlic cloves, chopped
+- 2 sudu besar sos tiram || 2 tbsp oyster sauce
+- 1 sudu besar kicap || 1 tbsp soy sauce
+- 1 sudu besar tepung jagung dalam 3 sudu besar air || 1 tbsp cornstarch in 3 tbsp water
+- 200 ml air || 200 ml water
+- 2 sudu besar minyak || 2 tbsp oil
++ Tumis bawang putih dengan minyak, kemudian masak ayam 3 minit. || Fry the garlic in the oil, then cook the chicken for 3 minutes.
++ Masukkan udang, lobak dan kubis bunga. Tambah air dan masak 4 minit. || Add the prawns, carrot and cauliflower. Pour in the water and cook for 4 minutes.
++ Masukkan sawi, kubis, sos tiram dan kicap. Kacau 2 minit. || Add the greens, cabbage, oyster sauce and soy sauce. Stir for 2 minutes.
++ Pekatkan dengan bancuhan tepung jagung dan hidangkan panas. || Thicken with the cornstarch mix and serve hot.
+
+@ asinan-betawi | Asinan Betawi | Asinan Betawi (Pickled Vegetables in Peanut Dressing) | indonesian | vegetable | Jakarta | Jakarta | 5 | 30 | 5 | easy | peanut,shellfish,soy | Asinan
+> Sayur jeruk segar dalam kuah kacang masam pedas. || Crisp pickled vegetables in a sour and spicy peanut dressing.
+- 200 g kubis, dihiris || 200 g cabbage, shredded
+- 150 g taugeh || 150 g bean sprouts
+- 1 batang timun, dihiris || 1 cucumber, sliced
+- 1 batang lobak merah, dihiris halus || 1 carrot, in fine strips
+- 200 g tauhu, dipotong dan dicelur || 200 g tofu, cubed and blanched
+- 120 g kacang tanah goreng || 120 g fried peanuts
+- 6 tangkai cili merah, direbus || 6 red chillies, boiled
+- 2 sudu besar udang kering, direndam || 2 tbsp dried shrimp, soaked
+- 5 sudu besar cuka || 5 tbsp vinegar
+- 80 g gula merah || 80 g palm sugar
+- 1 1/2 sudu teh garam || 1 1/2 tsp salt
++ Gaul kubis, lobak dan timun dengan separuh garam 15 minit, kemudian perah. || Toss the cabbage, carrot and cucumber with half of the salt for 15 minutes, then squeeze.
++ Kisar cili, udang kering, separuh kacang, gula merah, baki garam dan 300 ml air. || Blend the chillies, dried shrimp, half of the peanuts, the palm sugar, remaining salt and 300 ml water.
++ Didihkan kuah 3 minit, tutup api dan masukkan cuka. Sejukkan. || Boil the dressing for 3 minutes, turn off the stove and add the vinegar. Leave to cool.
++ Susun sayur, taugeh dan tauhu, tuang kuah dan tabur baki kacang. || Arrange the vegetables, sprouts and tofu, pour over the dressing and scatter with the remaining peanuts.
