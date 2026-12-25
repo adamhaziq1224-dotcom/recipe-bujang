@@ -92,7 +92,7 @@ export function RecipeDetail({ id }: { id: string }) {
   useLayoutEffect(() => { photoArrives(hero.current); }, []);
   const plain = recipe?.plain;
   const isAi = plain?.category === AI_CATEGORY;
-  const like = useMemo(() => (isAi ? similarDish(plain!.title, recipes) : undefined), [isAi, plain, recipes]);
+  const like = useMemo(() => (isAi ? similarDish(plain!.title, recipes, plain!.image) : undefined), [isAi, plain, recipes]);
   const meal = useMemo(() => { const r = byId.get(id); return r ? completeMeal(r, byId, byCountry.get(r.country) ?? []) : []; }, [id, byId, byCountry]);
   if (!recipe) return <Page title={t.backBtn}><Empty Icon={UtensilsCrossed} title={t.noRecipesFound}><button type="button" onClick={pop} className={btnPrimary}>{t.backBtn}</button></Empty></Page>;
 

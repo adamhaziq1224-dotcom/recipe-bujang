@@ -263,15 +263,26 @@ interface SharedRecipe {
 }
 let sharedRecipes: Map<string, SharedRecipe> | null = null;
 
+/** The recipes that are packed in the app and the website. */
+function recipesOnDisk(): Map<string, SharedRecipe> {
+  if (!sharedRecipes) {
+    const dir = path.resolve(process.cwd(), process.env.NODE_ENV === 'production' ? 'dist' : 'public', 'data', 'recipes');
+    const files = fs.readdirSync(dir).filter((f) => /^[A-Z]+\.json$/.test(f));
+    sharedRecipes = new Map(files.flatMap((f) => (JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as (SharedRecipe & { id: string })[])
+      .map(({ id, name, about, image }) => [id, { name, about, image }] as const)));
+  }
+  return sharedRecipes;
+}
+
+/** The AI cannot make pictures on the free plan. It chooses the dish in the app that looks most like its recipe instead. */
+function pictureTask(): string {
+  const ids = [...recipesOnDisk()].filter(([, r]) => r.image).map(([id]) => id);
+  return `similar_dish: choose ONE id from the list below, the dish whose finished plate would LOOK most like your recipe: the same kind of food first (rice, noodles, soup, curry, fried pieces, cake, drink), then colour and main ingredient. The kind must match: a cake for a cake, not a chocolate bar. The start of an id is a country code. Write "none" only when nothing is even roughly alike.\nIds: ${ids.join(' ')}`;
+}
+
 function sharedPage(req: express.Request, distPath: string): string | null {
   try {
-    if (!sharedRecipes) {
-      const dir = path.join(distPath, 'data', 'recipes');
-      const files = fs.readdirSync(dir).filter((f) => /^[A-Z]+\.json$/.test(f));
-      sharedRecipes = new Map(files.flatMap((f) => (JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as (SharedRecipe & { id: string })[])
-        .map(({ id, name, about, image }) => [id, { name, about, image }] as const)));
-    }
-    const recipe = sharedRecipes.get(req.params.id);
+    const recipe = recipesOnDisk().get(req.params.id);
     if (!recipe) return null;
     const lang = req.query.l === 'en' ? 'en' : 'ms';
     const safe = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -344,12 +355,10 @@ async function startServer() {
         activeLang === 'en'
           ? `You are a friendly culinary assistant helping home cooks prepare practical, delicious dishes from their available ingredients.
 STRICT LANGUAGE RULE: You must use 100% standard English culinary language. DO NOT mix English and Malay. DO NOT use Malay or Indonesian words (e.g., use "fried rice" not "nasi goreng", use "beef" not "daging", use "stir-fry" not "tumis"). All recipe titles, cooking times, difficulty levels ("Easy", "Medium", "Hard"), ingredients, and step-by-step instructions MUST be 100% in English.
-STRICT HALAL RULE: Every recipe MUST be halal. NEVER use pork, ham, bacon, lard, wine, beer, mirin, sake, rum, any other alcohol, blood, frog, or non-halal gelatin, not even as an option. If the user lists one of these, leave it out and use a halal replacement such as chicken, beef or apple juice.
-Always append "authentic food photography, highly detailed dish, clean background" to image_search_query so only food images are matched.`
+STRICT HALAL RULE: Every recipe MUST be halal. NEVER use pork, ham, bacon, lard, wine, beer, mirin, sake, rum, any other alcohol, blood, frog, or non-halal gelatin, not even as an option. If the user lists one of these, leave it out and use a halal replacement such as chicken, beef or apple juice.`
           : `Anda ialah pembantu masakan mesra yang membantu pengguna memasak hidangan harian yang sedap menggunakan bahan sedia ada di rumah.
 STRICT LANGUAGE RULE: Anda MESTI menggunakan 100% Bahasa Melayu Baku Malaysia yang tulen dan tepat. JANGAN campur Bahasa Inggeris dan Bahasa Melayu (Bahasa Rojak). JANGAN guna istilah Indonesia (contoh: guna 'kuey teow goreng' bukan 'kuey teow fry', guna 'daging' bukan 'beef', guna 'resepi' bukan 'resep', guna 'bawang holland' bukan 'bawang bombay', guna 'cili' bukan 'cabe', guna 'hidangkan' bukan 'sajikan', guna 'telur mata' bukan 'telur ceplok'). Semua tajuk resepi, masa memasak, tahap kesukaran ("Mudah", "Sederhana", "Sukar"), bahan, dan langkah penyediaan MESTI 100% dalam Bahasa Melayu Baku Malaysia.
-PERATURAN HALAL: Setiap resepi MESTI halal. JANGAN sekali-kali guna khinzir, ham, bacon, lemak khinzir, wain, bir, mirin, sake, rum, sebarang alkohol lain, darah, katak, atau gelatin tidak halal, walaupun sebagai pilihan. Jika pengguna menyenaraikan bahan ini, tinggalkan dan gantikan dengan bahan halal seperti ayam, daging lembu atau jus epal.
-Always append "authentic food photography, highly detailed dish, clean background" to image_search_query in English so only food images are matched.`;
+PERATURAN HALAL: Setiap resepi MESTI halal. JANGAN sekali-kali guna khinzir, ham, bacon, lemak khinzir, wain, bir, mirin, sake, rum, sebarang alkohol lain, darah, katak, atau gelatin tidak halal, walaupun sebagai pilihan. Jika pengguna menyenaraikan bahan ini, tinggalkan dan gantikan dengan bahan halal seperti ayam, daging lembu atau jus epal.`;
 
       const userPrompt =
         activeLang === 'en'
@@ -370,7 +379,7 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
         try {
           interaction = await ai.interactions.create({
             model: 'gemini-3.5-flash-lite',
-            input: userPrompt,
+            input: `${userPrompt}\n${pictureTask()}`,
             system_instruction: systemInstruction,
             store: false,
             response_format: {
@@ -390,7 +399,7 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
                     type: 'array',
                     items: { type: 'string' },
                   },
-                  image_search_query: { type: 'string' },
+                  similar_dish: { type: 'string' },
                 },
                 required: [
                   'title',
@@ -398,7 +407,7 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
                   'difficulty',
                   'ingredients',
                   'steps',
-                  'image_search_query',
+                  'similar_dish',
                 ],
               },
             },
@@ -438,7 +447,9 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
         });
         return;
       }
-      res.json(parsed);
+      // Only a dish that is really in the app is passed on.
+      const { similar_dish, ...recipe } = parsed;
+      res.json({ ...recipe, similarDish: recipesOnDisk().get(similar_dish)?.image ? similar_dish : null });
     } catch (err: any) {
       console.error('Recipe generation error:', err);
       const status = Number(err?.statusCode ?? err?.status ?? 500);

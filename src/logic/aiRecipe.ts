@@ -9,6 +9,8 @@ export interface AiRecipe {
   difficulty: string;
   ingredients: string[];
   steps: string[];
+  /** Id of the dish in the app that looks most like this one. */
+  similarDish?: string | null;
 }
 
 /** Marks saved recipes that were made by AI. Kept as it is, because recipes already saved have it. */
@@ -75,11 +77,28 @@ export async function generateRecipe(ingredientsText: string, countryName: strin
 const words = (s: string) => ` ${plain(s).replace(/\(.*?\)/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
 
 /**
- * A dish in the app with a checked photo whose whole name is in the AI title ("Nasi Goreng Kampung dengan Telur").
- * One-word names are too general, so they must be the full title. No match means no photo.
+ * The dish whose photo is shown as a serving suggestion for an AI recipe. `photo` is the one the AI chose.
+ * For older AI recipes: a dish whose whole name is in the title ("Nasi Goreng Kampung dengan Telur"), and otherwise
+ * the dish that shares the most words with it. One shared word is enough only when few dishes have that word.
  */
-export function similarDish(title: string, recipes: StoredRecipe[]): StoredRecipe | undefined {
+export function similarDish(title: string, recipes: StoredRecipe[], photo?: string): StoredRecipe | undefined {
+  const chosen = photo && recipes.find((r) => r.image?.src === photo);
+  if (chosen) return chosen;
   const full = words(title);
+  const exact = wholeName(full, recipes);
+  if (exact) return exact;
+  const own = full.trim().split(' ').filter((w) => w.length > 2 && !SMALL.has(w));
+  const names = recipes.filter((r) => r.image).map((r) => ({ r, name: words(`${r.name.ms} ${r.name.en}`) }));
+  const worth = new Map(own.map((w) => [w, 1 / Math.max(1, names.filter((x) => x.name.includes(` ${w} `)).length)]));
+  const best = names.map((x) => { const same = own.filter((w) => x.name.includes(` ${w} `)); return { r: x.r, n: same.length, score: same.reduce((sum, w) => sum + worth.get(w)!, 0) }; })
+    .sort((a, b) => b.n - a.n || b.score - a.score)[0];
+  return best && (best.n > 1 || best.score > 0.12) ? best.r : undefined;
+}
+
+/** Words that say nothing about how a dish looks. */
+const SMALL = new Set('dan dengan ala gaya khas untuk mudah ringkas sedap the and with style easy simple quick homemade'.split(' '));
+
+function wholeName(full: string, recipes: StoredRecipe[]): StoredRecipe | undefined {
   return recipes
     .filter((r) => r.image && [r.name.ms, r.name.en].some((n) => { const w = words(n); return w === full || (w.trim().includes(' ') && full.includes(w)); }))
     .sort((a, b) => b.name.ms.length - a.name.ms.length)[0];

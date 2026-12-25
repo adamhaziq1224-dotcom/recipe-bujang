@@ -91,6 +91,7 @@ export function AiView({ country: first, main }: { country?: string; main?: bool
         difficulty: recipe.difficulty,
         ingredients: recipe.ingredients,
         instructions: recipe.steps,
+        image: recipe.similarDish ? `/photos/${recipe.similarDish}.webp` : undefined,
       });
       haptic('success');
       setState({ kind: 'form' });

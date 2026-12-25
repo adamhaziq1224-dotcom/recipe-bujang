@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Bookmark, CloudOff, Compass, RefreshCw, Search, Sparkles } from 'lucide-react';
 import { useApp } from '../appContext';
 import { getCountry } from '../data/countries';
+import { AI_CATEGORY, similarDish } from '../logic/aiRecipe';
 import { Group, groupOf, GROUPS, plain } from '../logic/filters';
 import { haptic } from '../native/haptics';
 import { fill } from '../utils/translations';
@@ -44,6 +45,8 @@ export function SavedView() {
       <div key={from} className="animate-rise mt-2 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">{shownIdeas.map((r) => <RecipeCard key={r.id} recipe={r} />)}</div>
     </section>
   );
+  /** The photo of a similar dish, for saved AI recipes. */
+  const photoOf = (s: { title: string; category?: string; image?: string }) => (s.category === AI_CATEGORY ? similarDish(s.title, recipes, s.image)?.image?.src : undefined);
   const fan = (byCountry.get('MY') ?? []).filter((r) => r.image).slice(0, 3);
   // Removing is instant, because the message offers to undo it.
   const mark = (id: string, title: string) => (
@@ -90,7 +93,9 @@ export function SavedView() {
             <div className="mt-3 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {shown.map(({ s, app }) => app ? <RecipeCard key={s.id} recipe={app} bookmark={mark(s.id, app.name[lang])} /> : (
                 <article key={s.id} className="press relative bg-white rounded-3xl shadow-soft overflow-hidden">
-                  <div className="aspect-[6/5] bg-linear-to-br from-sage to-surface text-brand flex flex-col items-center justify-center gap-1.5"><Sparkles className="w-9 h-9" strokeWidth={1.5} aria-hidden />{s.category === 'Bujang AI' && <span className="text-xs font-semibold">{t.aiTag}</span>}</div>
+                  {photoOf(s) ? (
+                    <div className="relative"><RecipeImage src={photoOf(s)} alt="" className="w-full aspect-[6/5]" />{s.category === AI_CATEGORY && <span className="absolute left-2.5 bottom-2.5 glass rounded-xl px-2 py-1 text-xs font-semibold text-brand-dark inline-flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" aria-hidden /> {t.aiTag}</span>}</div>
+                  ) : <div className="aspect-[6/5] bg-linear-to-br from-sage to-surface text-brand flex flex-col items-center justify-center gap-1.5"><Sparkles className="w-9 h-9" strokeWidth={1.5} aria-hidden />{s.category === AI_CATEGORY && <span className="text-xs font-semibold">{t.aiTag}</span>}</div>}
                   <div className="p-3.5"><h3 className="text-[15px] font-bold leading-snug tracking-tight line-clamp-2"><button type="button" onClick={() => openRecipe(s.id)} className="still text-left after:absolute after:inset-0">{s.title}</button></h3><p className="mt-1 text-[13px] text-muted">{fill(t.ingredientsCount, { count: s.ingredients?.length ?? 0 })}</p></div>
                   {mark(s.id, s.title)}
                 </article>
