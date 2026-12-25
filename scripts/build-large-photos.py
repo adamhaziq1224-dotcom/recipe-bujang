@@ -45,7 +45,18 @@ images = json.loads((ROOT / "recipes/images.json").read_text("utf-8"))
 title = {rid: "File:" + urllib.parse.unquote(i["page"].split("/wiki/File:")[1]).replace("_", " ") for rid, i in images.items() if "/wiki/File:" in i["page"]}
 packed = {r["id"] for f in (ROOT / "public/data/recipes").glob("*.json") if f.name != "index.json" for r in json.loads(f.read_text("utf-8"))}  # Run build-recipes.mjs first.
 packed |= set(json.loads((ROOT / "src/data/extraPhotos.json").read_text("utf-8")))  # Photos of recipes that are downloaded.
-todo = [r for r in images if r in packed and (not (LARGE / f"{r}.webp").exists() or not (SMALL / f"{r}.webp").exists())]
+ONLINE = ROOT / "photos-online"  # Newer countries ("online": true in images.json): on the website, not in the app.
+(ONLINE / "large").mkdir(parents=True, exist_ok=True)
+
+
+def places(r):
+    """Where the card photo and the sharp photo of a recipe go."""
+    if images[r].get("online"):
+        return [ONLINE / f"{r}.webp"] + ([SMALL / f"{r}.webp"] if r in packed else []), ONLINE / "large" / f"{r}.webp"
+    return [SMALL / f"{r}.webp"], LARGE / f"{r}.webp"
+
+
+todo = [r for r in images if (r in packed or images[r].get("online")) and not all(p.exists() for p in [*places(r)[0], places(r)[1]])]
 print(f"{len(todo)} photos to make", flush=True)
 
 address = {}
@@ -78,17 +89,19 @@ for n, r in enumerate(todo):
         time.sleep(0.4)
     with Image.open(file) as im:
         im = ImageOps.exif_transpose(im).convert("RGB")
-        if not (SMALL / f"{r}.webp").exists():
-            ImageOps.fit(im, (640, 480), Image.LANCZOS).save(SMALL / f"{r}.webp", quality=68, method=6)
+        cards, sharp = places(r)
+        for card in cards:
+            if not card.exists():
+                ImageOps.fit(im, (640, 480), Image.LANCZOS).save(card, quality=68, method=6)
         # Never made bigger than the original.
         width = int(min(1280, im.width, im.height * 4 / 3))
-        ImageOps.fit(im, (width, width * 3 // 4), Image.LANCZOS).save(LARGE / f"{r}.webp", quality=QUALITY, method=6)
+        ImageOps.fit(im, (width, width * 3 // 4), Image.LANCZOS).save(sharp, quality=QUALITY, method=6)
     if n % 50 == 49:
         print(n + 1, flush=True)
 
 for folder in (SMALL, LARGE):
     for f in folder.glob("*.webp"):
-        if f.stem not in images or f.stem not in packed:
+        if f.stem not in images or f.stem not in packed or (folder == LARGE and images[f.stem].get("online")):
             f.unlink()
 size = {f.name: sum(p.stat().st_size for p in f.glob("*.webp")) / 1048576 for f in (SMALL, LARGE)}
 print(f"Done. MB: {size}. Failed: {failed or 'none'}")

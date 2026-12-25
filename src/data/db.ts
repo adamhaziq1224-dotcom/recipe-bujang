@@ -92,7 +92,7 @@ export function nameKey(name: string): string {
 export async function getAllRecipes(): Promise<StoredRecipe[]> {
   const recipes: StoredRecipe[] = await result((await store('recipes')).getAll());
   // Photos of downloaded recipes that are packed in the app: they are ready at once and do not need Wikimedia.
-  return recipes.map((r) => (!(r.id in EXTRA_PHOTOS) || r.image?.src.startsWith('/') ? r : { ...r, image: EXTRA_PHOTOS[r.id] }));
+  return recipes.map((r) => (r.image?.online ? { ...r, image: { ...r.image, src: `/photos-online/${r.id}.webp` } } : !(r.id in EXTRA_PHOTOS) || r.image?.src.startsWith('/') ? r : { ...r, image: EXTRA_PHOTOS[r.id] }));
 }
 
 export async function getRecipe(id: string): Promise<StoredRecipe | undefined> {

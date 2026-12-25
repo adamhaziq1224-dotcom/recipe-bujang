@@ -28,7 +28,10 @@ fs.rmSync(OUT, { recursive: true, force: true });
 const countries = {};
 const missing = [];
 
-/** A phone that downloads a recipe gets its photo from Wikimedia, because it is not packed in that version of the app. */
+/**
+ * The address in a downloaded recipe is always on Wikimedia: older versions of the app accept nothing else.
+ * With "online": true newer versions take the photo from our website, /photos-online/<id>.webp.
+ */
 function online(id) {
   if (!images[id]) return null;
   const { remote, ...image } = images[id];

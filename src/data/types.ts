@@ -36,6 +36,8 @@ export interface RecipeImage {
   page: string;
   /** Set when the photo shows a similar dish and not this one. The recipe page says so. */
   like?: Bilingual;
+  /** Our website has a copy, /photos-online/<id>.webp. It is used in place of `src`. */
+  online?: boolean;
 }
 
 export interface RecipeSource {

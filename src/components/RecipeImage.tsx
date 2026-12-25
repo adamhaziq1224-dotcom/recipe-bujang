@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CakeSlice, Cookie, CookingPot, Croissant, CupSoda, Droplets, Drumstick, EggFried, Fish, LucideIcon, RefreshCw, Salad, Soup, Utensils } from 'lucide-react';
 import { useApp } from '../appContext';
-import { resolveImage } from '../data/imageCache';
+import { isOnline, resolveImage, sharpOnline } from '../data/imageCache';
 import type { Category } from '../data/types';
 
 export const CATEGORY_ICONS: Record<Category, LucideIcon> = {
@@ -42,6 +42,7 @@ export function RecipeImage({ src, alt, className = '', small, category, retry, 
   const [url, setUrl] = useState<string | null>(known ?? null);
   const [loaded, setLoaded] = useState(!!known);
   const [sharp, setSharp] = useState(false);
+  const [sharpUrl, setSharpUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const shownSrc = useRef(src);
@@ -59,6 +60,7 @@ export function RecipeImage({ src, alt, className = '', small, category, retry, 
       setUrl(null);
       setLoaded(false);
       setSharp(false);
+      setSharpUrl(null);
     }
     setFailed(false);
     if (!visible || !src) return;
@@ -69,6 +71,11 @@ export function RecipeImage({ src, alt, className = '', small, category, retry, 
     );
     return () => { active = false; };
   }, [src, visible, attempt]);
+
+  // Without internet the small photo simply stays.
+  const sharpFromWebsite = () => { resolveImage(sharpOnline(src!)).then((u) => shownSrc.current === src && setSharpUrl(u), () => {}); };
+  const online = !!src && isOnline(src);
+  useEffect(() => { if (large && online && loaded) sharpFromWebsite(); }, [large, online, loaded, src]);
 
   const again = () => { setUrl(null); setLoaded(false); setAttempt((n) => n + 1); };
   // A photo that failed without internet is tried again when the internet is back.
@@ -98,8 +105,8 @@ export function RecipeImage({ src, alt, className = '', small, category, retry, 
         <img src={url} alt={alt} decoding="async" draggable={false} onLoad={() => { seen.set(src, url); setLoaded(true); }} onError={() => (seen.delete(src) ? again() : setFailed(true))}
           className={`absolute inset-0 w-full h-full object-cover ${packed ? '' : `transition-[opacity,scale] duration-500 ease-glide ${loaded ? '' : 'opacity-0 scale-105'}`}`} />
       )}
-      {large && packed && loaded && (
-        <img src={src.replace('/photos/', '/photos/large/')} alt="" aria-hidden decoding="async" draggable={false} onLoad={() => setSharp(true)}
+      {large && loaded && (packed || sharpUrl) && (
+        <img src={sharpUrl ?? src.replace('/photos/', '/photos/large/')} alt="" aria-hidden decoding="async" draggable={false} onLoad={() => setSharp(true)} onError={() => packed && !sharpUrl && sharpFromWebsite()}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${sharp ? '' : 'opacity-0'}`} />
       )}
     </span>

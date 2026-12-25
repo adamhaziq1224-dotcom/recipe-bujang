@@ -51,9 +51,13 @@ for (const [id, image] of Object.entries(images)) {
   used.set(image.page, id);
   if (image.src.startsWith('/') && packedIds.has(id) && !fs.existsSync(path.join(ROOT, 'public', image.src))) errors.push(`${id}: ${image.src} is missing`);
 }
-// Everything is packed in the app: a card photo and a sharp one for every credited photo.
-for (const id of Object.keys(images).filter((x) => packedIds.has(x))) {
-  for (const file of [`public/photos/${id}.webp`, `public/photos/large/${id}.webp`]) if (!fs.existsSync(path.join(ROOT, file))) errors.push(`${file} is missing. Run scripts/build-large-photos.py`);
+// A card photo and a sharp one for every credited photo. Newer countries ("online": true) have them on the website, and only the card photo of a packed recipe is in the app.
+for (const id of Object.keys(images).filter((x) => packedIds.has(x) || images[x].online)) {
+  const files = images[id].online
+    ? [`photos-online/${id}.webp`, `photos-online/large/${id}.webp`, ...(packedIds.has(id) ? [`public/photos/${id}.webp`] : [])]
+    : [`public/photos/${id}.webp`, `public/photos/large/${id}.webp`];
+  if (images[id].online && fs.existsSync(path.join(ROOT, `public/photos/large/${id}.webp`))) errors.push(`${id}: the sharp photo is on the website and must not be packed in the app too`);
+  for (const file of files) if (!fs.existsSync(path.join(ROOT, file))) errors.push(`${file} is missing. Run scripts/build-large-photos.py`);
 }
 const without = all.filter((r) => !images[r.id]);
 notes.push(`${all.length - without.length} of ${all.length} recipes have a checked photo. The rest show the placeholder.`);

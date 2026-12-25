@@ -501,6 +501,10 @@ Jawab dalam format JSON mengikut skema. Pastikan cooking_time mengandungi masa (
     res.json({ ok: true });
   });
 
+  // Photos of newer countries. The app downloads them, so they are not packed in the APK. Anyone may show them.
+  app.use('/photos-online', (_req, res, next) => { res.set('Access-Control-Allow-Origin', '*'); next(); },
+    express.static(path.resolve(process.cwd(), 'photos-online'), { maxAge: '30d' }), (_req, res) => { res.sendStatus(404); });
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },

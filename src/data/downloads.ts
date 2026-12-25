@@ -1,4 +1,5 @@
 import { apiUrl } from '../native/api';
+import { keepPhotos } from './imageCache';
 import { addDownloadedRecipes, getAllRecipes, getDownloads, setPreference } from './db';
 import { Allergen, Category, Course, COURSES, Recipe, VIRAL_GROUPS, ViralGroup } from './types';
 
@@ -141,7 +142,9 @@ async function download(next: DatasetFile, owner: string, path: string, isValid:
   }
   if (!Array.isArray(recipes) || !recipes.every(isValid)) throw new DownloadError('invalid', 'recipe');
 
-  return addDownloadedRecipes(recipes, { key, country: owner, file: next.file, version: next.version });
+  const added = await addDownloadedRecipes(recipes, { key, country: owner, file: next.file, version: next.version });
+  void keepPhotos(recipes as Recipe[]);
+  return added;
 }
 
 // ------------------------------------------------------------- Viral Food

@@ -87,3 +87,7 @@ The list is chosen by hand. Do not add view counts or rankings that were not mea
 - Run `node scripts/build-datasets.mjs`, upload the files it names, put their ids in `recipes/drive.json`, run it again, then upload `countries/manifest.json`.
 
 Added on 25 Dec 2026: `countries/ID/` (7 files, 68 Indonesian recipes), new versions of the 7 files in `countries/MY/` (named `_v2`, with the new photos) and `countries/manifest_v2.json`. The server reads the ids in `recipes/drive.json`.
+
+## Photos of new countries
+
+From the third library country on, photos are not packed in the APK. For each new photo set `"online": true` in `recipes/images.json` (keep `remote`, older versions of the app need the Wikimedia address) and do not add it to `src/data/extraPhotos.json`. `scripts/build-large-photos.py` then writes `photos-online/<id>.webp` and `photos-online/large/<id>.webp`, which the website serves. Only the small photo of a popular recipe is also packed in the app.

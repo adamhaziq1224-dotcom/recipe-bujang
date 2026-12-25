@@ -1,4 +1,6 @@
+import { apiUrl } from '../native/api';
 import { getPreference, setPreference } from './db';
+import type { Recipe } from './types';
 
 /**
  * Keeps photos of downloaded recipes on the device, up to a limit the user chooses.
@@ -13,6 +15,13 @@ interface Entry {
   size: number;
   usedAt: number;
 }
+
+/** Photos of newer countries. They are on our own website and not in the app, so the app stays small. */
+const ONLINE = '/photos-online/';
+export const isOnline = (src: string) => src.startsWith(ONLINE);
+export const onlinePhoto = (id: string) => `${ONLINE}${id}.webp`;
+/** Address of the sharp copy of a photo that is packed in the app or on our website. */
+export const sharpOnline = (src: string) => `${ONLINE}large/${src.slice(src.lastIndexOf('/') + 1)}`;
 
 const supported = typeof caches !== 'undefined';
 const objectUrls = new Map<string, string>();
@@ -50,8 +59,17 @@ async function trim(): Promise<void> {
 }
 
 /** Address to show for a photo: from the device if it is there, otherwise downloaded once. */
-export async function resolveImage(src: string): Promise<string> {
-  if (src.startsWith('/') || !supported) return src;
+export async function resolveImage(photo: string): Promise<string> {
+  const src = isOnline(photo) ? apiUrl(photo) : photo;
+  return supported && (isOnline(photo) || !photo.startsWith('/')) ? stored(src) : src;
+}
+
+/** Saves the photos of recipes that were just downloaded, so they can also be seen without internet. */
+export async function keepPhotos(recipes: Recipe[]): Promise<void> {
+  for (const r of recipes) if (r.image?.online) await resolveImage(onlinePhoto(r.id)).catch(() => {});
+}
+
+async function stored(src: string): Promise<string> {
   const ready = objectUrls.get(src);
   if (ready) return ready;
 
