@@ -43,7 +43,9 @@ def thumb(url, size):
 
 images = json.loads((ROOT / "recipes/images.json").read_text("utf-8"))
 title = {rid: "File:" + urllib.parse.unquote(i["page"].split("/wiki/File:")[1]).replace("_", " ") for rid, i in images.items() if "/wiki/File:" in i["page"]}
-todo = [r for r in images if not (LARGE / f"{r}.webp").exists() or not (SMALL / f"{r}.webp").exists()]
+packed = {r["id"] for f in (ROOT / "public/data/recipes").glob("*.json") if f.name != "index.json" for r in json.loads(f.read_text("utf-8"))}  # Run build-recipes.mjs first.
+packed |= set(json.loads((ROOT / "src/data/extraPhotos.json").read_text("utf-8")))  # Photos of recipes that are downloaded.
+todo = [r for r in images if r in packed and (not (LARGE / f"{r}.webp").exists() or not (SMALL / f"{r}.webp").exists())]
 print(f"{len(todo)} photos to make", flush=True)
 
 address = {}
@@ -86,7 +88,7 @@ for n, r in enumerate(todo):
 
 for folder in (SMALL, LARGE):
     for f in folder.glob("*.webp"):
-        if f.stem not in images:
+        if f.stem not in images or f.stem not in packed:
             f.unlink()
 size = {f.name: sum(p.stat().st_size for p in f.glob("*.webp")) / 1048576 for f in (SMALL, LARGE)}
 print(f"Done. MB: {size}. Failed: {failed or 'none'}")

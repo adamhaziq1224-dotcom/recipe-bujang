@@ -43,15 +43,16 @@ for (const [tag, list] of Object.entries(read('recipes/tags.json'))) for (const 
 for (const x of Object.keys(read('recipes/courses.json'))) if (!everyId.has(x)) errors.push(`course for unknown recipe ${x}`);
 const images = fs.existsSync(path.join(ROOT, 'recipes/images.json')) ? read('recipes/images.json') : {};
 const used = new Map();
+const packedIds = new Set([...[...loadPacked().values()].flat().map((r) => r.id), ...Object.keys(read('src/data/extraPhotos.json'))]);
 for (const [id, image] of Object.entries(images)) {
   if (!all.some((r) => r.id === id)) errors.push(`photo for unknown recipe ${id}`);
   if (!image.author || !image.licence || !/^https:\/\/(commons\.wikimedia\.org|www\.flickr\.com)\//.test(image.page)) errors.push(`${id}: photo credit is incomplete`);
   if (used.has(image.page)) errors.push(`${id} and ${used.get(image.page)} use the same photo`);
   used.set(image.page, id);
-  if (image.src.startsWith('/') && !fs.existsSync(path.join(ROOT, 'public', image.src))) errors.push(`${id}: ${image.src} is missing`);
+  if (image.src.startsWith('/') && packedIds.has(id) && !fs.existsSync(path.join(ROOT, 'public', image.src))) errors.push(`${id}: ${image.src} is missing`);
 }
 // Everything is packed in the app: a card photo and a sharp one for every credited photo.
-for (const id of Object.keys(images)) {
+for (const id of Object.keys(images).filter((x) => packedIds.has(x))) {
   for (const file of [`public/photos/${id}.webp`, `public/photos/large/${id}.webp`]) if (!fs.existsSync(path.join(ROOT, file))) errors.push(`${file} is missing. Run scripts/build-large-photos.py`);
 }
 const without = all.filter((r) => !images[r.id]);

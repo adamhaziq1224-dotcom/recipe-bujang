@@ -76,3 +76,12 @@ Viral Food is a collection, not a country. It has its own folder, so older versi
 4. Make the same change in `src/data/viralFeatured.json`, so the next app version starts with it.
 
 The list is chosen by hand. Do not add view counts or rankings that were not measured.
+
+## Recipes by country and type of food
+
+    PantryPintar/countries/manifest.json          read by the server (libraryManifestId in recipes/drive.json)
+    PantryPintar/countries/MY/main_dishes.json    also side_dishes, desserts, drinks, snacks, soups, sauces
+
+- Write recipes in `recipes/library/<COUNTRY>/<type>.txt`. The file name gives the type of food.
+- `recipes/tags.json` holds the hand-picked popular dishes. Those are also packed in the app. `src/data/pairings.json` holds the pairs for Complete Your Meal.
+- Run `node scripts/build-datasets.mjs`, upload the files it names, put their ids in `recipes/drive.json`, run it again, then upload `countries/manifest.json`.

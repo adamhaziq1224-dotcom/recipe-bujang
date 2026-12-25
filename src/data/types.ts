@@ -34,6 +34,8 @@ export interface RecipeImage {
   licence: string;
   licenceUrl: string | null;
   page: string;
+  /** Set when the photo shows a similar dish and not this one. The recipe page says so. */
+  like?: Bilingual;
 }
 
 export interface RecipeSource {

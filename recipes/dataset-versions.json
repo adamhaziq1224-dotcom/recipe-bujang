@@ -1,74 +1,74 @@
 {
   "MY/recipes_001.json": {
-    "version": 2,
-    "sha256": "91394b6b18db810a55d8bd2faae6f22236417e4bc47649a71eefc0dae1724b47"
+    "version": 3,
+    "sha256": "b7f7fe364e5696f5861068644e44aaa705bc39639c8733f96b70b12da9d2bdeb"
   },
   "JP/recipes_001.json": {
-    "version": 3,
-    "sha256": "4aeb619136d58dcd209729124faf350b0aaff1ba3ea29ad60b3dd11dd767fded"
+    "version": 4,
+    "sha256": "cc76a5026dfff294244f8a24bf04ead7cd3341790028ed4dfcd6816d9870106b"
   },
   "TH/recipes_001.json": {
-    "version": 1,
-    "sha256": "2c1f73359b5773fa75aa4b61c0ab5ef7d6c2d13abb2d90535664b63d4e2ad2db"
+    "version": 2,
+    "sha256": "1d18a869248d890c4119b02b8b7c621fdeb1f07b989b9ae938973b06345384b0"
   },
   "IN/recipes_001.json": {
-    "version": 2,
-    "sha256": "0ddc4fcc3ffbfd380ce6f44ab372acfbc0fcc6f0c4846f7803d47c724a507bb8"
+    "version": 3,
+    "sha256": "c530fd23e6f58881dd75339f1afe3519d6384e67af5cd668aead15d99445c26d"
   },
   "IT/recipes_001.json": {
-    "version": 3,
-    "sha256": "3ce8f7fa2808daa86231606bcdd37dd61f7722e6b92bda554a501ed4d41042e1"
+    "version": 4,
+    "sha256": "0a11664fb46c07b1b28bc95746689f0dbd1350218f2e04291f67f08f409a3e25"
   },
   "CN/recipes_001.json": {
-    "version": 1,
-    "sha256": "5cb586c30de9f260ec8b892b8cc253d408eb1d75a764ef14af873396232fbf42"
+    "version": 2,
+    "sha256": "38ee094eee4e8f17286cb5be60036376c0d0ac74e092d0c72fd8f83feecfb80b"
   },
   "KR/recipes_001.json": {
-    "version": 3,
-    "sha256": "ca98e726a339c43a5ecee080c66fe0ad04513ce37ef024a1e04e48d2fc7be9db"
+    "version": 4,
+    "sha256": "27f49414c987931968becb03f6945dec01a743927d3b0fadc8ccf8ad37426a81"
   },
   "viral/desserts.json": {
-    "version": 2,
-    "sha256": "4d832e4f1d64bbf486ebca6257226cc93f6e7f69375ab5626e26197e0b19d989"
+    "version": 3,
+    "sha256": "1ac43a43727f4a7d52cc50382dd852156d83a7eefa9b3fd13d25117b1ef86866"
   },
   "viral/drinks.json": {
-    "version": 2,
-    "sha256": "0dee3cbc2c212e1c33b2b103cb2de53ab263c4421b3ff296bfafdcc4a3df7718"
+    "version": 3,
+    "sha256": "1ff8b098ddbb3af1f5ed3bbe44e52c51079a7589c2a8e165ea9cd9f72f3e7232"
   },
   "viral/main_dishes.json": {
-    "version": 1,
-    "sha256": "292531cba881e10f22f43092c2a6eb09fab7ed1d9c023924f7f4cc6ba43046aa"
+    "version": 2,
+    "sha256": "e0e100bf59504c90f63013f4ba38a3b9d8115013edef96f558e721edc10751a3"
   },
   "viral/street_food.json": {
-    "version": 1,
-    "sha256": "b0da2d206331c8a77f7a920e9635ee607155d1b97790a603545f5aba8746af9f"
+    "version": 3,
+    "sha256": "dff1efc60561af75eaa0d12e62a6efbed5e9c4857718a9d70d9e0484483450af"
   },
   "lib/MY/main_dishes.json": {
     "version": 1,
-    "sha256": "0e59dd39888f8ce68ea61d56f831e407cb660006bcf34148182997d26c464676"
+    "sha256": "decb8314eb705b9b101bdd0b7ab4d4bead7002fffd185fcf7ef5e755b452650d"
   },
   "lib/MY/side_dishes.json": {
     "version": 1,
-    "sha256": "b280f5b6b139c08481e57baff5f12f8c7908df3bff4377fea0891fba8aa1bf4c"
+    "sha256": "39a11b51c8c81288747fc89c3383b415640b9d50b18033cd994aeccf4a58c244"
   },
   "lib/MY/desserts.json": {
     "version": 1,
-    "sha256": "98ba82f797b31bb93272d64c27247bf15f859aeb5a40fc455b229989b8d86fd4"
+    "sha256": "667a7c92fbcc2d48efd8727936cbde60732d21bd511686bf4a894109bd0bc1f8"
   },
   "lib/MY/drinks.json": {
     "version": 1,
-    "sha256": "ee1a61d4c1125c5a9c91f3eb9c3a83970b23a9c55b2eaa6aafe5eea5e9dc2fe2"
+    "sha256": "7866dd80030bd1b6431a17b9be84b315afef361bc7ed2bbc80ed916b391f2627"
   },
   "lib/MY/snacks.json": {
     "version": 1,
-    "sha256": "d11af2c541777a6f0e819ca99270ec5cd9a899848cb91695e532e30e148eeea8"
+    "sha256": "bb2ce56e2ff5159fe04608a81237db63ac50efe6da065650df1a486c62ffbfd1"
   },
   "lib/MY/soups.json": {
     "version": 1,
-    "sha256": "d24596b9512353aee19a7882a7fc6581a36c3018564efccb5c02e738d4766c28"
+    "sha256": "fa7b7075d1592866d7127a17ac78d09c7fd3104c13f10587f185eb80887ca5b2"
   },
   "lib/MY/sauces.json": {
     "version": 1,
-    "sha256": "d5419822d0c1c7a32083038f02302fb216f6b399e215257dbef7f2672309eab6"
+    "sha256": "11ff7668de50896ff7989a189e56fc3c08de77c82037d6c4e85f0f617ddf097a"
   }
 }

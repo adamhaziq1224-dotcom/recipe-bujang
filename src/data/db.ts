@@ -91,8 +91,8 @@ export function nameKey(name: string): string {
 
 export async function getAllRecipes(): Promise<StoredRecipe[]> {
   const recipes: StoredRecipe[] = await result((await store('recipes')).getAll());
-  // Some downloaded recipes got their photo after their file was published.
-  return recipes.map((r) => (r.image || !(r.id in EXTRA_PHOTOS) ? r : { ...r, image: EXTRA_PHOTOS[r.id] }));
+  // Photos of downloaded recipes that are packed in the app: they are ready at once and do not need Wikimedia.
+  return recipes.map((r) => (!(r.id in EXTRA_PHOTOS) || r.image?.src.startsWith('/') ? r : { ...r, image: EXTRA_PHOTOS[r.id] }));
 }
 
 export async function getRecipe(id: string): Promise<StoredRecipe | undefined> {

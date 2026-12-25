@@ -252,7 +252,7 @@ function main() {
   fs.mkdirSync(out, { recursive: true });
   const hash = crypto.createHash('sha256');
   // The recipes in Google Drive have the address of their photo on the internet. Here the packed copy is used.
-  const photo = (id) => images[id] ? { ...images[id], src: fs.existsSync(path.join(ROOT, 'public', 'photos', `${id}.webp`)) ? `/photos/${id}.webp` : images[id].src } : null;
+  const photo = (id) => images[id] ? { ...images[id], remote: undefined, src: fs.existsSync(path.join(ROOT, 'public', 'photos', `${id}.webp`)) ? `/photos/${id}.webp` : images[id].src } : null;
   // Drive files that are already in the app, so "Load More" only downloads newer ones.
   const versionsFile = path.join(ROOT, 'recipes', 'dataset-versions.json');
   const packed = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(versionsFile, 'utf8'))).filter(([key]) => !key.startsWith('lib/')).map(([key, v]) => [key, v.version]));

@@ -18,8 +18,6 @@ const config = read(path.join(ROOT, 'recipes', 'drive.json'), { manifestId: '', 
 const versionsFile = path.join(ROOT, 'recipes', 'dataset-versions.json');
 const versions = read(versionsFile, {});
 const images = read(path.join(ROOT, 'recipes', 'images.json'), {});
-// Photos found after the files were uploaded travel with the app, so the files in Drive do not have to change.
-const inApp = read(path.join(ROOT, 'src', 'data', 'extraPhotos.json'), {});
 
 const extra = loadSet('extra');
 checkSet(extra, loadSet('built-in'));
@@ -30,10 +28,18 @@ fs.rmSync(OUT, { recursive: true, force: true });
 const countries = {};
 const missing = [];
 
+/** A phone that downloads a recipe gets its photo from Wikimedia, because it is not packed in that version of the app. */
+function online(id) {
+  if (!images[id]) return null;
+  const { remote, ...image } = images[id];
+  const src = remote ?? image.src;
+  return src.startsWith('https://') ? { ...image, src } : null;
+}
+
 /** Writes one file and returns its line for a manifest. */
 function pack(dir, file, key, recipes, driveFiles = config.files) {
   fs.mkdirSync(dir, { recursive: true });
-  const part = recipes.map((r) => ({ ...r, image: (!inApp[r.id] && images[r.id]) || null }));
+  const part = recipes.map((r) => ({ ...r, image: online(r.id) }));
   const text = JSON.stringify(part);
   const sha256 = crypto.createHash('sha256').update(text).digest('hex');
   // The version goes up only when the content changes, so phones do not download it again for nothing.

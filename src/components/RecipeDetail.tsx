@@ -175,6 +175,7 @@ export function RecipeDetail({ id }: { id: string }) {
         {app && <div className="mt-1"><RatingRow id={app.id} title={app.name.ms} /></div>}
 
         {isAi && <p className="mt-3 flex gap-2.5 text-sm leading-relaxed bg-warn-soft text-warn rounded-2xl p-3.5"><ShieldCheck className="w-5 h-5 shrink-0" aria-hidden /> {t.aiCaution}</p>}
+        {app?.image?.like && <p className="mt-2 text-[13px] text-muted">{fill(t.similarPhoto, { dish: app.image.like[lang] })}</p>}
         {isAi && like?.image && <p className="mt-2 text-[13px] text-muted">{fill(t.servingSuggestion, { dish: like.name[lang] })}</p>}
         {(draft ? draft.lang !== lang : plain) && <p className="mt-3 flex gap-2 text-sm bg-surface rounded-2xl p-3.5"><Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden /> {isAi ? t.aiOneLanguage : t.savedOtherLanguage}</p>}
 
