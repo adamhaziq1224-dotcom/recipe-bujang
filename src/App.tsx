@@ -18,6 +18,7 @@ import { ExploreView } from './components/ExploreView';
 import { HomeView } from './components/HomeView';
 import { LoginView } from './components/LoginView';
 import { MyPantryView } from './components/MyPantryView';
+import { Opening } from './components/Opening';
 import { RecipeDetail } from './components/RecipeDetail';
 import { RecipeMenu, RecipePreview } from './components/RecipeSheets';
 import { SavedView } from './components/SavedView';
@@ -25,7 +26,7 @@ import { SearchView } from './components/SearchView';
 import { SettingsView } from './components/SettingsView';
 import { Toast, ToastView } from './components/ToastView';
 import { ViralView } from './components/ViralView';
-import { AppName, btnPrimary, Empty, Leaf } from './components/ui';
+import { btnPrimary, Empty } from './components/ui';
 import { getCountry } from './data/countries';
 import { getAllRecipes, seedBuiltInRecipes } from './data/db';
 import type { StoredRecipe } from './data/types';
@@ -54,16 +55,6 @@ import { fill, Language, TRANSLATIONS } from './utils/translations';
 const GUEST: UserProfile = { id: GUEST_UID, name: '', email: '' };
 type Stacks = Record<Tab, Screen[]>;
 const NO_SCREENS: Stacks = { home: [], explore: [], ai: [], pantry: [], saved: [] };
-
-function Splash({ lang }: { lang: Language }) {
-  return (
-    <div className="h-app bg-brand flex flex-col items-center justify-center gap-4 text-white">
-      <Leaf className="w-16 h-16" />
-      <p className="text-4xl font-extrabold tracking-wide"><AppName onGreen /></p>
-      <p className="text-sm" role="status">{TRANSLATIONS[lang].loadingApp}</p>
-    </div>
-  );
-}
 
 /** Malaysia first, then popular cuisines, then the rest by name. */
 function inOrder(recipes: StoredRecipe[]): StoredRecipe[] {
@@ -115,7 +106,20 @@ function ScreenView({ screen }: { screen: Screen }) {
 
 const ROOTS: Record<Tab, () => ReactNode> = { home: () => <HomeView />, explore: () => <ExploreView />, ai: () => <AiView main />, pantry: () => <MyPantryView />, saved: () => <SavedView /> };
 
+/** The app under its opening screen. */
 export default function App() {
+  const [ready, setReady] = useState(false);
+  const [opening, setOpening] = useState(true);
+  const onReady = useCallback((now: boolean) => { setReady(now); if (!now) setOpening(true); }, []);
+  return (
+    <>
+      <div inert={opening}><Main onReady={onReady} /></div>
+      {opening && <Opening ready={ready} onDone={() => setOpening(false)} />}
+    </>
+  );
+}
+
+function Main({ onReady }: { onReady: (ready: boolean) => void }) {
   const [lang, setLang] = useState<Language>(() => ((localStorage.getItem('pantry_lang') ?? openedLink?.lang) === 'en' ? 'en' : 'ms'));
   const [tab, setTab] = useState<Tab>('home');
   /** Tabs are drawn the first time they are opened. */
@@ -141,6 +145,8 @@ export default function App() {
 
   const t = TRANSLATIONS[lang];
   const isGuest = user?.id === GUEST_UID;
+  const ready = authReady && recipeState !== 'loading';
+  useEffect(() => onReady(ready), [ready]);
 
   // ------------------------------------------------------------ navigation
   const mainBox = useRef<HTMLElement>(null);
@@ -395,7 +401,7 @@ export default function App() {
 
   const toastView = toast && <ToastView key={toast.id} toast={toast} onClose={() => setToast(null)} />;
 
-  if (!authReady || recipeState === 'loading') return <Splash lang={lang} />;
+  if (!ready) return null;
 
   if (!app) {
     return (
