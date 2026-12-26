@@ -137,11 +137,12 @@ dialog.sheet[data-closing]::backdrop { opacity: 0; transition: opacity 0.2s; }
 }
 
 /* Opening screen: the leaf starts in the middle, moves aside for the name, and the maker's name follows. */
-.opening-leaf { animation: opening-leaf 0.7s 0.15s var(--ease-glide) both; }
-.opening-name { animation: opening-name 0.6s 0.3s var(--ease-glide) both; }
+.opening-leaf { animation: opening-leaf 0.6s 0.1s var(--ease-glide) both; will-change: transform; }
+.opening-name { animation: opening-name 0.55s 0.4s var(--ease-glide) both; will-change: transform, opacity; }
 .opening-by { animation: rise 0.5s 0.65s var(--ease-glide) both; }
 @keyframes opening-leaf { from { transform: translateX(5.35rem); } }
-@keyframes opening-name { from { opacity: 0; transform: translateX(-20px); } }
+@keyframes opening-name { from { opacity: 0; transform: translateX(16px); } }
+.opening-wait > * { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; }

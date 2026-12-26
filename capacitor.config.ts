@@ -6,8 +6,8 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   backgroundColor: '#f7f5ef',
   plugins: {
-    // Android's start screen stays until our opening screen is drawn, and that one hides it (Opening.tsx).
-    SplashScreen: { launchAutoHide: false },
+    // 0 switches this plugin off: OpeningPlugin.java looks after Android's start screen.
+    SplashScreen: { launchShowDuration: 0 },
     // Keeps the page clear of the status bar and gesture bar. LIGHT = dark icons on our light header.
     SystemBars: { insetsHandling: 'native', style: 'LIGHT' },
     // The plugin only fetches the Google token; the Firebase JS SDK does the actual sign-in.
